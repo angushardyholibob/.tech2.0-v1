@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/animations.css">
 <style>
 /* ============================================================
    holibob.tech 2.0 — Version A
@@ -15,27 +17,29 @@
    191 C #F4546F · 123 C #FFC72C · 637 C #41B6E6
    ============================================================ */
 :root{
-  --paper:#FFFFFF;
-  --ink:#333F48;            /* PANTONE 432 C */
-  --muted:#5F6B75;
-  --hairline:#E4E6E8;
-  --well:#F2F4F5;
-  --field:#F6F7F8;
-  --ocean:#005C77;          /* PANTONE 7708 C */
-  --teal:#3FC1AC;           /* PANTONE 333 C */
-  --teal-mid:#7FD5C7;
-  --teal-wash:#E6F7F4;
-  --pink:#F4546F;           /* PANTONE 191 C */
-  --pink-text:#D0234A;      /* derived, text-safe */
-  --gold:#FFC72C;           /* PANTONE 123 C */
-  --cyan:#41B6E6;           /* PANTONE 637 C */
-  --otb-yellow:#FFE300;
-  --otb-blue:#0B2A6B;
-  --tint-teal:#D3F0EB;
-  --tint-cyan:#D8EFF9;
-  --tint-pink:#FDDEE4;
-  --grey-bar:#E3E3E8;
-  --placeholder:#8A8A92;
+  /* Colour aliases -> assets/tokens.css (single source of truth).
+     Local names kept so the rest of this stylesheet is unchanged. */
+  --paper:var(--color-paper);
+  --ink:var(--color-ink);
+  --muted:var(--color-muted);
+  --hairline:var(--color-hairline);
+  --well:var(--color-well);
+  --field:var(--color-field);
+  --ocean:var(--color-ocean);
+  --teal:var(--color-teal);
+  --teal-mid:var(--color-teal-300);
+  --teal-wash:var(--color-teal-wash);
+  --pink:var(--color-pink);
+  --pink-text:var(--color-pink-text);
+  --gold:var(--color-gold);
+  --cyan:var(--color-cyan);
+  --otb-yellow:var(--color-otb-yellow);
+  --otb-blue:var(--color-otb-blue);
+  --tint-teal:var(--color-tint-teal);
+  --tint-cyan:var(--color-tint-cyan);
+  --tint-pink:var(--color-tint-pink);
+  --grey-bar:var(--color-bar-grey);
+  --placeholder:var(--color-placeholder);
   --display:"Inter Tight",system-ui,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -253,14 +257,16 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 
     <div class="cells row-1">
       <div class="cell">
-        <div class="wellbox">
-          <div class="mock m-spend">
-            <div class="cap">SPEND PER TRIP</div>
-            <div class="lrow"><span>Flights</span><span class="v">captured</span></div>
-            <div class="lrow"><span>Accommodation</span><span class="v">captured</span></div>
-            <div class="lrow"><span>Transfers</span><span class="v">captured</span></div>
-            <div class="rule"></div>
-            <div class="lrow"><span class="total">Things to do</span><span class="zero">£0 to you</span></div>
+        <!-- spend-per-trip · "That spend is being lost"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-spend-trip" data-hb-reveal>
+          <div class="hb-card" role="img" aria-label="Spend per trip: flights, accommodation and transfers are all captured, but things to do returns £0 to you.">
+            <p class="hb-eyebrow">Spend per trip</p>
+            <div class="hb-row" style="--d:0.05s"><span>Flights</span><span class="hb-tag">captured</span></div>
+            <div class="hb-row" style="--d:0.25s"><span>Accommodation</span><span class="hb-tag">captured</span></div>
+            <div class="hb-row" style="--d:0.45s"><span>Transfers</span><span class="hb-tag">captured</span></div>
+            <div class="hb-rule" style="--d:0.72s"></div>
+            <div class="hb-row hb-row-final" style="--d:0.9s"><span>Things to do</span><span class="hb-zero">£0 to you</span></div>
           </div>
         </div>
         <div class="copy">
@@ -270,17 +276,25 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
       </div>
 
       <div class="cell">
-        <div class="wellbox">
-          <div class="mock m-store">
-            <div class="title"><b>On The Beach · Excursions</b><i></i></div>
-            <div class="rule"></div>
-            <div class="swatches">
-              <i style="background:var(--tint-teal)"></i>
-              <i style="background:var(--tint-cyan)"></i>
-              <i style="background:var(--tint-pink)"></i>
+        <!-- excursions-storefront · "Drive repeat bookings"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-storefront" data-hb-reveal>
+          <div class="hb-card" role="img" aria-label="Mockup of a branded excursions storefront, On The Beach Excursions, with product thumbnails and an Explore all button.">
+            <div class="hb-header">
+              <span class="hb-brand">On The Beach &middot; Excursions</span>
+              <span class="hb-avatar"></span>
             </div>
-            <div class="lines"><i style="width:186px"></i><i style="width:124px"></i></div>
-            <div class="btn-store">Explore all</div>
+            <div class="hb-rule" style="--d:0.08s"></div>
+            <div class="hb-thumbs">
+              <div class="hb-thumb" style="--d:0.15s;background:var(--color-tint-teal)"></div>
+              <div class="hb-thumb" style="--d:0.28s;background:var(--color-tint-cyan)"></div>
+              <div class="hb-thumb" style="--d:0.41s;background:var(--color-tint-pink)"></div>
+            </div>
+            <div class="hb-lines">
+              <div class="hb-line" style="--d:0.55s;width:186px"></div>
+              <div class="hb-line" style="--d:0.68s;width:124px"></div>
+            </div>
+            <button class="hb-cta" type="button" tabindex="-1" aria-hidden="true">Explore all</button>
           </div>
         </div>
         <div class="copy">
@@ -292,19 +306,30 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     <!-- second row of cells: parented into S2 on the canvas, not S4 -->
     <div class="cells row-2">
       <div class="cell">
-        <div class="wellbox">
-          <div class="mock m-when">
-            <div class="cap">WHEN THEY BOOK</div>
-            <div class="tbars">
-              <i style="height:12px"></i><i style="height:16px"></i><i style="height:22px"></i>
-              <i style="height:38px;background:var(--tint-teal)"></i>
-              <i style="height:52px;background:var(--teal-mid)"></i>
-              <i style="height:66px;background:var(--teal)"></i>
-              <i style="height:74px;background:var(--pink)"></i>
+        <!-- booking-window · "70% are booked within the week of consumption"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-booking-window" data-hb-reveal>
+          <div class="hb-card">
+            <p class="hb-eyebrow">When they book</p>
+            <div class="hb-bars" role="img" aria-label="Bar chart showing bookings concentrate in the final week before the experience: 70% are booked in the final week.">
+              <div class="hb-bar" style="--h:8;  --d:0s;    background:var(--color-bar-grey)"></div>
+              <div class="hb-bar" style="--h:11; --d:0.08s; background:var(--color-bar-grey)"></div>
+              <div class="hb-bar" style="--h:14; --d:0.16s; background:var(--color-bar-grey)"></div>
+              <div class="hb-bar" style="--h:34; --d:0.24s; background:var(--color-teal-100)"></div>
+              <div class="hb-bar" style="--h:52; --d:0.32s; background:var(--color-teal-200)"></div>
+              <div class="hb-bar" style="--h:74; --d:0.40s; background:var(--color-teal-300)"></div>
+              <div class="hb-bar" style="--h:88; --d:0.48s; background:var(--color-teal-400)"></div>
+              <div class="hb-bar" style="--h:100;--d:0.58s; background:var(--color-pink)"></div>
             </div>
-            <div class="axis"><span>8 weeks out</span><span>in destination</span></div>
-            <div class="rule"></div>
-            <div class="pct"><b>70%</b><span>booked in the final week</span></div>
+            <div class="hb-axis">
+              <span>8 weeks out</span>
+              <span>in destination</span>
+            </div>
+            <div class="hb-rule" style="--d:0.6s"></div>
+            <p class="hb-stat">
+              <strong data-count-to="70" data-count-delay="200" data-count-duration="1100">0%</strong>
+              <span>booked in the final week</span>
+            </p>
           </div>
         </div>
         <div class="copy">
@@ -314,13 +339,27 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
       </div>
 
       <div class="cell">
-        <div class="wellbox">
-          <div class="mock m-match">
-            <div class="who"><i></i><span>Family · Kyoto · Fri</span></div>
-            <div class="rule"></div>
-            <div class="mrow"><i style="background:var(--tint-teal)"></i><p>Bamboo grove e-bike tour</p><span class="s">96%</span></div>
-            <div class="mrow"><i style="background:var(--tint-cyan)"></i><p>Ramen making, kids welcome</p><span class="s">91%</span></div>
-            <div class="mrow off"><i style="background:var(--grey-bar)"></i><p>Sake tasting, 20+</p><span class="s">12%</span></div>
+        <!-- right-product · "Right product, right place, right time"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-match" data-hb-reveal>
+          <div class="hb-card" role="img" aria-label="Personalised experience matches for a family in Kyoto on Friday: bamboo grove e-bike tour 96% match, ramen making kids welcome 91% match, sake tasting over-20s only 12% match.">
+            <div class="hb-context"><span class="hb-dot"></span><span>Family &middot; Kyoto &middot; Fri</span></div>
+            <div class="hb-rule" style="--d:0.1s"></div>
+            <div class="hb-row" style="--d:0.2s">
+              <span class="hb-thumb" style="background:var(--color-tint-teal)"></span>
+              <span class="hb-label">Bamboo grove e-bike tour</span>
+              <span class="hb-pct" data-count-to="96" data-count-delay="250">0%</span>
+            </div>
+            <div class="hb-row" style="--d:0.4s">
+              <span class="hb-thumb" style="background:var(--color-tint-cyan)"></span>
+              <span class="hb-label">Ramen making, kids welcome</span>
+              <span class="hb-pct" data-count-to="91" data-count-delay="450">0%</span>
+            </div>
+            <div class="hb-row hb-row-muted" style="--d:0.6s">
+              <span class="hb-thumb" style="background:var(--color-bar-grey)"></span>
+              <span class="hb-label">Sake tasting, 20+</span>
+              <span class="hb-pct" data-count-to="12" data-count-delay="650">0%</span>
+            </div>
           </div>
         </div>
         <div class="copy">
@@ -378,5 +417,6 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
   </footer>
 
 </div>
+<script src="assets/reveal.js"></script>
 </body>
 </html>

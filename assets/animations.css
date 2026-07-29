@@ -1,0 +1,300 @@
+/* ============================================================
+   holibob.tech 2.0 — animated quadrant components
+   Four in-view animations that replace the static mocks in the
+   "What's in it for you" quadrant.
+
+   Geometry is deliberately identical to the static mocks they
+   replace (298px well, 254px card, 14px / 10px radii, no shadow)
+   so the page composition is unchanged and only motion is added.
+   All colour comes from tokens.css.
+
+   Motion is opt-in per element via the .hb-in-view class, which
+   assets/reveal.js adds when the component scrolls into view.
+   ============================================================ */
+
+/* ---------- shared shell ---------- */
+.hb-anim{
+  width:298px;
+  height:298px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  background:var(--color-teal-wash);
+  border-radius:var(--radius-xl);
+  font-family:inherit; /* page owns the body stack; don't fork it here */
+  color:var(--color-ink);
+}
+.hb-anim *{box-sizing:border-box}
+
+.hb-anim .hb-card{
+  width:254px;
+  padding:20px;
+  background:var(--color-paper);
+  border-radius:var(--radius-md);
+  display:flex;
+  flex-direction:column;
+}
+
+.hb-anim .hb-eyebrow{
+  margin:0;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--color-placeholder);
+}
+
+.hb-anim .hb-rule{
+  height:1px;
+  background:var(--color-hairline);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform var(--duration-slow) var(--ease-out) var(--d,0s);
+}
+.hb-anim.hb-in-view .hb-rule{transform:scaleX(1)}
+
+
+/* ============================================================
+   1 · Spend per trip — "That spend is being lost"
+   Rows fade up in sequence, then the £0 pulses once.
+   ============================================================ */
+.hb-spend-trip .hb-card{gap:15px}
+
+.hb-spend-trip .hb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity var(--duration-base) var(--ease-out) var(--d,0s),
+             transform var(--duration-base) var(--ease-out) var(--d,0s);
+}
+.hb-spend-trip.hb-in-view .hb-row{opacity:1;transform:translateY(0)}
+
+.hb-spend-trip .hb-tag{
+  width:70px;
+  flex-shrink:0;
+  font-weight:500;
+}
+.hb-spend-trip .hb-row-final span:first-child{font-weight:600}
+
+.hb-spend-trip .hb-zero{
+  width:70px;
+  flex-shrink:0;
+  font-weight:600;
+  color:var(--color-pink-text);
+}
+.hb-spend-trip.hb-in-view .hb-zero{
+  animation:hb-pulse 0.6s var(--ease-out) 1.35s both;
+}
+
+@keyframes hb-pulse{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+
+
+/* ============================================================
+   2 · Excursions storefront — "Drive repeat bookings"
+   Avatar pops, thumbnails scale in, skeleton lines wipe,
+   CTA rises last.
+   ============================================================ */
+.hb-storefront .hb-card{gap:14px}
+
+.hb-storefront .hb-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.hb-storefront .hb-brand{
+  font-family:var(--font-display);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:var(--tracking-tight);
+  color:var(--color-otb-blue);
+}
+.hb-storefront .hb-avatar{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+  border-radius:var(--radius-full);
+  background:var(--color-otb-blue);
+  transform:scale(0);
+  transition:transform var(--duration-fast) var(--ease-overshoot) 0.1s;
+}
+.hb-storefront.hb-in-view .hb-avatar{transform:scale(1)}
+
+.hb-storefront .hb-thumbs{display:flex;gap:8px}
+.hb-storefront .hb-thumb{
+  width:66px;
+  height:52px;
+  border-radius:6px;
+  opacity:0;
+  transform:scale(0.6);
+  transition:transform var(--duration-slow) var(--ease-overshoot) var(--d,0s),
+             opacity var(--duration-fast) var(--ease-out) var(--d,0s);
+}
+.hb-storefront.hb-in-view .hb-thumb{opacity:1;transform:scale(1)}
+
+.hb-storefront .hb-lines{display:flex;flex-direction:column;gap:5px}
+.hb-storefront .hb-line{
+  height:7px;
+  border-radius:var(--radius-full);
+  background:var(--color-skeleton);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform var(--duration-slow) var(--ease-out) var(--d,0s);
+}
+.hb-storefront.hb-in-view .hb-line{transform:scaleX(1)}
+
+.hb-storefront .hb-cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:32px;
+  border:none;
+  border-radius:7px;
+  background:var(--color-cyan);
+  color:var(--color-otb-blue);
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:600;
+  cursor:default;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity var(--duration-base) var(--ease-out) 0.85s,
+             transform var(--duration-base) var(--ease-out) 0.85s;
+}
+.hb-storefront.hb-in-view .hb-cta{opacity:1;transform:translateY(0)}
+
+
+/* ============================================================
+   3 · Booking window — "70% booked within the week"
+   Bars grow from the baseline left to right, counter ticks to 70%.
+   ============================================================ */
+.hb-booking-window .hb-card{gap:18px}
+
+.hb-booking-window .hb-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+  height:74px;
+}
+.hb-booking-window .hb-bar{
+  flex:1;
+  border-radius:3px;
+  height:calc(var(--h) * 1%);
+  transform-origin:bottom;
+  transform:scaleY(0);
+  transition:transform var(--duration-slow) var(--ease-overshoot) var(--d,0s);
+}
+.hb-booking-window.hb-in-view .hb-bar{transform:scaleY(1)}
+
+.hb-booking-window .hb-axis{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--color-placeholder);
+}
+
+.hb-booking-window .hb-stat{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  margin:0;
+  font-size:12px;
+}
+.hb-booking-window .hb-stat strong{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:var(--tracking-tight);
+  font-variant-numeric:tabular-nums;
+  color:var(--color-ocean);
+}
+
+
+/* ============================================================
+   4 · Right product — AI match
+   Context dot pops, rows slide in from the left, match
+   percentages count up.
+   ============================================================ */
+.hb-match .hb-card{gap:14px}
+
+.hb-match .hb-context{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+}
+.hb-match .hb-dot{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  border-radius:var(--radius-full);
+  background:var(--color-tint-teal);
+  transform:scale(0);
+  transition:transform var(--duration-fast) var(--ease-overshoot) 0.05s;
+}
+.hb-match.hb-in-view .hb-dot{transform:scale(1)}
+
+.hb-match .hb-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  transform:translateX(-10px);
+  transition:opacity var(--duration-base) var(--ease-out) var(--d,0s),
+             transform var(--duration-base) var(--ease-out) var(--d,0s);
+}
+.hb-match.hb-in-view .hb-row{opacity:1;transform:translateX(0)}
+
+.hb-match .hb-thumb{
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  border-radius:6px;
+}
+.hb-match .hb-label{
+  flex:1;
+  font-size:12px;
+  line-height:16px;
+}
+.hb-match .hb-pct{
+  width:34px;
+  flex-shrink:0;
+  font-size:12px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--color-ocean);
+}
+.hb-match .hb-row-muted .hb-label{color:var(--color-placeholder)}
+.hb-match .hb-row-muted .hb-pct{color:var(--color-placeholder);font-weight:500}
+
+
+/* ============================================================
+   Reduced motion — show the resolved state, skip the transition.
+   reveal.js also short-circuits its counters under this query.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  .hb-anim .hb-rule,
+  .hb-spend-trip .hb-row,
+  .hb-storefront .hb-avatar,
+  .hb-storefront .hb-thumb,
+  .hb-storefront .hb-line,
+  .hb-storefront .hb-cta,
+  .hb-booking-window .hb-bar,
+  .hb-match .hb-dot,
+  .hb-match .hb-row{
+    transition:none;
+    opacity:1;
+    transform:none;
+  }
+  .hb-spend-trip.hb-in-view .hb-zero{animation:none}
+  .hb-match.hb-in-view .hb-row-muted{opacity:1}
+}

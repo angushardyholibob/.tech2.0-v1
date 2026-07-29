@@ -1,0 +1,90 @@
+/* ============================================================
+   holibob.tech 2.0 — design tokens
+   Single source of truth. Mirrors the token set in the Paper
+   file "holibob.tech 2.0". Page CSS and animation CSS both
+   read from here — do not redeclare these values elsewhere.
+   ============================================================ */
+:root{
+
+  /* ---- brand · Holibob Pantone set ---- */
+  --color-ocean:#005C77;        /* PANTONE 7708 C */
+  --color-teal:#3FC1AC;         /* PANTONE 333 C  */
+  --color-ink:#333F48;          /* PANTONE 432 C  */
+  --color-pink:#F4546F;         /* PANTONE 191 C  */
+  --color-gold:#FFC72C;         /* PANTONE 123 C  */
+  --color-cyan:#41B6E6;         /* PANTONE 637 C  */
+
+  /* ---- neutrals ---- */
+  --color-paper:#FFFFFF;
+  --color-muted:#5F6B75;
+  --color-placeholder:#8A8A92;
+  --color-hairline:#E4E6E8;
+  --color-well:#F2F4F5;
+  --color-field:#F6F7F8;
+  --color-skeleton:#E8E8EC;
+  --color-bar-grey:#E3E3E8;
+
+  /* ---- derived, text-safe ---- */
+  --color-pink-text:#D0234A;    /* --color-pink is too light for text */
+
+  /* ---- teal ramp · used by the animated bar charts ----
+     Steps interpolate up to brand teal so the chart resolves
+     on-palette rather than on an approximation of it. */
+  --color-teal-100:#D3F0EB;
+  --color-teal-200:#A9E2D6;
+  --color-teal-300:#7FD5C7;
+  --color-teal-400:var(--color-teal);
+  --color-teal-wash:#E6F7F4;
+
+  /* ---- tints · card and thumbnail fills ---- */
+  --color-tint-teal:#D3F0EB;
+  --color-tint-cyan:#D8EFF9;
+  --color-tint-pink:#FDDEE4;
+
+  /* ---- partner brand ---- */
+  --color-otb-blue:#0B2A6B;
+  --color-otb-yellow:#FFE300;
+
+  /* ---- type ---- */
+  --font-display:"Inter Tight",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --text-label:12px;
+  --text-sm:15px;
+  --text-body:18px;
+  --text-lg:24px;
+  --text-h2:44px;
+  --text-h1:68px;
+  --text-display:104px;
+
+  --font-weight-regular:400;
+  --font-weight-medium:500;
+  --font-weight-bold:700;
+
+  --tracking-tight:-0.03em;
+  --tracking-normal:0em;
+  --tracking-caps:0.14em;
+  --leading-tight:100%;
+  --leading-body:28px;
+
+  /* ---- geometry ---- */
+  --radius-none:0px;
+  --radius-sm:4px;
+  --radius-md:10px;
+  --radius-xl:14px;
+  --radius-full:999px;
+
+  --spacing-gutter:80px;
+  --container-page:1440px;
+  --breakpoint-desktop:1280px;
+
+  /* ---- motion ----
+     Shared by every animated component so timing reads as one
+     system. Overshoot easing is deliberate: it gives the bars
+     and thumbnails a little life on entry. */
+  --ease-overshoot:cubic-bezier(0.34,1.4,0.5,1);
+  --ease-out:cubic-bezier(0.33,1,0.68,1);
+  --duration-fast:0.4s;
+  --duration-base:0.45s;
+  --duration-slow:0.55s;
+}

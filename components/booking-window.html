@@ -1,156 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When They Book — Animated</title>
-<style>
-  /* ---- Scoped to .hb-booking-window so it can drop into any page ---- */
-  .hb-booking-window {
-    --hb-mint: #dff3ec;
-    --hb-card: #ffffff;
-    --hb-grey-bar: #e9ecee;
-    --hb-teal-1: #b8e8dc;
-    --hb-teal-2: #7fd8c2;
-    --hb-teal-3: #3cc39f;
-    --hb-teal-4: #2bb890;
-    --hb-coral: #f4485e;
-    --hb-navy: #1e3a4c;
-    --hb-grey-text: #8a9aa4;
-
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    background: var(--hb-mint);
-    border-radius: 24px;
-    padding: 28px;
-    max-width: 340px;
-    box-sizing: border-box;
-  }
-
-  .hb-booking-window .hb-card {
-    background: var(--hb-card);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 2px 10px rgba(30, 58, 76, 0.06);
-  }
-
-  .hb-booking-window .hb-eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: var(--hb-navy);
-    text-transform: uppercase;
-    margin: 0 0 22px;
-  }
-
-  .hb-booking-window .hb-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    height: 120px;
-  }
-
-  .hb-booking-window .hb-bar {
-    flex: 1;
-    border-radius: 6px;
-    height: calc(var(--h) * 1%);
-    transform-origin: bottom;
-    transform: scaleY(0);
-    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1);
-    transition-delay: var(--d);
-  }
-
-  .hb-booking-window.hb-in-view .hb-bar { transform: scaleY(1); }
-
-  .hb-booking-window .hb-axis {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--hb-grey-text);
-    margin-top: 10px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #eef1f3;
-  }
-
-  .hb-booking-window .hb-stat {
-    margin-top: 14px;
-    font-size: 14px;
-    color: var(--hb-navy);
-  }
-
-  .hb-booking-window .hb-stat strong {
-    font-size: 26px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    margin-right: 6px;
-  }
-
-  /* Respect users who prefer reduced motion: show final state instantly */
-  @media (prefers-reduced-motion: reduce) {
-    .hb-booking-window .hb-bar { transition: none; transform: scaleY(1); }
-  }
-</style>
-</head>
-<body style="margin:0; padding:40px; background:#f7f9f9;">
-
-<div class="hb-booking-window" id="hbBookingWindow">
+<!-- booking-window · "70% are booked within the week of consumption"
+     Needs assets/animations.css + assets/reveal.js -->
+<div class="hb-anim hb-booking-window" data-hb-reveal>
   <div class="hb-card">
-    <p class="hb-eyebrow">When They Book</p>
+    <p class="hb-eyebrow">When they book</p>
     <div class="hb-bars" role="img" aria-label="Bar chart showing bookings concentrate in the final week before the experience: 70% are booked in the final week.">
-      <div class="hb-bar" style="--h:8;  --d:0s;    background:var(--hb-grey-bar)"></div>
-      <div class="hb-bar" style="--h:11; --d:0.08s; background:var(--hb-grey-bar)"></div>
-      <div class="hb-bar" style="--h:14; --d:0.16s; background:var(--hb-grey-bar)"></div>
-      <div class="hb-bar" style="--h:34; --d:0.24s; background:var(--hb-teal-1)"></div>
-      <div class="hb-bar" style="--h:52; --d:0.32s; background:var(--hb-teal-2)"></div>
-      <div class="hb-bar" style="--h:74; --d:0.40s; background:var(--hb-teal-3)"></div>
-      <div class="hb-bar" style="--h:88; --d:0.48s; background:var(--hb-teal-4)"></div>
-      <div class="hb-bar" style="--h:100;--d:0.58s; background:var(--hb-coral)"></div>
+      <div class="hb-bar" style="--h:8;  --d:0s;    background:var(--color-bar-grey)"></div>
+      <div class="hb-bar" style="--h:11; --d:0.08s; background:var(--color-bar-grey)"></div>
+      <div class="hb-bar" style="--h:14; --d:0.16s; background:var(--color-bar-grey)"></div>
+      <div class="hb-bar" style="--h:34; --d:0.24s; background:var(--color-teal-100)"></div>
+      <div class="hb-bar" style="--h:52; --d:0.32s; background:var(--color-teal-200)"></div>
+      <div class="hb-bar" style="--h:74; --d:0.40s; background:var(--color-teal-300)"></div>
+      <div class="hb-bar" style="--h:88; --d:0.48s; background:var(--color-teal-400)"></div>
+      <div class="hb-bar" style="--h:100;--d:0.58s; background:var(--color-pink)"></div>
     </div>
     <div class="hb-axis">
       <span>8 weeks out</span>
       <span>in destination</span>
     </div>
-    <p class="hb-stat"><strong id="hbCounter">0%</strong>booked in the final week</p>
+    <div class="hb-rule" style="--d:0.6s"></div>
+    <p class="hb-stat">
+      <strong data-count-to="70" data-count-delay="200" data-count-duration="1100">0%</strong>
+      <span>booked in the final week</span>
+    </p>
   </div>
 </div>
-
-<script>
-(function () {
-  var root = document.getElementById('hbBookingWindow');
-  var counter = document.getElementById('hbCounter');
-  var target = 70;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function runCounter() {
-    if (reduced) { counter.textContent = target + '%'; return; }
-    var start = null, duration = 1100;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      // ease-out cubic
-      var eased = 1 - Math.pow(1 - p, 3);
-      counter.textContent = Math.round(eased * target) + '%';
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  function activate() {
-    root.classList.add('hb-in-view');
-    runCounter();
-  }
-
-  if ('IntersectionObserver' in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { activate(); io.disconnect(); }
-      });
-    }, { threshold: 0.4 });
-    io.observe(root);
-  } else {
-    activate();
-  }
-})();
-</script>
-
-</body>
-</html>
