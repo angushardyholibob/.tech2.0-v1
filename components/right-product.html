@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right Product, Right Place, Right Time — Animated</title>
+<style>
+  .hb-match {
+    --hb-mint: #dff3ec;
+    --hb-card: #ffffff;
+    --hb-navy: #1e3a4c;
+    --hb-grey-text: #8a9aa4;
+    --hb-teal: #17a58a;
+    --hb-blue: #2a7fc9;
+    --hb-thumb-1: #cdeee0;
+    --hb-thumb-2: #d4eaf9;
+    --hb-thumb-3: #e8eaec;
+    --hb-dot: #a9e3d2;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--hb-mint);
+    border-radius: 24px;
+    padding: 28px;
+    max-width: 360px;
+    box-sizing: border-box;
+  }
+
+  .hb-match .hb-card {
+    background: var(--hb-card);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(30, 58, 76, 0.06);
+  }
+
+  .hb-match .hb-context {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hb-navy);
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eef1f3;
+    margin-bottom: 14px;
+  }
+
+  .hb-match .hb-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--hb-dot);
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.34, 1.5, 0.5, 1) 0.05s;
+  }
+
+  .hb-match.hb-in-view .hb-dot { transform: scale(1); }
+
+  .hb-match .hb-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition-delay: var(--d);
+  }
+
+  .hb-match.hb-in-view .hb-row { opacity: 1; transform: translateX(0); }
+
+  .hb-match.hb-in-view .hb-row-muted { opacity: 0.55; }
+
+  .hb-match .hb-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .hb-match .hb-label {
+    flex: 1;
+    font-size: 13px;
+    color: var(--hb-navy);
+    line-height: 1.3;
+  }
+
+  .hb-match .hb-row-muted .hb-label { color: var(--hb-grey-text); }
+
+  .hb-match .hb-pct {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 38px;
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hb-match .hb-dot,
+    .hb-match .hb-row { transition: none; opacity: 1; transform: none; }
+    .hb-match.hb-in-view .hb-row-muted { opacity: 0.55; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:40px; background:#f7f9f9;">
+
+<div class="hb-match" id="hbMatch">
+  <div class="hb-card" role="img" aria-label="Personalised experience matches for a family in Kyoto on Friday: bamboo grove e-bike tour 96% match, ramen making kids welcome 91% match, sake tasting over-20s only 12% match.">
+    <div class="hb-context"><span class="hb-dot"></span><span>Family &middot; Kyoto &middot; Fri</span></div>
+    <div class="hb-row" style="--d:0.2s">
+      <span class="hb-thumb" style="background:var(--hb-thumb-1)"></span>
+      <span class="hb-label">Bamboo grove e-bike tour</span>
+      <span class="hb-pct" style="color:var(--hb-teal)" data-target="96">0%</span>
+    </div>
+    <div class="hb-row" style="--d:0.4s">
+      <span class="hb-thumb" style="background:var(--hb-thumb-2)"></span>
+      <span class="hb-label">Ramen making, kids welcome</span>
+      <span class="hb-pct" style="color:var(--hb-blue)" data-target="91">0%</span>
+    </div>
+    <div class="hb-row hb-row-muted" style="--d:0.6s">
+      <span class="hb-thumb" style="background:var(--hb-thumb-3)"></span>
+      <span class="hb-label">Sake tasting, 20+</span>
+      <span class="hb-pct" style="color:var(--hb-grey-text); font-weight:600" data-target="12">0%</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('hbMatch');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countUp(el, delay) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    if (reduced) { el.textContent = target + '%'; return; }
+    setTimeout(function () {
+      var start = null, duration = 900;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + '%';
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, delay);
+  }
+
+  function activate() {
+    root.classList.add('hb-in-view');
+    var pcts = root.querySelectorAll('.hb-pct');
+    countUp(pcts[0], 250);
+    countUp(pcts[1], 450);
+    countUp(pcts[2], 650);
+  }
+
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { activate(); io.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    io.observe(root);
+  } else {
+    activate();
+  }
+})();
+</script>
+
+</body>
+</html>
