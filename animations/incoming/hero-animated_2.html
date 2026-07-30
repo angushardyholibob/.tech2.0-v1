@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holibob Hero — Animated</title>
+<style>
+  .hb-hero {
+    /* Swap these for your official Pantone hex values */
+    --hb-teal: #2fbfa4;        /* Pantone 333 C */
+    --hb-charcoal: #333f48;    /* Pantone 432 C */
+    --hb-coral: #f0475c;       /* Pantone 191 C */
+    --hb-deepteal: #00617f;    /* Pantone 7708 C */
+    --hb-yellow: #ffc72c;      /* Pantone 123 C */
+    --hb-cyan: #4ec3e4;        /* Pantone 637 C */
+    --hb-grey-panel: #e9ebed;
+    --hb-grey-text: #8a9aa4;
+    --hb-thumb-mint: #cdeee0;
+    --hb-thumb-blue: #d4eaf9;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    position: relative;
+    max-width: 660px;
+    padding: 48px 24px 78px;
+    box-sizing: border-box;
+  }
+
+  /* ---- background accent ---- */
+  .hb-hero .hb-circle { position: absolute; border-radius: 50%; z-index: 3; }
+  .hb-hero .hb-circle-dot {
+    width: 18px; height: 18px;
+    background: var(--hb-yellow);
+    top: 74px; left: 40px;
+    z-index: 0;
+    transform: scale(0);
+    transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1) 0.5s;
+  }
+  .hb-hero.hb-in-view .hb-circle { transform: scale(1); }
+
+  /* slow ambient float after entrance */
+  .hb-hero.hb-settled .hb-circle-dot { animation: hb-float 8s ease-in-out 1s infinite; }
+  @keyframes hb-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -7px; }
+  }
+
+  /* ---- base panel ---- */
+  .hb-hero .hb-panel {
+    position: relative;
+    z-index: 1;
+    background: var(--hb-grey-panel);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 24px 60px -24px rgba(51, 63, 72, 0.28);
+  }
+
+  /* ---- search bar ---- */
+  .hb-hero .hb-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 8px 8px 8px 16px;
+    box-shadow: 0 4px 14px rgba(51, 63, 72, 0.08);
+    margin-bottom: 20px;
+  }
+  .hb-hero .hb-search svg { flex-shrink: 0; }
+  .hb-hero .hb-query {
+    flex: 1;
+    font-size: 14px;
+    color: var(--hb-charcoal);
+    white-space: nowrap;
+    overflow: hidden;
+    min-height: 1.2em;
+  }
+  .hb-hero .hb-caret {
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    background: var(--hb-charcoal);
+    vertical-align: text-bottom;
+    animation: hb-blink 0.9s steps(1) infinite;
+  }
+  .hb-hero.hb-typed .hb-caret { display: none; }
+  @keyframes hb-blink { 50% { opacity: 0; } }
+
+  .hb-hero .hb-search-btn {
+    background: var(--hb-deepteal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-family: inherit;
+  }
+  .hb-hero.hb-typed .hb-search-btn { animation: hb-btn-press 0.45s ease 0.15s; }
+  @keyframes hb-btn-press {
+    0%, 100% { transform: scale(1); }
+    40%      { transform: scale(0.93); }
+  }
+
+  /* ---- experience cards ---- */
+  .hb-hero .hb-cards { display: flex; gap: 16px; margin-bottom: 16px; }
+  .hb-hero .hb-exp {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 10px 24px -10px rgba(51, 63, 72, 0.22);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1.1, 0.4, 1);
+    transition-delay: var(--d);
+  }
+  .hb-hero.hb-results .hb-exp { opacity: 1; transform: translateY(0); }
+
+  .hb-hero .hb-img { position: relative; height: 118px; border-radius: 10px; margin-bottom: 12px; }
+  .hb-hero .hb-badge {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--hb-charcoal);
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.34, 1.6, 0.5, 1);
+    transition-delay: calc(var(--d) + 0.3s);
+  }
+  .hb-hero.hb-results .hb-badge { transform: scale(1); }
+  .hb-hero .hb-badge-new { background: var(--hb-cyan); color: #ffffff; }
+
+  .hb-hero .hb-exp h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--hb-charcoal);
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .hb-hero .hb-meta { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--hb-grey-text); }
+  .hb-hero .hb-star { color: var(--hb-yellow); font-size: 13px; }
+  .hb-hero .hb-rating { font-weight: 700; color: var(--hb-charcoal); }
+  .hb-hero .hb-price { font-weight: 700; color: var(--hb-deepteal); }
+
+  /* ---- revenue widget ---- */
+  .hb-hero .hb-rev {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 10px 24px -10px rgba(51, 63, 72, 0.22);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease 0.35s, transform 0.55s cubic-bezier(0.22, 1.1, 0.4, 1) 0.35s;
+  }
+  .hb-hero.hb-results .hb-rev { opacity: 1; transform: translateY(0); }
+
+  .hb-hero .hb-rev-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .hb-hero .hb-rev-label { font-size: 12px; color: var(--hb-grey-text); }
+  .hb-hero .hb-rev-figure {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--hb-charcoal);
+    font-variant-numeric: tabular-nums;
+  }
+  .hb-hero .hb-rev-delta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hb-teal);
+    margin-left: 6px;
+    display: inline-block;
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.34, 1.6, 0.5, 1) 1.5s;
+  }
+  .hb-hero.hb-results .hb-rev-delta { transform: scale(1); }
+
+  .hb-hero .hb-rev-bars { display: flex; align-items: flex-end; gap: 7px; height: 54px; }
+  .hb-hero .hb-rbar {
+    flex: 1;
+    border-radius: 5px;
+    height: calc(var(--h) * 1%);
+    background: var(--hb-thumb-mint);
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1);
+    transition-delay: var(--bd);
+  }
+  .hb-hero.hb-results .hb-rbar { transform: scaleY(1); }
+  .hb-hero .hb-rbar-strong { background: var(--hb-teal); }
+  .hb-hero .hb-rbar-coral  { background: var(--hb-coral); }
+
+  /* ---- booking toast ---- */
+  .hb-hero .hb-toast {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 54px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    box-sizing: border-box;
+    background: var(--hb-charcoal);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 13px;
+    box-shadow: 0 14px 30px -8px rgba(51, 63, 72, 0.45);
+    opacity: 0;
+    transform: translateX(90px);
+    transition: opacity 0.3s ease 2.1s, transform 0.6s cubic-bezier(0.22, 1.1, 0.4, 1) 2.1s;
+  }
+  .hb-hero.hb-results .hb-toast { opacity: 1; transform: translateX(0); }
+  .hb-hero .hb-toast-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--hb-teal);
+    flex-shrink: 0;
+  }
+  .hb-hero.hb-settled .hb-toast-dot { animation: hb-pulse 2.2s ease-in-out infinite; }
+  @keyframes hb-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(47, 191, 164, 0.55); }
+    50%      { box-shadow: 0 0 0 6px rgba(47, 191, 164, 0); }
+  }
+  .hb-hero .hb-toast strong { color: var(--hb-yellow); }
+
+  /* ---- NPS brand-love card ---- */
+  .hb-hero .hb-nps {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 0 16px 0 9px;
+    box-shadow: 0 14px 30px -8px rgba(51, 63, 72, 0.28);
+    opacity: 0;
+    transform: translateX(90px);
+    transition: opacity 0.3s ease 2.7s, transform 0.6s cubic-bezier(0.22, 1.1, 0.4, 1) 2.7s;
+  }
+  .hb-hero.hb-results .hb-nps { opacity: 1; transform: translateX(0); }
+  .hb-hero .hb-nps-heart {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #fde8eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .hb-hero.hb-settled .hb-nps-heart { animation: hb-heartbeat 2.8s ease-in-out infinite; }
+  @keyframes hb-heartbeat {
+    0%, 100% { transform: scale(1); }
+    12%      { transform: scale(1.14); }
+    24%      { transform: scale(1); }
+  }
+  .hb-hero .hb-nps-text {
+    font-size: 13px;
+    color: var(--hb-grey-text);
+    white-space: nowrap;
+  }
+  .hb-hero .hb-nps-text strong {
+    font-weight: 800;
+    color: var(--hb-charcoal);
+  }
+  .hb-hero .hb-nps-text em {
+    font-style: normal;
+    color: var(--hb-teal);
+  }
+
+  /* ---- reduced motion: jump straight to final state ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .hb-hero * { transition: none !important; animation: none !important; }
+    .hb-hero .hb-circle, .hb-hero .hb-badge, .hb-hero .hb-rev-delta { transform: scale(1) !important; }
+    .hb-hero .hb-exp, .hb-hero .hb-rev, .hb-hero .hb-toast, .hb-hero .hb-nps { opacity: 1 !important; transform: none !important; }
+    .hb-hero .hb-rbar { transform: scaleY(1) !important; }
+    .hb-hero .hb-caret { display: none; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:40px; background:#f7f9f9;">
+
+<div class="hb-hero" id="hbHero" role="img" aria-label="Product mockup: searching things to do in Kyoto returns bestseller and new experiences, with April experience revenue of £48,210, up 22%, a live booking notification, and a brand love score of NPS +12.">
+  <span class="hb-circle hb-circle-dot"></span>
+
+  <div class="hb-panel">
+    <div class="hb-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a9aa4" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <span class="hb-query"><span id="hbQueryText"></span><span class="hb-caret"></span></span>
+      <button class="hb-search-btn" tabindex="-1">Search</button>
+    </div>
+
+    <div class="hb-cards">
+      <div class="hb-exp" style="--d:0s">
+        <div class="hb-img" style="background:var(--hb-thumb-mint)">
+          <span class="hb-badge" style="--d:0s">BESTSELLER</span>
+        </div>
+        <h3>Fushimi Inari at sunrise, private guide</h3>
+        <div class="hb-meta">
+          <span class="hb-star">&#9733;</span>
+          <span class="hb-rating">4.9</span>
+          <span>(2,411)</span>
+          <span>&middot;</span>
+          <span class="hb-price">&pound;62</span>
+        </div>
+      </div>
+      <div class="hb-exp" style="--d:0.18s">
+        <div class="hb-img" style="background:var(--hb-thumb-blue)">
+          <span class="hb-badge hb-badge-new" style="--d:0.18s">NEW</span>
+        </div>
+        <h3>Nishiki market food walk, small group</h3>
+        <div class="hb-meta">
+          <span class="hb-star">&#9733;</span>
+          <span class="hb-rating">4.8</span>
+          <span>(867)</span>
+          <span>&middot;</span>
+          <span class="hb-price">&pound;41</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hb-rev">
+      <div class="hb-rev-top">
+        <span class="hb-rev-label">Experience revenue &middot; April</span>
+        <span><span class="hb-rev-figure" id="hbRevFigure">&pound;0</span><span class="hb-rev-delta">+22%</span></span>
+      </div>
+      <div class="hb-rev-bars">
+        <div class="hb-rbar" style="--h:22;  --bd:0.55s"></div>
+        <div class="hb-rbar" style="--h:34;  --bd:0.63s"></div>
+        <div class="hb-rbar" style="--h:28;  --bd:0.71s"></div>
+        <div class="hb-rbar" style="--h:46;  --bd:0.79s"></div>
+        <div class="hb-rbar" style="--h:38;  --bd:0.87s"></div>
+        <div class="hb-rbar hb-rbar-strong" style="--h:68;  --bd:0.95s"></div>
+        <div class="hb-rbar hb-rbar-coral"  style="--h:100; --bd:1.05s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hb-toast">
+    <span class="hb-toast-dot"></span>
+    <span>New booking &middot; <strong>&pound;213</strong> captured</span>
+  </div>
+
+  <div class="hb-nps">
+    <span class="hb-nps-heart">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#f0475c"><path d="M12 20.5 L4.5 13 A4.6 4.6 0 0 1 11 6.2 L12 7.2 L13 6.2 A4.6 4.6 0 0 1 19.5 13 Z"/></svg>
+    </span>
+    <span class="hb-nps-text">Brand love &middot; <strong><em>+12</em> NPS</strong></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('hbHero');
+  var queryEl = document.getElementById('hbQueryText');
+  var revEl = document.getElementById('hbRevFigure');
+  var queryStr = 'Things to do in Kyoto \u00b7 12\u201314 Apr';
+  var revTarget = 48210;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeQuery(done) {
+    var i = 0;
+    (function tick() {
+      queryEl.textContent = queryStr.slice(0, ++i);
+      if (i < queryStr.length) {
+        setTimeout(tick, 34 + Math.random() * 40);
+      } else {
+        root.classList.add('hb-typed');
+        setTimeout(done, 380);
+      }
+    })();
+  }
+
+  function countRevenue() {
+    var start = null, duration = 1300;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      revEl.textContent = '\u00a3' + Math.round(eased * revTarget).toLocaleString('en-GB');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function activate() {
+    if (reduced) {
+      root.classList.add('hb-in-view', 'hb-typed', 'hb-results');
+      queryEl.textContent = queryStr;
+      revEl.textContent = '\u00a3' + revTarget.toLocaleString('en-GB');
+      return;
+    }
+    root.classList.add('hb-in-view');
+    setTimeout(function () {
+      typeQuery(function () {
+        root.classList.add('hb-results');
+        setTimeout(countRevenue, 550);
+        setTimeout(function () { root.classList.add('hb-settled'); }, 2800);
+      });
+    }, 500);
+  }
+
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { activate(); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(root);
+  } else {
+    activate();
+  }
+})();
+</script>
+
+</body>
+</html>

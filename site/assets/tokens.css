@@ -14,6 +14,14 @@
   --color-gold:#FFC72C;         /* PANTONE 123 C  */
   --color-cyan:#41B6E6;         /* PANTONE 637 C  */
 
+  /* ---- brand · logo lockup ----
+     The wordmark asset (Holibob-logo.svg) ships filled with its own
+     teal, which is brighter than Pantone 333 C. Deliberately kept as
+     a separate token rather than snapped to --color-teal so the mark
+     matches the supplied file exactly. Use it ONLY for the lockup —
+     everything else on the page stays on the Pantone set above. */
+  --color-logo-teal:#2ED9C3;
+
   /* ---- neutrals ---- */
   --color-paper:#FFFFFF;
   --color-muted:#5F6B75;

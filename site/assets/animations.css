@@ -1,0 +1,762 @@
+/* ============================================================
+   holibob.tech 2.0 — animated quadrant components
+   Four in-view animations that replace the static mocks in the
+   "What's in it for you" quadrant.
+
+   Geometry is deliberately identical to the static mocks they
+   replace (298px well, 254px card, 14px / 10px radii, no shadow)
+   so the page composition is unchanged and only motion is added.
+   All colour comes from tokens.css.
+
+   Motion is opt-in per element via the .hb-in-view class, which
+   assets/reveal.js adds when the component scrolls into view.
+   ============================================================ */
+
+/* ---------- shared shell ---------- */
+.hb-anim{
+  width:298px;
+  height:298px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  background:var(--color-teal-wash);
+  border-radius:var(--radius-xl);
+  font-family:inherit; /* page owns the body stack; don't fork it here */
+  color:var(--color-ink);
+}
+.hb-anim *{box-sizing:border-box}
+
+.hb-anim .hb-card{
+  width:254px;
+  padding:20px;
+  background:var(--color-paper);
+  border-radius:var(--radius-md);
+  display:flex;
+  flex-direction:column;
+}
+
+.hb-anim .hb-eyebrow{
+  margin:0;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--color-placeholder);
+}
+
+.hb-anim .hb-rule{
+  height:1px;
+  background:var(--color-hairline);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform var(--duration-slow) var(--ease-out) var(--d,0s);
+}
+.hb-anim.hb-in-view .hb-rule{transform:scaleX(1)}
+
+
+/* ============================================================
+   1 · Spend per trip — "That spend is being lost"
+   Rows fade up in sequence, then the £0 pulses once.
+   ============================================================ */
+.hb-spend-trip .hb-card{gap:15px}
+
+.hb-spend-trip .hb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity var(--duration-base) var(--ease-out) var(--d,0s),
+             transform var(--duration-base) var(--ease-out) var(--d,0s);
+}
+.hb-spend-trip.hb-in-view .hb-row{opacity:1;transform:translateY(0)}
+
+.hb-spend-trip .hb-tag{
+  width:70px;
+  flex-shrink:0;
+  font-weight:500;
+}
+.hb-spend-trip .hb-row-final span:first-child{font-weight:600}
+
+.hb-spend-trip .hb-zero{
+  width:70px;
+  flex-shrink:0;
+  font-weight:600;
+  color:var(--color-pink-text);
+}
+.hb-spend-trip.hb-in-view .hb-zero{
+  animation:hb-pulse 0.6s var(--ease-out) 1.35s both;
+}
+
+@keyframes hb-pulse{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+
+
+/* ============================================================
+   2 · Excursions storefront — "Drive repeat bookings"
+   Avatar pops, thumbnails scale in, skeleton lines wipe,
+   CTA rises last.
+   ============================================================ */
+.hb-storefront .hb-card{gap:14px}
+
+.hb-storefront .hb-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.hb-storefront .hb-brand{
+  font-family:var(--font-display);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:var(--tracking-tight);
+  color:var(--color-otb-blue);
+}
+.hb-storefront .hb-avatar{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+  border-radius:var(--radius-full);
+  background:var(--color-otb-blue);
+  transform:scale(0);
+  transition:transform var(--duration-fast) var(--ease-overshoot) 0.1s;
+}
+.hb-storefront.hb-in-view .hb-avatar{transform:scale(1)}
+
+.hb-storefront .hb-thumbs{display:flex;gap:8px}
+.hb-storefront .hb-thumb{
+  width:66px;
+  height:52px;
+  border-radius:6px;
+  opacity:0;
+  transform:scale(0.6);
+  transition:transform var(--duration-slow) var(--ease-overshoot) var(--d,0s),
+             opacity var(--duration-fast) var(--ease-out) var(--d,0s);
+}
+.hb-storefront.hb-in-view .hb-thumb{opacity:1;transform:scale(1)}
+
+.hb-storefront .hb-lines{display:flex;flex-direction:column;gap:5px}
+.hb-storefront .hb-line{
+  height:7px;
+  border-radius:var(--radius-full);
+  background:var(--color-skeleton);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform var(--duration-slow) var(--ease-out) var(--d,0s);
+}
+.hb-storefront.hb-in-view .hb-line{transform:scaleX(1)}
+
+.hb-storefront .hb-cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:32px;
+  border:none;
+  border-radius:7px;
+  background:var(--color-cyan);
+  color:var(--color-otb-blue);
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:600;
+  cursor:default;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity var(--duration-base) var(--ease-out) 0.85s,
+             transform var(--duration-base) var(--ease-out) 0.85s;
+}
+.hb-storefront.hb-in-view .hb-cta{opacity:1;transform:translateY(0)}
+
+
+/* ============================================================
+   3 · Booking window — "70% booked within the week"
+   Bars grow from the baseline left to right, counter ticks to 70%.
+   ============================================================ */
+.hb-booking-window .hb-card{gap:18px}
+
+.hb-booking-window .hb-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+  height:74px;
+}
+.hb-booking-window .hb-bar{
+  flex:1;
+  border-radius:3px;
+  height:calc(var(--h) * 1%);
+  transform-origin:bottom;
+  transform:scaleY(0);
+  transition:transform var(--duration-slow) var(--ease-overshoot) var(--d,0s);
+}
+.hb-booking-window.hb-in-view .hb-bar{transform:scaleY(1)}
+
+.hb-booking-window .hb-axis{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--color-placeholder);
+}
+
+.hb-booking-window .hb-stat{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  margin:0;
+  font-size:12px;
+}
+.hb-booking-window .hb-stat strong{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:var(--tracking-tight);
+  font-variant-numeric:tabular-nums;
+  color:var(--color-ocean);
+}
+
+
+/* ============================================================
+   4 · Right product — AI match
+   Context dot pops, rows slide in from the left, match
+   percentages count up.
+   ============================================================ */
+.hb-match .hb-card{gap:14px}
+
+.hb-match .hb-context{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+}
+.hb-match .hb-dot{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  border-radius:var(--radius-full);
+  background:var(--color-tint-teal);
+  transform:scale(0);
+  transition:transform var(--duration-fast) var(--ease-overshoot) 0.05s;
+}
+.hb-match.hb-in-view .hb-dot{transform:scale(1)}
+
+.hb-match .hb-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  transform:translateX(-10px);
+  transition:opacity var(--duration-base) var(--ease-out) var(--d,0s),
+             transform var(--duration-base) var(--ease-out) var(--d,0s);
+}
+.hb-match.hb-in-view .hb-row{opacity:1;transform:translateX(0)}
+
+.hb-match .hb-thumb{
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  border-radius:6px;
+}
+.hb-match .hb-label{
+  flex:1;
+  font-size:12px;
+  line-height:16px;
+}
+.hb-match .hb-pct{
+  width:34px;
+  flex-shrink:0;
+  font-size:12px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--color-ocean);
+}
+.hb-match .hb-row-muted .hb-label{color:var(--color-placeholder)}
+.hb-match .hb-row-muted .hb-pct{color:var(--color-placeholder);font-weight:500}
+
+
+/* ============================================================
+   5 · Hero visual — the product mockup in S1
+
+   Two variants, one per page, deliberately kept independent so a
+   change to one cannot reach the other:
+
+     .hb-hero-a  index.html      elevated, 581px  (5a below)
+     .hb-hero-b  version-b.html  flat, 620px      (5b below)
+
+   Both are static: nothing here moves, so neither carries reveal
+   hooks and reveal.js never sees them. They live in this file
+   because they are component partials like the four above, not
+   page furniture.
+   ============================================================ */
+
+
+/* ============================================================
+   5a · Version A hero — ported from the Paper board
+        "Homepage — edit · 30 Jul"
+
+   581px panel on a 22px radius, cards on flex:1, 118px
+   thumbnails, bars on 7px gaps. No background dots — they were
+   dropped on that board.
+
+   Unlike the rest of the page this variant is elevated, not flat:
+   the panel, both cards, the search field and both overlays carry
+   a shadow. Every one derives from --color-ink; no new hex.
+
+   The overlays hang off the panel's bottom-right corner — the
+   toast straddles the panel edge, the NPS card clears it.
+   ============================================================ */
+.hb-hero-a{
+  position:relative;
+  width:581px;
+  flex-shrink:0;
+  box-sizing:border-box;
+  font-family:inherit; /* page owns the body stack; don't fork it here */
+  color:var(--color-ink);
+}
+.hb-hero-a *{box-sizing:border-box}
+
+/* ---------- panel ---------- */
+.hb-hero-a .hb-hero-panel{
+  display:flex;
+  flex-direction:column;
+  padding:26px;
+  background:var(--color-hairline);
+  border-radius:22px;
+  box-shadow:0 24px 60px -24px color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+
+/* ---------- search ---------- */
+.hb-hero-a .hb-hero-search{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+  padding:8px 8px 8px 16px;
+  background:var(--color-paper);
+  border-radius:12px;
+  box-shadow:0 4px 14px color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+.hb-hero-a .hb-hero-search svg{flex-shrink:0;color:var(--color-placeholder)}
+.hb-hero-a .hb-hero-q{
+  flex:1;
+  min-width:0;
+  font-size:14px;
+  line-height:20px;
+  color:var(--color-ink);
+  white-space:nowrap;
+  overflow:hidden;
+}
+.hb-hero-a .hb-hero-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 18px;
+  background:var(--color-ocean);
+  border-radius:9px;
+  font-size:13px;
+  line-height:16px;
+  font-weight:var(--font-weight-bold);
+  color:var(--color-paper);
+}
+
+/* ---------- experience cards ---------- */
+.hb-hero-a .hb-hero-cards{display:flex;gap:16px;margin-bottom:16px}
+.hb-hero-a .hb-hero-card{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:12px;
+  background:var(--color-paper);
+  border-radius:14px;
+  box-shadow:0 10px 24px -10px color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+.hb-hero-a .hb-hero-img{
+  position:relative;
+  height:118px;
+  flex-shrink:0;
+  margin-bottom:12px;
+  border-radius:10px;
+}
+.hb-hero-a .hb-hero-chip{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  display:flex;
+  align-items:center;
+  padding:5px 10px;
+  background:var(--color-paper);
+  border-radius:var(--radius-full);
+  font-size:10px;
+  line-height:12px;
+  font-weight:var(--font-weight-bold);
+  letter-spacing:0.08em;
+  color:var(--color-ink);
+}
+/* Board has white on cyan here (~1.9:1). Version B uses ink on cyan
+   for exactly this reason — see 5b. Flagged, not silently changed. */
+.hb-hero-a .hb-hero-chip-new{background:var(--color-cyan);color:var(--color-paper)}
+
+.hb-hero-a .hb-hero-name{
+  margin-bottom:8px;
+  font-size:14px;
+  line-height:19px;
+  font-weight:var(--font-weight-bold);
+}
+.hb-hero-a .hb-hero-stats{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  line-height:16px;
+  color:var(--color-placeholder);
+}
+.hb-hero-a .hb-hero-stats b{font-weight:var(--font-weight-bold);color:var(--color-ink)}
+.hb-hero-a .hb-hero-stats .n{color:var(--color-placeholder)}
+.hb-hero-a .hb-hero-stats .p{font-weight:var(--font-weight-bold);color:var(--color-ocean)}
+.hb-hero-a .hb-hero-star{color:var(--color-gold);font-size:13px;line-height:16px}
+
+/* ---------- revenue widget ---------- */
+.hb-hero-a .hb-hero-rev{
+  display:flex;
+  flex-direction:column;
+  padding:16px 18px;
+  background:var(--color-paper);
+  border-radius:14px;
+  box-shadow:0 10px 24px -10px color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+.hb-hero-a .hb-hero-rev-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.hb-hero-a .hb-hero-lbl{font-size:12px;line-height:16px;color:var(--color-placeholder)}
+.hb-hero-a .hb-hero-amt{
+  font-size:20px;
+  line-height:24px;
+  font-weight:800;
+}
+/* Teal on white is ~1.9:1 at 12px. Version B uses ocean here. Flagged. */
+.hb-hero-a .hb-hero-delta{
+  margin-left:6px;
+  font-size:12px;
+  line-height:16px;
+  font-weight:var(--font-weight-bold);
+  color:var(--color-teal);
+}
+
+.hb-hero-a .hb-hero-bars{display:flex;align-items:flex-end;gap:7px;height:54px}
+.hb-hero-a .hb-hero-bar{
+  flex:1;
+  display:block;
+  border-radius:5px;
+  background:var(--color-tint-teal);
+}
+.hb-hero-a .hb-hero-bar-mid{background:var(--color-teal)}
+.hb-hero-a .hb-hero-bar-peak{background:var(--color-pink)}
+
+/* ---------- floating overlays ----------
+   Both pinned 18px in from the panel's right edge; the toast sits
+   30px below the panel, the NPS card 84px — a 10px gap between the
+   two. */
+.hb-hero-a .hb-hero-toast,
+.hb-hero-a .hb-hero-nps{
+  position:absolute;
+  right:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:44px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:18px;
+  white-space:nowrap;
+}
+
+.hb-hero-a .hb-hero-toast{
+  bottom:-30px;
+  padding:0 16px;
+  background:var(--color-ink);
+  color:var(--color-paper);
+  box-shadow:0 14px 30px -8px color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+.hb-hero-a .hb-hero-toast strong{color:var(--color-gold);font-weight:var(--font-weight-bold)}
+.hb-hero-a .hb-hero-toast-dot{
+  width:8px;
+  height:8px;
+  flex-shrink:0;
+  border-radius:var(--radius-full);
+  background:var(--color-teal);
+}
+
+.hb-hero-a .hb-hero-nps{
+  bottom:-84px;
+  padding:0 16px 0 9px;
+  background:var(--color-paper);
+  box-shadow:0 14px 30px -8px color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+.hb-hero-a .hb-hero-heart{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:var(--radius-full);
+  background:var(--color-tint-pink);
+  color:var(--color-pink);
+}
+.hb-hero-a .hb-hero-nps-text{color:var(--color-placeholder)}
+.hb-hero-a .hb-hero-nps-text strong{font-weight:800;color:var(--color-ink)}
+/* Teal, matching the board. Version B uses ocean. Flagged. */
+.hb-hero-a .hb-hero-nps-text em{font-style:normal;font-weight:800;color:var(--color-teal)}
+
+
+/* ============================================================
+   5b · Version B hero — unchanged from the 28 Jul import
+
+   Flat, 620px panel, 258px cards, 132px thumbnails, 14px / 10px
+   radii, bars 28px on 9px gaps. Keeps the background dots and the
+   .hb-hero-meta wrapper that variant A dropped.
+
+   The two overlays are the one place on this variant that carries
+   a shadow. They float over the grey panel and the white page at
+   the same time, so they need elevation; everything else here
+   stays flat. Both shadows derive from --color-ink, no new hex.
+   ============================================================ */
+.hb-hero-b{
+  position:relative;
+  width:620px;
+  flex-shrink:0;
+  box-sizing:border-box;
+  font-family:inherit; /* page owns the body stack; don't fork it here */
+  color:var(--color-ink);
+}
+.hb-hero-b *{box-sizing:border-box}
+
+/* ---------- background accents ---------- */
+.hb-hero-b .hb-hero-dot{position:absolute;border-radius:var(--radius-full)}
+
+.hb-hero-b .hb-hero-dot-pink{
+  z-index:2;
+  top:-22px;
+  right:-22px;
+  width:64px;
+  height:64px;
+  background:var(--color-pink);
+}
+/* Sits behind the panel, exactly half of it showing past the left
+   edge. Smaller than this and the sliver reads as a glitch. */
+.hb-hero-b .hb-hero-dot-gold{
+  z-index:0;
+  top:70px;
+  left:-15px;
+  width:30px;
+  height:30px;
+  background:var(--color-gold);
+}
+
+/* ---------- panel ---------- */
+.hb-hero-b .hb-hero-panel{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  padding:30px;
+  background:var(--color-hairline);
+  border-radius:var(--radius-xl);
+}
+
+/* ---------- search ---------- */
+.hb-hero-b .hb-hero-search{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:48px;
+  padding:0 6px 0 18px;
+  background:var(--color-paper);
+  border-radius:var(--radius-md);
+}
+.hb-hero-b .hb-hero-search svg{flex-shrink:0;color:var(--color-placeholder)}
+.hb-hero-b .hb-hero-q{
+  flex:1;
+  min-width:0;
+  font-size:14px;
+  color:var(--color-muted);
+  white-space:nowrap;
+  overflow:hidden;
+}
+.hb-hero-b .hb-hero-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:36px;
+  padding:0 16px;
+  background:var(--color-ocean);
+  border-radius:7px;
+  font-size:13px;
+  font-weight:var(--font-weight-medium);
+  color:var(--color-paper);
+}
+
+/* ---------- experience cards ---------- */
+.hb-hero-b .hb-hero-cards{display:flex;gap:20px}
+.hb-hero-b .hb-hero-card{
+  width:258px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:12px;
+  background:var(--color-paper);
+  border-radius:var(--radius-md);
+}
+.hb-hero-b .hb-hero-img{
+  height:132px;
+  border-radius:7px;
+  display:flex;
+  align-items:flex-end;
+  padding:10px;
+}
+.hb-hero-b .hb-hero-chip{
+  padding:5px 10px;
+  background:var(--color-paper);
+  border-radius:var(--radius-full);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  color:var(--color-ink);
+}
+/* Ink on cyan, not white on cyan — same pairing as .hb-storefront .hb-cta. */
+.hb-hero-b .hb-hero-chip-new{background:var(--color-cyan);color:var(--color-ink)}
+
+.hb-hero-b .hb-hero-meta{display:flex;flex-direction:column;gap:7px;padding:0 4px 6px}
+.hb-hero-b .hb-hero-name{
+  font-family:var(--font-display);
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  line-height:20px;
+}
+.hb-hero-b .hb-hero-stats{display:flex;align-items:center;gap:8px;font-size:13px}
+.hb-hero-b .hb-hero-stats b{font-weight:600}
+.hb-hero-b .hb-hero-stats .n{color:var(--color-placeholder)}
+.hb-hero-b .hb-hero-stats .p{color:var(--color-ocean);font-weight:var(--font-weight-medium)}
+.hb-hero-b .hb-hero-star{color:var(--color-gold);font-size:12px;line-height:1}
+
+/* ---------- revenue widget ---------- */
+.hb-hero-b .hb-hero-rev{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding:18px 20px;
+  background:var(--color-paper);
+  border-radius:var(--radius-md);
+}
+.hb-hero-b .hb-hero-rev-top{display:flex;align-items:baseline;justify-content:space-between}
+.hb-hero-b .hb-hero-lbl{font-size:13px;color:var(--color-muted)}
+.hb-hero-b .hb-hero-amt{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:var(--font-weight-bold);
+  letter-spacing:var(--tracking-tight);
+}
+.hb-hero-b .hb-hero-delta{
+  margin-left:10px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--color-ocean);
+}
+
+.hb-hero-b .hb-hero-bars{display:flex;align-items:flex-end;gap:9px;height:56px}
+.hb-hero-b .hb-hero-bar{
+  display:block;
+  width:28px;
+  border-radius:3px;
+  background:var(--color-tint-teal);
+}
+.hb-hero-b .hb-hero-bar-mid{background:var(--color-teal-300)}
+.hb-hero-b .hb-hero-bar-peak{background:var(--color-pink)}
+
+/* ---------- floating overlays ----------
+   Both hang off the right edge, like .hb-hero-dot-pink does at the
+   top. Kept clear of the £48,210 line above and of the bars to
+   their left; the NPS card straddles the panel's bottom edge. */
+.hb-hero-b .hb-hero-toast,
+.hb-hero-b .hb-hero-nps{
+  position:absolute;
+  z-index:2;
+  right:-24px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:44px;
+  border-radius:var(--radius-md);
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.hb-hero-b .hb-hero-toast{
+  bottom:34px;
+  padding:0 16px;
+  background:var(--color-ink);
+  color:var(--color-paper);
+  box-shadow:0 12px 28px -8px color-mix(in srgb, var(--color-ink) 42%, transparent);
+}
+.hb-hero-b .hb-hero-toast strong{color:var(--color-gold);font-weight:var(--font-weight-bold)}
+.hb-hero-b .hb-hero-toast-dot{
+  width:8px;
+  height:8px;
+  flex-shrink:0;
+  border-radius:var(--radius-full);
+  background:var(--color-teal);
+}
+
+.hb-hero-b .hb-hero-nps{
+  bottom:-24px;
+  padding:0 16px 0 9px;
+  background:var(--color-paper);
+  box-shadow:0 12px 28px -10px color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+.hb-hero-b .hb-hero-heart{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:var(--radius-full);
+  background:var(--color-tint-pink);
+  color:var(--color-pink);
+}
+.hb-hero-b .hb-hero-nps-text{color:var(--color-muted)}
+.hb-hero-b .hb-hero-nps-text strong{font-weight:var(--font-weight-bold);color:var(--color-ink)}
+/* Ocean, not teal: brand teal on white is ~1.9:1 and unreadable at 13px. */
+.hb-hero-b .hb-hero-nps-text em{font-style:normal;color:var(--color-ocean)}
+
+
+/* ============================================================
+   Reduced motion — show the resolved state, skip the transition.
+   reveal.js also short-circuits its counters under this query.
+   The hero needs no entry here; it never moves.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  .hb-anim .hb-rule,
+  .hb-spend-trip .hb-row,
+  .hb-storefront .hb-avatar,
+  .hb-storefront .hb-thumb,
+  .hb-storefront .hb-line,
+  .hb-storefront .hb-cta,
+  .hb-booking-window .hb-bar,
+  .hb-match .hb-dot,
+  .hb-match .hb-row{
+    transition:none;
+    opacity:1;
+    transform:none;
+  }
+  .hb-spend-trip.hb-in-view .hb-zero{animation:none}
+  .hb-match.hb-in-view .hb-row-muted{opacity:1}
+}

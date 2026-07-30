@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=1512">
 <title>holibob.tech — Version A</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,20 +40,34 @@
   --tint-pink:var(--color-tint-pink);
   --grey-bar:var(--color-bar-grey);
   --placeholder:var(--color-placeholder);
+  --logo-teal:var(--color-logo-teal);
   --display:"Inter Tight",system-ui,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+/* Everything renders at a perceived 105%. zoom (not transform) so the
+   document reflows and its height grows with it — a scale() would
+   leave the layout box at 100% and clip the footer. 1440 grid -> 1512
+   rendered px, which is why the viewport meta above matches. */
+body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;zoom:1.05}
 .page{width:1440px;margin:0 auto;background:var(--paper)}
 .row{display:flex;flex-direction:row}
 .col{display:flex;flex-direction:column}
 .rule{height:1px;background:var(--hairline)}
 
 /* ---------- nav ---------- */
-.nav{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 64px;border-bottom:1px solid var(--hairline)}
-.wordmark{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.045em;color:var(--ink)}
-.wordmark span{color:var(--teal)}
+/* The rule under the bar runs edge to edge, so .nav sits outside
+   .page and spans the full viewport; .nav-inner holds the logo and
+   the sign-up form on the 1440px grid. min-width keeps the rule at
+   least as wide as the page when the viewport is narrower. */
+.nav{width:100%;min-width:1440px;border-bottom:1px solid var(--hairline);background:var(--paper)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:1440px;height:60px;margin:0 auto;padding:0 64px}
+/* Logo lockup — the mark on its own, no ".tech" text. Sized in px
+   rather than em now there is no type to key off. 1280:300.82 is
+   the asset ratio, so 28px tall == 119px wide. The inline <symbol>
+   takes its colour from here via fill="currentColor". */
+.wordmark{display:flex;align-items:center;color:var(--logo-teal)}
+.wordmark-mark{display:block;height:28px;width:119px}
 .navform{display:flex;align-items:center;gap:6px;width:340px;height:38px;padding:0 4px 0 14px;border:1px solid var(--hairline);border-radius:8px}
 .navform .ph{flex:1;font-size:14px;color:var(--placeholder)}
 .btn-sm{display:flex;align-items:center;justify-content:center;height:30px;padding:0 14px;background:var(--teal);border-radius:6px;font-size:13px;font-weight:500;color:var(--ink)}
@@ -71,34 +85,27 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .tick svg{flex-shrink:0;margin-top:2px}
 
 /* ---------- hero visual ---------- */
-.visual{position:relative;width:620px;flex-shrink:0;display:flex;flex-direction:column;gap:20px;padding:30px;background:var(--hairline);border-radius:14px}
-.dot-pink{position:absolute;top:-22px;right:-22px;width:64px;height:64px;border-radius:999px;background:var(--pink)}
-.mocksearch{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 18px;background:#fff;border-radius:10px}
-.mocksearch .q{flex:1;font-size:14px;color:var(--muted)}
-.btn-search{display:flex;align-items:center;justify-content:center;height:36px;padding:0 16px;background:var(--ocean);border-radius:7px;font-size:13px;font-weight:500;color:#fff}
-.cardrow{display:flex;gap:20px}
-.card{width:258px;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:12px}
-.card .img{height:132px;border-radius:7px;display:flex;align-items:flex-end;padding:10px}
-.chip{padding:5px 10px;background:#fff;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
-.card .meta{display:flex;flex-direction:column;gap:7px;padding:0 4px 6px}
-.card .name{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:20px}
-.card .stats{display:flex;align-items:center;gap:8px;font-size:13px}
-.card .stats b{font-weight:600}
-.card .stats .n{color:var(--placeholder)}
-.card .stats .p{color:var(--ocean);font-weight:500}
-.revenue{background:#fff;border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:16px}
-.revenue .top{display:flex;align-items:baseline;justify-content:space-between}
-.revenue .lbl{font-size:13px;color:var(--muted)}
-.revenue .amt{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.03em}
-.revenue .delta{font-size:13px;font-weight:600;color:var(--ocean);margin-left:10px}
-.bars{display:flex;align-items:flex-end;gap:9px;height:56px}
-.bars i{width:28px;border-radius:3px;background:var(--tint-teal);display:block}
+/* The mockup owns its own geometry — assets/animations.css, section 5.
+   The static .visual rules that used to live here went with it;
+   nothing else on the page used them. */
 
 /* ---------- social proof ---------- */
 .proof{display:flex;flex-direction:column;align-items:center;gap:36px;padding:40px 64px 56px;background:var(--paper)}
 .proof h2{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.03em}
-.brands{display:flex;align-items:center;justify-content:space-between;width:1312px}
-.brands span{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.brands{width:1312px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+/* 78s keeps the same ~33px/s glide now the set is wider than it was. */
+.brands-track{display:flex;align-items:center;width:max-content;
+  animation:brands-marquee 78s linear infinite}
+.brands:hover .brands-track{animation-play-state:paused}
+.brands span{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 44px}
+.brands img{display:block;width:auto;opacity:.9;transition:opacity .25s ease}
+.brands span:hover img{opacity:1}
+/* -50% == exactly one copy of the set, because spacing is per-item padding
+   (not flex gap), so the two copies are identical in width. */
+@keyframes brands-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none}}
 
 /* ---------- content sections ---------- */
 .section{display:flex;flex-direction:column;gap:40px;padding:88px 64px 104px}
@@ -107,7 +114,17 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .shead .l{display:flex;flex-direction:column;gap:20px;width:700px}
 .label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
 .shead h2{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:46px}
-.shead .aside{width:420px;font-size:16px;line-height:26px;color:var(--muted);padding-bottom:6px}
+/* S4 carries the marketplace line on its own, so it runs wider than
+   the 700px measure the other section headings use. */
+.section.s4 .shead .l{width:941px}
+
+/* ---------- video placeholder ---------- */
+.videoph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  width:1312px;aspect-ratio:16/9;background:var(--well);
+  border:1px solid var(--hairline);border-radius:14px}
+.videoph .play{display:flex;align-items:center;justify-content:center;width:76px;height:76px;
+  border-radius:999px;background:var(--teal);color:var(--ink)}
+.videoph .cap{font-size:14px;color:var(--muted)}
 .cells{display:flex;gap:40px}
 .cell{display:flex;align-items:center;gap:24px;width:636px;flex-shrink:0}
 .wellbox{width:298px;height:298px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--teal-wash);border-radius:14px}
@@ -170,16 +187,24 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 </style>
 </head>
 <body>
-<div class="page">
-
-  <!-- ===== NAV ===== -->
-  <header class="nav">
-    <div class="wordmark">holibob<span>.tech</span></div>
+<!-- holibob wordmark · mirrors site/assets/logos/holibob.svg · fill inherits currentColor -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="hb-wordmark" viewBox="0 0 1280 300.82">
+    <path fill="currentColor" d="M564.25,107.52a64.23,64.23,0,0,1-35.76-10.68V296.29h70.29V97.2a62.1,62.1,0,0,1-34.53,10.32M369.77,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m64.35,105.32H504.4V15.11H434.12V165.84a107.25,107.25,0,0,0-28.78-52.76c-20.34-20.34-48-31.55-77.9-31.55s-57.54,11.21-77.88,31.55a106.9,106.9,0,0,0-27.64,48.12c-11.28-47.56-49.44-79.71-96.84-79.71-21.54,0-40.91,7.6-54.79,21.45V15.11H0V296.25H70.29V190.92A42.28,42.28,0,0,1,113,148.19c23.51,0,41.92,18.77,41.92,42.74h0V296.29l.14,0h70.25V231.38a107.17,107.17,0,0,0,24.22,37.68c20.37,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76a107.94,107.94,0,0,0,28.78-52.93ZM606,42.74C606,18.77,587.55,0,564.05,0a42.28,42.28,0,0,0-42.74,42.74c0,24.19,18.77,43.14,42.74,43.14,23.5,0,41.91-18.95,41.91-43.14M1209.6,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m-217,0c0,24.19-18.42,43.15-41.92,43.15-24,0-42.74-19-42.74-43.15a42.29,42.29,0,0,1,42.74-42.74c23.5,0,41.92,18.77,41.92,42.74m-217.19,0c0,24.19-18.41,43.15-41.92,43.15-24,0-42.73-19-42.73-43.15a42.28,42.28,0,0,1,42.73-42.74c23.51,0,41.92,18.77,41.92,42.74M1280,191c0-63.41-41.17-109.44-97.91-109.44-21.53,0-40.9,7.61-54.79,21.46V15.11H1057V166a107.14,107.14,0,0,0-28.82-52.95c-20.34-20.34-48-31.55-77.89-31.55s-57.55,11.21-77.89,31.55a107.14,107.14,0,0,0-28.83,53c-9.29-50.21-46.65-84.56-95.65-84.56-21.54,0-40.91,7.61-54.79,21.46V15.11H622.87V296.29h70.28v-17c14.22,13.9,33.74,21.53,55.2,21.53,48.79,0,86-34.48,95.25-84.88a107.8,107.8,0,0,0,28.82,53.12c20.36,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76A107.86,107.86,0,0,0,1057,216v80.34h70.28v-17c14.22,13.9,33.74,21.53,55.21,21.53,56.49,0,97.49-46.2,97.49-109.85"/>
+  </symbol>
+</svg>
+<!-- ===== NAV · full-bleed rule, contents on the 1440 grid ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
     <div class="navform">
       <div class="ph">What's your work email?</div>
       <div class="btn-sm">Get started free</div>
     </div>
-  </header>
+  </div>
+</header>
+
+<div class="page">
 
   <!-- ===== S1 · HOME / HERO ===== -->
   <section class="hero">
@@ -197,51 +222,111 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
       </div>
     </div>
 
-    <div class="visual">
-      <div class="dot-pink"></div>
-      <div class="mocksearch">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.2" stroke="#8A8A92" stroke-width="1.3"/><path d="M11 11L14 14" stroke="#8A8A92" stroke-width="1.3"/></svg>
-        <div class="q">Things to do in Kyoto · 12–14 Apr</div>
-        <div class="btn-search">Search</div>
-      </div>
-      <div class="cardrow">
-        <div class="card">
-          <div class="img" style="background:var(--tint-teal)"><div class="chip">BESTSELLER</div></div>
-          <div class="meta">
-            <div class="name">Fushimi Inari at sunrise, private guide</div>
-            <div class="stats"><b>4.9</b><span class="n">(2,411)</span><span class="n">·</span><span class="p">£62</span></div>
+    <!-- ============================================================
+         Hero visual — static product mockup (S1)
+
+         Ported from the Paper board "Homepage — edit · 30 Jul":
+         581px panel on a 22px radius, elevated cards, 118px
+         thumbnails, overlays hanging off the bottom-right. The
+         background dots the earlier version carried were dropped
+         on that board.
+
+         Styles: site/assets/animations.css, section 5.
+         No reveal hooks — nothing here moves, so reveal.js ignores it.
+         ============================================================ -->
+    <div class="hb-hero-a"
+         role="img"
+         aria-label="Product mockup: a search for things to do in Kyoto returns a bestseller and a new experience, April experience revenue of £48,210 up 22%, a live £213 booking captured, and a brand love score of plus 12 NPS.">
+
+      <div class="hb-hero-panel">
+
+        <div class="hb-hero-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <span class="hb-hero-q">Things to do in Kyoto · 12–14 Apr</span>
+          <span class="hb-hero-btn">Search</span>
+        </div>
+
+        <div class="hb-hero-cards">
+          <div class="hb-hero-card">
+            <div class="hb-hero-img" style="background:var(--color-tint-teal)">
+              <span class="hb-hero-chip">BESTSELLER</span>
+            </div>
+            <div class="hb-hero-name">Fushimi Inari at sunrise, private guide</div>
+            <div class="hb-hero-stats"><span class="hb-hero-star">★</span><b>4.9</b><span class="n">(2,411)</span><span class="n">·</span><span class="p">£62</span></div>
+          </div>
+          <div class="hb-hero-card">
+            <div class="hb-hero-img" style="background:var(--color-tint-cyan)">
+              <span class="hb-hero-chip hb-hero-chip-new">NEW</span>
+            </div>
+            <div class="hb-hero-name">Nishiki market food walk, small group</div>
+            <div class="hb-hero-stats"><span class="hb-hero-star">★</span><b>4.8</b><span class="n">(867)</span><span class="n">·</span><span class="p">£41</span></div>
           </div>
         </div>
-        <div class="card">
-          <div class="img" style="background:var(--tint-cyan)"><div class="chip">NEW</div></div>
-          <div class="meta">
-            <div class="name">Nishiki market food walk, small group</div>
-            <div class="stats"><b>4.8</b><span class="n">(867)</span><span class="n">·</span><span class="p">£41</span></div>
+
+        <div class="hb-hero-rev">
+          <div class="hb-hero-rev-top">
+            <div class="hb-hero-lbl">Experience revenue · April</div>
+            <div><span class="hb-hero-amt">£48,210</span><span class="hb-hero-delta">+22%</span></div>
+          </div>
+          <div class="hb-hero-bars">
+            <i class="hb-hero-bar" style="height:12px"></i>
+            <i class="hb-hero-bar" style="height:18px"></i>
+            <i class="hb-hero-bar" style="height:15px"></i>
+            <i class="hb-hero-bar" style="height:25px"></i>
+            <i class="hb-hero-bar" style="height:21px"></i>
+            <i class="hb-hero-bar hb-hero-bar-mid" style="height:37px"></i>
+            <i class="hb-hero-bar hb-hero-bar-peak" style="height:54px"></i>
           </div>
         </div>
+
       </div>
-      <div class="revenue">
-        <div class="top">
-          <div class="lbl">Experience revenue · April</div>
-          <div><span class="amt">£48,210</span><span class="delta">+22%</span></div>
-        </div>
-        <div class="bars">
-          <i style="height:22px"></i><i style="height:31px"></i><i style="height:26px"></i>
-          <i style="height:38px"></i><i style="height:34px"></i>
-          <i style="height:45px;background:var(--teal-mid)"></i>
-          <i style="height:56px;background:var(--pink)"></i>
-        </div>
+
+      <div class="hb-hero-toast">
+        <span class="hb-hero-toast-dot"></span>
+        <span>New booking · <strong>£213</strong> captured</span>
       </div>
+
+      <div class="hb-hero-nps">
+        <span class="hb-hero-heart">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5 L4.5 13 A4.6 4.6 0 0 1 11 6.2 L12 7.2 L13 6.2 A4.6 4.6 0 0 1 19.5 13 Z"/></svg>
+        </span>
+        <span class="hb-hero-nps-text">Brand love · <strong><em>+12</em> NPS</strong></span>
+      </div>
+
     </div>
   </section>
 
   <!-- ===== S3 · SOCIAL PROOF ===== -->
   <section class="proof">
     <h2>Trusted by leading travel brands worldwide</h2>
+    <!-- Marquee: the logo set is repeated twice so the -50% keyframe loops seamlessly.
+         Heights are set per-logo to optically balance very different aspect ratios. -->
     <div class="brands">
-      <span>Sabre</span><span>Amadeus</span><span>Travelport</span><span>HotelBeds</span>
-      <span>On The Beach</span><span>Secret Escapes</span><span>InteleTravel</span>
-      <span>Akbar Travel</span><span>Barrhead Travel</span><span>Tarom Airlines</span><span>T-Profile</span>
+      <div class="brands-track">
+        <span><img src="assets/logos/sabre-2026.svg"     alt="Sabre"           style="height:32px"></span>
+        <span><img src="assets/logos/amadeus.svg"        alt="Amadeus"         style="height:38px"></span>
+        <span><img src="assets/logos/travelport.svg"     alt="Travelport"      style="height:22px"></span>
+        <span><img src="assets/logos/hotelbeds.svg"      alt="HotelBeds"       style="height:26px"></span>
+        <span><img src="assets/logos/on-the-beach.svg"   alt="On The Beach"    style="height:44px"></span>
+        <span><img src="assets/logos/secret-escapes.png" alt="Secret Escapes"  style="height:44px"></span>
+        <span><img src="assets/logos/inteletravel.png"   alt="InteleTravel"    style="height:50px"></span>
+        <span><img src="assets/logos/akbar-travels.png"  alt="Akbar Travels"   style="height:42px"></span>
+        <span><img src="assets/logos/barrhead-travel.png" alt="Barrhead Travel" style="height:26px"></span>
+        <span><img src="assets/logos/tarom.svg"          alt="TAROM"           style="height:42px"></span>
+        <span><img src="assets/logos/tprofile.png"       alt="T-Profile"       style="height:36px"></span>
+        <!-- duplicate set, hidden from AT so brand names aren't announced twice -->
+        <span aria-hidden="true"><img src="assets/logos/sabre-2026.svg"      alt="" style="height:32px"></span>
+        <span aria-hidden="true"><img src="assets/logos/amadeus.svg"         alt="" style="height:38px"></span>
+        <span aria-hidden="true"><img src="assets/logos/travelport.svg"      alt="" style="height:22px"></span>
+        <span aria-hidden="true"><img src="assets/logos/hotelbeds.svg"       alt="" style="height:26px"></span>
+        <span aria-hidden="true"><img src="assets/logos/on-the-beach.svg"    alt="" style="height:44px"></span>
+        <span aria-hidden="true"><img src="assets/logos/secret-escapes.png"  alt="" style="height:44px"></span>
+        <span aria-hidden="true"><img src="assets/logos/inteletravel.png"    alt="" style="height:50px"></span>
+        <span aria-hidden="true"><img src="assets/logos/akbar-travels.png"   alt="" style="height:42px"></span>
+        <span aria-hidden="true"><img src="assets/logos/barrhead-travel.png" alt="" style="height:26px"></span>
+        <span aria-hidden="true"><img src="assets/logos/tarom.svg"           alt="" style="height:42px"></span>
+        <span aria-hidden="true"><img src="assets/logos/tprofile.png"        alt="" style="height:36px"></span>
+      </div>
     </div>
   </section>
 
@@ -252,7 +337,6 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
         <div class="label">What's in it for you</div>
         <h2>In-destination spend is your largest untapped opportunity for increasing revenue per booking.</h2>
       </div>
-      <p class="aside">Embed a B2B2C bookable experiences marketplace into your platform, powered by AI personalisation that matches the right experience to the right traveller at the right time.</p>
     </div>
 
     <div class="cells row-1">
@@ -370,13 +454,23 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     </div>
   </section>
 
-  <!-- ===== S4 · THE CONSUMER JOURNEY (heading only — no cells, no aside) ===== -->
+  <!-- ===== S4 · THE CONSUMER JOURNEY (heading + video, no cells) ===== -->
   <section class="section s4">
     <div class="shead">
       <div class="l">
         <div class="label">The consumer journey</div>
-        <h2>Today's travel brands don't serve consumers in a compelling way for their in-destination needs.</h2>
+        <h2>Embed a B2B2C bookable experiences marketplace into your platform, powered by AI personalisation.</h2>
       </div>
+    </div>
+
+    <!-- Video placeholder — 16:9 at the 1312px content width. Swap the
+         whole block for the real embed (iframe or <video>) when the cut
+         lands; keep .videoph on the wrapper so the frame survives. -->
+    <div class="videoph" role="img" aria-label="Placeholder for the product tour video.">
+      <span class="play">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5.5 L19 12 L9 18.5 Z"/></svg>
+      </span>
+      <span class="cap">Product tour · 2 min</span>
     </div>
   </section>
 
@@ -394,7 +488,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
   <footer class="footer">
     <div class="fcols">
       <div class="fbrand">
-        <div class="wordmark">holibob<span>.tech</span></div>
+        <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
         <p>Chester · London · Lisbon · Singapore</p>
       </div>
       <div class="fcol">

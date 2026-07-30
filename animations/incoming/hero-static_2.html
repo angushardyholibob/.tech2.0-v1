@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holibob Hero — Static</title>
+<style>
+  .hb-hero {
+    /* Swap these for your official Pantone hex values */
+    --hb-teal: #2fbfa4;        /* Pantone 333 C */
+    --hb-charcoal: #333f48;    /* Pantone 432 C */
+    --hb-coral: #f0475c;       /* Pantone 191 C */
+    --hb-deepteal: #00617f;    /* Pantone 7708 C */
+    --hb-yellow: #ffc72c;      /* Pantone 123 C */
+    --hb-cyan: #4ec3e4;        /* Pantone 637 C */
+    --hb-grey-panel: #e9ebed;
+    --hb-grey-text: #8a9aa4;
+    --hb-thumb-mint: #cdeee0;
+    --hb-thumb-blue: #d4eaf9;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    position: relative;
+    max-width: 660px;
+    padding: 48px 24px 78px;
+    box-sizing: border-box;
+  }
+
+  /* ---- background circle motif (echoes the Pantone brand sheet) ---- */
+  .hb-hero .hb-circle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 3;
+  }
+  .hb-hero .hb-circle-dot {
+    width: 18px; height: 18px;
+    background: var(--hb-yellow);
+    top: 74px; left: 40px;
+    z-index: 0;
+  }
+
+  /* ---- base panel ---- */
+  .hb-hero .hb-panel {
+    position: relative;
+    z-index: 1;
+    background: var(--hb-grey-panel);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 24px 60px -24px rgba(51, 63, 72, 0.28);
+  }
+
+  /* ---- search bar ---- */
+  .hb-hero .hb-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 8px 8px 8px 16px;
+    box-shadow: 0 4px 14px rgba(51, 63, 72, 0.08);
+    margin-bottom: 20px;
+  }
+  .hb-hero .hb-search svg { flex-shrink: 0; }
+  .hb-hero .hb-query {
+    flex: 1;
+    font-size: 14px;
+    color: var(--hb-charcoal);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .hb-hero .hb-search-btn {
+    background: var(--hb-deepteal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-family: inherit;
+  }
+
+  /* ---- experience cards ---- */
+  .hb-hero .hb-cards {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .hb-hero .hb-exp {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 10px 24px -10px rgba(51, 63, 72, 0.22);
+  }
+  .hb-hero .hb-img {
+    position: relative;
+    height: 118px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .hb-hero .hb-badge {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--hb-charcoal);
+  }
+  .hb-hero .hb-badge-new { background: var(--hb-cyan); color: #ffffff; }
+  .hb-hero .hb-exp h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--hb-charcoal);
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .hb-hero .hb-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--hb-grey-text);
+  }
+  .hb-hero .hb-star { color: var(--hb-yellow); font-size: 13px; }
+  .hb-hero .hb-rating { font-weight: 700; color: var(--hb-charcoal); }
+  .hb-hero .hb-price { font-weight: 700; color: var(--hb-deepteal); }
+
+  /* ---- revenue widget ---- */
+  .hb-hero .hb-rev {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 10px 24px -10px rgba(51, 63, 72, 0.22);
+  }
+  .hb-hero .hb-rev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .hb-hero .hb-rev-label { font-size: 12px; color: var(--hb-grey-text); }
+  .hb-hero .hb-rev-figure {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--hb-charcoal);
+    font-variant-numeric: tabular-nums;
+  }
+  .hb-hero .hb-rev-delta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hb-teal);
+    margin-left: 6px;
+  }
+  .hb-hero .hb-rev-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    height: 54px;
+  }
+  .hb-hero .hb-rbar {
+    flex: 1;
+    border-radius: 5px;
+    height: calc(var(--h) * 1%);
+    background: var(--hb-thumb-mint);
+  }
+  .hb-hero .hb-rbar-strong { background: var(--hb-teal); }
+  .hb-hero .hb-rbar-coral  { background: var(--hb-coral); }
+
+  /* ---- booking toast (breaks the frame, bottom right) ---- */
+  .hb-hero .hb-toast {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 54px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    box-sizing: border-box;
+    background: var(--hb-charcoal);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 13px;
+    box-shadow: 0 14px 30px -8px rgba(51, 63, 72, 0.45);
+  }
+  .hb-hero .hb-toast-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--hb-teal);
+    flex-shrink: 0;
+  }
+  .hb-hero .hb-toast strong { color: var(--hb-yellow); }
+
+  .hb-hero .hb-nps {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 0 16px 0 9px;
+    box-shadow: 0 14px 30px -8px rgba(51, 63, 72, 0.28);
+  }
+  .hb-hero .hb-nps-heart {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #fde8eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .hb-hero .hb-nps-text {
+    font-size: 13px;
+    color: var(--hb-grey-text);
+    white-space: nowrap;
+  }
+  .hb-hero .hb-nps-text strong {
+    font-weight: 800;
+    color: var(--hb-charcoal);
+  }
+  .hb-hero .hb-nps-text em {
+    font-style: normal;
+    color: var(--hb-teal);
+  }
+</style>
+</head>
+<body style="margin:0; padding:40px; background:#f7f9f9;">
+
+<div class="hb-hero" role="img" aria-label="Product mockup: searching things to do in Kyoto returns bestseller and new experiences, with April experience revenue of £48,210, up 22%, a live booking notification, and a brand love score of NPS +12.">
+  <span class="hb-circle hb-circle-dot"></span>
+
+  <div class="hb-panel">
+    <div class="hb-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a9aa4" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <span class="hb-query">Things to do in Kyoto &middot; 12&ndash;14 Apr</span>
+      <button class="hb-search-btn" tabindex="-1">Search</button>
+    </div>
+
+    <div class="hb-cards">
+      <div class="hb-exp">
+        <div class="hb-img" style="background:var(--hb-thumb-mint)">
+          <span class="hb-badge">BESTSELLER</span>
+        </div>
+        <h3>Fushimi Inari at sunrise, private guide</h3>
+        <div class="hb-meta">
+          <span class="hb-star">&#9733;</span>
+          <span class="hb-rating">4.9</span>
+          <span>(2,411)</span>
+          <span>&middot;</span>
+          <span class="hb-price">&pound;62</span>
+        </div>
+      </div>
+      <div class="hb-exp">
+        <div class="hb-img" style="background:var(--hb-thumb-blue)">
+          <span class="hb-badge hb-badge-new">NEW</span>
+        </div>
+        <h3>Nishiki market food walk, small group</h3>
+        <div class="hb-meta">
+          <span class="hb-star">&#9733;</span>
+          <span class="hb-rating">4.8</span>
+          <span>(867)</span>
+          <span>&middot;</span>
+          <span class="hb-price">&pound;41</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hb-rev">
+      <div class="hb-rev-top">
+        <span class="hb-rev-label">Experience revenue &middot; April</span>
+        <span><span class="hb-rev-figure">&pound;48,210</span><span class="hb-rev-delta">+22%</span></span>
+      </div>
+      <div class="hb-rev-bars">
+        <div class="hb-rbar" style="--h:22"></div>
+        <div class="hb-rbar" style="--h:34"></div>
+        <div class="hb-rbar" style="--h:28"></div>
+        <div class="hb-rbar" style="--h:46"></div>
+        <div class="hb-rbar" style="--h:38"></div>
+        <div class="hb-rbar hb-rbar-strong" style="--h:68"></div>
+        <div class="hb-rbar hb-rbar-coral" style="--h:100"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hb-toast">
+    <span class="hb-toast-dot"></span>
+    <span>New booking &middot; <strong>&pound;213</strong> captured</span>
+  </div>
+
+  <div class="hb-nps">
+    <span class="hb-nps-heart">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#f0475c"><path d="M12 20.5 L4.5 13 A4.6 4.6 0 0 1 11 6.2 L12 7.2 L13 6.2 A4.6 4.6 0 0 1 19.5 13 Z"/></svg>
+    </span>
+    <span class="hb-nps-text">Brand love &middot; <strong><em>+12</em> NPS</strong></span>
+  </div>
+</div>
+
+</body>
+</html>
