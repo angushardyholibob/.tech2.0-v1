@@ -12,6 +12,10 @@ site/                     the web page — open site/index.html in a browser
     animations.css          styles for the animated components
     reveal.js               one IntersectionObserver driving all of them
 
+server.js                 static file server for site/ — no dependencies
+package.json              engines + start script, so Heroku's Node buildpack detects the app
+Procfile                  web: node server.js
+
 animations/
   incoming/               ← drop newly built files here, exactly as exported
     hero-static_2.html        raw export behind components/hero-visual.html
@@ -25,6 +29,32 @@ animations/
 ```
 
 No build step. Open `site/index.html` directly.
+
+## Running and deploying
+
+Locally, either open `site/index.html` in a browser or run the server:
+
+```sh
+npm start          # http://localhost:3000
+```
+
+The server exists only so the site can deploy to Heroku, whose `heroku/nodejs`
+buildpack needs a `package.json` at the repo root to recognise the app at all —
+that missing file is the whole reason a plain static tree fails to build there.
+It serves `site/` as the web root, which is what keeps the pages' relative
+`assets/...` references working unchanged. There are no dependencies; `npm
+start` runs `node server.js` and nothing is installed.
+
+`/version-b` resolves to `version-b.html`, so both pages have clean URLs.
+
+Heroku deploy, once the app is created and the git remote added:
+
+```sh
+git push heroku main
+```
+
+A static host — GitHub Pages, Netlify, Cloudflare Pages — would serve this repo
+without the server at all. On Pages, set the source to the `site/` directory.
 
 ## Adding a new animation
 

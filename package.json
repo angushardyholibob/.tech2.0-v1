@@ -1,0 +1,12 @@
+{
+  "name": "holibob-tech-2-0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static rebuild of the holibob.tech homepage",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
