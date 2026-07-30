@@ -59,8 +59,13 @@ body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-fo
 /* The rule under the bar runs edge to edge, so .nav sits outside
    .page and spans the full viewport; .nav-inner holds the logo and
    the sign-up form on the 1440px grid. min-width keeps the rule at
-   least as wide as the page when the viewport is narrower. */
-.nav{width:100%;min-width:1440px;border-bottom:1px solid var(--hairline);background:var(--paper)}
+   least as wide as the page when the viewport is narrower.
+
+   sticky, not fixed: the bar stays in flow so nothing below it needs
+   compensating padding. z-index 10 clears the hero overlays, which sit
+   at 2 in the root stacking context. The opaque --color-paper ground is
+   what stops page content showing through once it scrolls under. */
+.nav{position:sticky;top:0;z-index:10;width:100%;min-width:1440px;border-bottom:1px solid var(--hairline);background:var(--paper)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;width:1440px;height:60px;margin:0 auto;padding:0 64px}
 /* Logo lockup — the mark on its own, no ".tech" text. Sized in px
    rather than em now there is no type to key off. 1280:300.82 is

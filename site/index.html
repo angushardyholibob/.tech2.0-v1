@@ -59,8 +59,13 @@ body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-fo
 /* The rule under the bar runs edge to edge, so .nav sits outside
    .page and spans the full viewport; .nav-inner holds the logo and
    the sign-up form on the 1440px grid. min-width keeps the rule at
-   least as wide as the page when the viewport is narrower. */
-.nav{width:100%;min-width:1440px;border-bottom:1px solid var(--hairline);background:var(--paper)}
+   least as wide as the page when the viewport is narrower.
+
+   sticky, not fixed: the bar stays in flow so nothing below it needs
+   compensating padding. z-index 10 clears the hero overlays, which sit
+   at 2 in the root stacking context. The opaque --color-paper ground is
+   what stops page content showing through once it scrolls under. */
+.nav{position:sticky;top:0;z-index:10;width:100%;min-width:1440px;border-bottom:1px solid var(--hairline);background:var(--paper)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;width:1440px;height:60px;margin:0 auto;padding:0 64px}
 /* Logo lockup — the mark on its own, no ".tech" text. Sized in px
    rather than em now there is no type to key off. 1280:300.82 is
@@ -73,7 +78,11 @@ body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-fo
 .btn-sm{display:flex;align-items:center;justify-content:center;height:30px;padding:0 14px;background:var(--teal);border-radius:6px;font-size:13px;font-weight:500;color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero{display:flex;align-items:center;gap:48px;padding:72px 64px 88px}
+/* gap 64 matches the page gutter. Note the graphic stops 23px shy of
+   the right gutter: hero-left 644 + graphic 581 leaves 87px inside the
+   1312 content box, so gap:87px would sit it flush right (which is what
+   version-b does with its wider 620px graphic on gap:48px). */
+.hero{display:flex;align-items:center;gap:64px;padding:72px 64px 88px}
 .hero-left{width:644px;flex-shrink:0;display:flex;flex-direction:column;gap:32px}
 h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.035em;line-height:64px;color:var(--ink)}
 .sub{font-size:20px;line-height:31px;color:var(--muted);width:576px}
