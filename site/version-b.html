@@ -95,7 +95,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
    nothing else on the page used them. */
 
 /* ---------- social proof ---------- */
-.proof{display:flex;flex-direction:column;align-items:center;gap:36px;padding:40px 64px 56px;background:var(--paper)}
+.proof{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 64px 56px;background:var(--paper)}
 .proof h2{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.03em}
 .brands{width:1312px;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
@@ -117,7 +117,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .section.s4{padding-top:8px}
 .shead{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:16px}
 .shead .l{display:flex;flex-direction:column;gap:20px;width:700px}
-.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
+.label{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
 .shead h2{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:46px}
 .shead .aside{width:420px;font-size:16px;line-height:26px;color:var(--muted);padding-bottom:6px}
 .cells{display:flex;gap:40px}
@@ -172,13 +172,22 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 /* ---------- footer ---------- */
 .footer{display:flex;flex-direction:column;gap:44px;padding:56px 64px 40px}
 .fcols{display:flex;align-items:flex-start;gap:64px}
-.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
 .fbrand p{font-size:14px;line-height:23px;color:var(--muted)}
 .fcol{width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
 .fcol b{font-size:13px;font-weight:600}
 .fcol a{font-size:14px;color:var(--muted);text-decoration:none}
+.fcol--wide{width:420px}
+.fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
 .fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--placeholder)}
 .fbase .links{display:flex;gap:28px}
+
+/* ---------- "connect link" modal ---------- */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);z-index:60}
+.modal[data-open]{display:flex}
+.modal-card{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:280px;padding:32px 36px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.18);text-align:center}
+.modal-card p{font-size:18px;font-weight:500}
+.modal-card .btn-sm{cursor:pointer}
 </style>
 </head>
 <body>
@@ -310,7 +319,6 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
         <span><img src="assets/logos/secret-escapes.png" alt="Secret Escapes"  style="height:44px"></span>
         <span><img src="assets/logos/inteletravel.png"   alt="InteleTravel"    style="height:50px"></span>
         <span><img src="assets/logos/akbar-travels.png"  alt="Akbar Travels"   style="height:42px"></span>
-        <span><img src="assets/logos/barrhead-travel.png" alt="Barrhead Travel" style="height:26px"></span>
         <span><img src="assets/logos/tarom.svg"          alt="TAROM"           style="height:42px"></span>
         <span><img src="assets/logos/tprofile.png"       alt="T-Profile"       style="height:36px"></span>
         <!-- duplicate set, hidden from AT so brand names aren't announced twice -->
@@ -322,7 +330,6 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
         <span aria-hidden="true"><img src="assets/logos/secret-escapes.png"  alt="" style="height:44px"></span>
         <span aria-hidden="true"><img src="assets/logos/inteletravel.png"    alt="" style="height:50px"></span>
         <span aria-hidden="true"><img src="assets/logos/akbar-travels.png"   alt="" style="height:42px"></span>
-        <span aria-hidden="true"><img src="assets/logos/barrhead-travel.png" alt="" style="height:26px"></span>
         <span aria-hidden="true"><img src="assets/logos/tarom.svg"           alt="" style="height:42px"></span>
         <span aria-hidden="true"><img src="assets/logos/tprofile.png"        alt="" style="height:36px"></span>
       </div>
@@ -479,19 +486,22 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     <div class="fcols">
       <div class="fbrand">
         <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
-        <p>Chester · London · Lisbon · Singapore</p>
+        <p>London · Edinburgh · New York · Sydney</p>
       </div>
-      <div class="fcol">
+      <div class="fcol fcol--wide">
         <b>Platform</b>
-        <a href="#">Marketplace</a><a href="#">Storefronts</a><a href="#">Payments</a><a href="#">Reporting</a>
-      </div>
-      <div class="fcol">
-        <b>Developers</b>
-        <a href="#">API reference</a><a href="#">Guides</a><a href="#">Status</a><a href="#">Changelog</a>
+        <div class="flinks">
+          <a href="#" data-connect>Storefront</a><a href="#" data-connect>Agent Storefront</a>
+          <a href="#" data-connect>JavaScript Widget</a><a href="#" data-connect>Email Widget</a>
+          <a href="#" data-connect>Product Discovery</a><a href="#" data-connect>Engage</a>
+          <a href="#" data-connect>Partner Portal</a><a href="#" data-connect>Agent Portal</a>
+          <a href="#" data-connect>Supplier Portal</a><a href="#" data-connect>Partner API</a>
+          <a href="#" data-connect>Consumer Trip Ingestion</a><a href="#" data-connect>Event Notification Service</a>
+        </div>
       </div>
       <div class="fcol">
         <b>Company</b>
-        <a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Contact</a>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
       </div>
     </div>
     <div class="fbase">
@@ -500,7 +510,29 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     </div>
   </footer>
 
+  <!-- ===== "connect link" modal ===== -->
+  <div class="modal" id="connect-modal" role="dialog" aria-modal="true" aria-label="connect link">
+    <div class="modal-card">
+      <p>connect link</p>
+      <div class="btn-sm" data-connect-close>Close</div>
+    </div>
+  </div>
+
 </div>
 <script src="assets/reveal.js"></script>
+<script>
+(function(){
+  var modal = document.getElementById('connect-modal');
+  if(!modal) return;
+  function close(){ modal.removeAttribute('data-open'); }
+  document.querySelectorAll('[data-connect]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); modal.setAttribute('data-open',''); });
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-connect-close')) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>

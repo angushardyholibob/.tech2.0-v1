@@ -94,12 +94,21 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .tick svg{flex-shrink:0;margin-top:2px}
 
 /* ---------- hero visual ---------- */
-/* The mockup owns its own geometry — assets/animations.css, section 5.
-   The static .visual rules that used to live here went with it;
-   nothing else on the page used them. */
+/* Placeholder standing in for the product image. It keeps the 581px
+   width the mockup held (hero-left 644 + 581 on gap:64 leaves the same
+   87px inside the 1312 content box), so dropping a real image in at
+   581 x 436 needs no other change. The version-b mockup styles in
+   assets/animations.css, section 5, are untouched. */
+.hero-media{position:relative;width:581px;aspect-ratio:581/436;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:var(--field);border:1px dashed var(--hairline);border-radius:22px;color:var(--placeholder)}
+.hero-media svg{display:block;opacity:.7}
+.hero-media span{font-size:14px;letter-spacing:.02em}
+/* Swap-in target: an <img> child fills the frame and hides the chrome. */
+.hero-media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px}
 
 /* ---------- social proof ---------- */
-.proof{display:flex;flex-direction:column;align-items:center;gap:36px;padding:40px 64px 56px;background:var(--paper)}
+.proof{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 64px 56px;background:var(--paper)}
 .proof h2{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.03em}
 .brands{width:1312px;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
@@ -118,22 +127,194 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 
 /* ---------- content sections ---------- */
 .section{display:flex;flex-direction:column;gap:40px;padding:88px 64px 104px}
-.section.s4{padding-top:8px}
+/* Every eyebrow on the page opens on the same 144px of clear space —
+   the step set by the logo marquee into "What's in it for you"
+   (.proof's 56px bottom + .section's 88px top). S4 follows S2's 104px
+   bottom, so 40 here makes the same 144. */
+/* Extra bottom padding here, not the shared 104px: .demo-frame scales up
+   to 1.02 as it scrolls, so the shot visually eats into the gap below it
+   just as the CTA band comes up. 160 restores the breathing room. */
+.section.s4{padding-top:40px;padding-bottom:224px}
+/* The picker lives inside S4, above the screenshot, so it rides S4's own
+   padding — no extra section. margin-top makes up the 144px against the
+   40px .section gap and .shead's 16px padding-bottom; margin-bottom pulls
+   the label back to 20px off the rail — the same eyebrow-to-content step
+   .shead .l and .sdiv use. */
+.pick-eyebrow{margin-top:88px;margin-bottom:-20px}
 .shead{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:16px}
 .shead .l{display:flex;flex-direction:column;gap:20px;width:700px}
-.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
+.label{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
 .shead h2{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:46px}
 /* S4 carries the marketplace line on its own, so it runs wider than
    the 700px measure the other section headings use. */
 .section.s4 .shead .l{width:941px}
 
-/* ---------- video placeholder ---------- */
-.videoph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  width:1312px;aspect-ratio:16/9;background:var(--well);
-  border:1px solid var(--hairline);border-radius:14px}
-.videoph .play{display:flex;align-items:center;justify-content:center;width:76px;height:76px;
-  border-radius:999px;background:var(--teal);color:var(--ink)}
-.videoph .cap{font-size:14px;color:var(--muted)}
+/* ---------- demo-site screenshot (S4) ----------
+   The layout box is the full 1312px content width so nothing below it
+   moves; the visible shot is a transform on .demo-frame, which is what
+   assets/demo-expand.js animates as the block scrolls through the
+   middle of the viewport — a deliberately small move, 0.96 -> 1.02.
+   Transform-only means no reflow and no jank. With JS off, or under
+   prefers-reduced-motion, the frame just sits at its resting scale. */
+.demo{display:flex;align-items:center;justify-content:center;width:1312px;aspect-ratio:1792/922}
+.demo-frame{position:relative;width:100%;height:100%;
+  transform:scale(var(--demo-scale,.96));transform-origin:50% 50%;
+  border-radius:16px;overflow:hidden;
+  border:1px solid var(--hairline);background:var(--well);
+  box-shadow:0 30px 80px -30px rgba(51,63,72,.45);
+  will-change:transform}
+.demo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Floating CTA — bobs over the shot, and counter-scales so the label
+   stays the same size on screen however far the frame has expanded. */
+.demo-cta{position:absolute;left:50%;bottom:7%;z-index:2;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 26px;border-radius:999px;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  /* Ocean, not the teal every other button on the page uses — the shot
+     behind it is teal-heavy, so the deep blue is what makes it read as
+     a control sitting over the screenshot rather than part of it. */
+  color:#fff;background:var(--ocean);text-decoration:none;
+  box-shadow:0 14px 34px -10px rgba(0,92,119,.55);
+  transform:translateX(-50%) scale(var(--demo-cta-scale,1));
+  transform-origin:50% 100%;
+  animation:demo-bob 2.6s ease-in-out infinite}
+.demo-cta:hover{background:#00485C}
+.demo-cta svg{display:block}
+/* The bob is a transform too, so the keyframes have to restate the
+   translate/scale pair or they would drop it for the animation's run. */
+@keyframes demo-bob{
+  0%,100%{transform:translateX(-50%) scale(var(--demo-cta-scale,1)) translateY(0)}
+  50%    {transform:translateX(-50%) scale(var(--demo-cta-scale,1)) translateY(-10px)}
+}
+@media (prefers-reduced-motion:reduce){.demo-cta{animation:none}}
+
+/* ---------- handover to the demo site ----------
+   Clicking the CTA veils the page but leaves .nav standing — same bar,
+   same rule, same lockup — with a loading line running under the rule.
+   The browser keeps painting this page until demo.holibob.tech responds,
+   so the header outline is what carries across the gap instead of a
+   white flash. assets/demo-handover.js sets .demo-leaving on <html>
+   and navigates once the fade has played; with JS off the link is an
+   ordinary link and nothing here applies. */
+/* A veil over the page rather than opacity on .page itself: .page holds
+   composited layers (the shot's will-change:transform), and fading a
+   subtree that owns its own layers is the fragile way to do this. The
+   veil sits above the page at z-index 5 and below the nav at 10, so the
+   header — bar, rule, lockup — is all that is left standing. */
+.demo-veil{position:fixed;inset:0;z-index:5;background:var(--paper);
+  opacity:0;pointer-events:none;transition:opacity .28s ease}
+html.demo-leaving .demo-veil{opacity:1}
+/* The line rides the nav's own bottom rule (1px, so -1px covers it). */
+.nav-load{position:absolute;left:0;bottom:-1px;width:100%;height:2px;overflow:hidden;opacity:0}
+html.demo-leaving .nav-load{opacity:1}
+.nav-load::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+  background:var(--teal);border-radius:2px;
+  animation:nav-load 1.1s ease-in-out infinite}
+@keyframes nav-load{
+  0%  {transform:translateX(-100%)}
+  100%{transform:translateX(350%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .demo-veil{transition:none}
+  .nav-load::after{animation:none;width:100%}
+}
+
+/* ---------- client-type picker (in S4, above the screenshot) ---------- */
+/* CSS-only tab set — no JS, so reveal.js never sees this block. Every
+   radio sits ahead of both the rail and the panels, which is what lets
+   :checked reach a pill and its panel with one sibling combinator.
+   Adding a client type means four edits: an input, a label, a panel,
+   and one more index in each of the three nth-of-type lists below.
+
+   Copy is transcribed from the Word table "Website 1.docx": pill label,
+   h3 headline, the problem paragraph, then the outcome line. Pills use
+   the trade acronym where the full name is too long for one rail (PMS,
+   GDS, DMOs, and Agency Software for Agency Software Platform); each
+   panel's eyebrow spells the full name out. */
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;width:1312px}
+.pick-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* The rail floats over the panel: z-index 2 plus the negative margin on
+   .pick-panels tucks the panel's top edge under it. Eleven pills fit the
+   1312px box at these paddings; overflow-x is the safety net if the list
+   or the labels grow. */
+.pick-rail{position:relative;z-index:2;display:flex;gap:4px;max-width:100%;padding:6px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:999px;
+  box-shadow:0 18px 44px -22px color-mix(in srgb, var(--ink) 32%, transparent);
+  overflow-x:auto;scrollbar-width:none}
+.pick-rail::-webkit-scrollbar{display:none}
+.pick-pill{flex:0 0 auto;display:flex;align-items:center;height:38px;padding:0 15px;border-radius:999px;
+  font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;cursor:pointer;
+  transition:background .18s ease,color .18s ease}
+.pick-pill:hover{background:var(--well);color:var(--ink)}
+/* selected */
+.pick-in:nth-of-type(1):checked ~ .pick-rail .pick-pill:nth-child(1),
+.pick-in:nth-of-type(2):checked ~ .pick-rail .pick-pill:nth-child(2),
+.pick-in:nth-of-type(3):checked ~ .pick-rail .pick-pill:nth-child(3),
+.pick-in:nth-of-type(4):checked ~ .pick-rail .pick-pill:nth-child(4),
+.pick-in:nth-of-type(5):checked ~ .pick-rail .pick-pill:nth-child(5),
+.pick-in:nth-of-type(6):checked ~ .pick-rail .pick-pill:nth-child(6),
+.pick-in:nth-of-type(7):checked ~ .pick-rail .pick-pill:nth-child(7),
+.pick-in:nth-of-type(8):checked ~ .pick-rail .pick-pill:nth-child(8),
+.pick-in:nth-of-type(9):checked ~ .pick-rail .pick-pill:nth-child(9),
+.pick-in:nth-of-type(10):checked ~ .pick-rail .pick-pill:nth-child(10),
+.pick-in:nth-of-type(11):checked ~ .pick-rail .pick-pill:nth-child(11)
+{background:var(--teal);color:var(--ink)}
+/* keyboard focus — the radios are off-screen, so the ring goes on the pill */
+.pick-in:nth-of-type(1):focus-visible ~ .pick-rail .pick-pill:nth-child(1),
+.pick-in:nth-of-type(2):focus-visible ~ .pick-rail .pick-pill:nth-child(2),
+.pick-in:nth-of-type(3):focus-visible ~ .pick-rail .pick-pill:nth-child(3),
+.pick-in:nth-of-type(4):focus-visible ~ .pick-rail .pick-pill:nth-child(4),
+.pick-in:nth-of-type(5):focus-visible ~ .pick-rail .pick-pill:nth-child(5),
+.pick-in:nth-of-type(6):focus-visible ~ .pick-rail .pick-pill:nth-child(6),
+.pick-in:nth-of-type(7):focus-visible ~ .pick-rail .pick-pill:nth-child(7),
+.pick-in:nth-of-type(8):focus-visible ~ .pick-rail .pick-pill:nth-child(8),
+.pick-in:nth-of-type(9):focus-visible ~ .pick-rail .pick-pill:nth-child(9),
+.pick-in:nth-of-type(10):focus-visible ~ .pick-rail .pick-pill:nth-child(10),
+.pick-in:nth-of-type(11):focus-visible ~ .pick-rail .pick-pill:nth-child(11)
+{outline:2px solid var(--ocean);outline-offset:2px}
+
+/* min-height holds the panel steady as the copy length changes between
+   types, so switching pills does not jump the page. */
+.pick-panels{position:relative;width:100%;margin-top:-27px;padding:81px 56px 56px;
+  background:var(--well);border:1px solid var(--hairline);border-radius:22px}
+.pick-panel{display:none;align-items:center;gap:56px;min-height:336px}
+.pick-in:nth-of-type(1):checked ~ .pick-panels .pick-panel:nth-child(1),
+.pick-in:nth-of-type(2):checked ~ .pick-panels .pick-panel:nth-child(2),
+.pick-in:nth-of-type(3):checked ~ .pick-panels .pick-panel:nth-child(3),
+.pick-in:nth-of-type(4):checked ~ .pick-panels .pick-panel:nth-child(4),
+.pick-in:nth-of-type(5):checked ~ .pick-panels .pick-panel:nth-child(5),
+.pick-in:nth-of-type(6):checked ~ .pick-panels .pick-panel:nth-child(6),
+.pick-in:nth-of-type(7):checked ~ .pick-panels .pick-panel:nth-child(7),
+.pick-in:nth-of-type(8):checked ~ .pick-panels .pick-panel:nth-child(8),
+.pick-in:nth-of-type(9):checked ~ .pick-panels .pick-panel:nth-child(9),
+.pick-in:nth-of-type(10):checked ~ .pick-panels .pick-panel:nth-child(10),
+.pick-in:nth-of-type(11):checked ~ .pick-panels .pick-panel:nth-child(11)
+{display:flex}
+/* graphic placeholder — same dashed-frame language as the hero one, so
+   dropping a real asset in is the same move: an <img> child fills it. */
+.pick-art{position:relative;width:520px;aspect-ratio:520/336;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:var(--paper);border:1px dashed var(--hairline);border-radius:16px;color:var(--placeholder)}
+.pick-art svg{display:block;opacity:.7}
+.pick-art .cap{font-size:13px;letter-spacing:.02em}
+.pick-art > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+/* copy column — the S2 cell type scale (.copy), one step up on the head */
+.pick-copy{flex:1;display:flex;flex-direction:column;gap:18px}
+.pick-copy h3{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:34px}
+.pick-copy p{font-size:16px;line-height:26px;color:var(--muted)}
+/* the outcome line — the payoff, so it reads as a claim, not body copy */
+.pick-out{display:flex;align-items:flex-start;gap:10px;margin-top:2px;
+  font-size:16px;font-weight:600;line-height:24px;color:var(--ocean)}
+.pick-out svg{flex-shrink:0;margin-top:3px;color:var(--teal)}
+/* ---------- section divider (S4, between picker and demo) ----------
+   Eyebrow plus a lead line. Same eyebrow/display-face pairing and type
+   size as .shead, so it reads as a peer of the section heads that open
+   the other blocks. padding-top makes up the page's standard 144px of
+   clear space above an eyebrow against the 40px .section gap. */
+.sdiv{display:flex;flex-direction:column;gap:20px;width:1312px;padding-top:104px;padding-bottom:56px}
+.sdiv h3{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:46px;width:1040px}
+
 .cells{display:flex;gap:40px}
 .cell{display:flex;align-items:center;gap:24px;width:636px;flex-shrink:0}
 .wellbox{width:298px;height:298px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--teal-wash);border-radius:14px}
@@ -186,13 +367,22 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 /* ---------- footer ---------- */
 .footer{display:flex;flex-direction:column;gap:44px;padding:56px 64px 40px}
 .fcols{display:flex;align-items:flex-start;gap:64px}
-.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
 .fbrand p{font-size:14px;line-height:23px;color:var(--muted)}
 .fcol{width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
 .fcol b{font-size:13px;font-weight:600}
 .fcol a{font-size:14px;color:var(--muted);text-decoration:none}
+.fcol--wide{width:420px}
+.fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
 .fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--placeholder)}
 .fbase .links{display:flex;gap:28px}
+
+/* ---------- "connect link" modal ---------- */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);z-index:60}
+.modal[data-open]{display:flex}
+.modal-card{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:280px;padding:32px 36px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.18);text-align:center}
+.modal-card p{font-size:18px;font-weight:500}
+.modal-card .btn-sm{cursor:pointer}
 </style>
 </head>
 <body>
@@ -211,6 +401,9 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
       <div class="btn-sm">Get started free</div>
     </div>
   </div>
+  <!-- Loading line for the demo-site handover; invisible until
+       assets/demo-handover.js puts .demo-leaving on <html>. -->
+  <span class="nav-load" aria-hidden="true"></span>
 </header>
 
 <div class="page">
@@ -232,76 +425,22 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     </div>
 
     <!-- ============================================================
-         Hero visual — static product mockup (S1)
+         Hero visual — product image placeholder (S1)
 
-         Ported from the Paper board "Homepage — edit · 30 Jul":
-         581px panel on a 22px radius, elevated cards, 118px
-         thumbnails, overlays hanging off the bottom-right. The
-         background dots the earlier version carried were dropped
-         on that board.
+         Stands in for the real product shot. Drop an <img> inside
+         .hero-media (581 x 436) and the dashed frame and label
+         disappear behind it; remove the role/aria-label here and let
+         the img carry its own alt.
 
-         Styles: site/assets/animations.css, section 5.
-         No reveal hooks — nothing here moves, so reveal.js ignores it.
+         Styles: the "hero visual" block in this page's <style>.
          ============================================================ -->
-    <div class="hb-hero-a"
-         role="img"
-         aria-label="Product mockup: a search for things to do in Kyoto returns a bestseller and a new experience, April experience revenue of £48,210 up 22%, a live £213 booking captured, and a brand love score of plus 12 NPS.">
-
-      <div class="hb-hero-panel">
-
-        <div class="hb-hero-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-          <span class="hb-hero-q">Things to do in Kyoto · 12–14 Apr</span>
-          <span class="hb-hero-btn">Search</span>
-        </div>
-
-        <div class="hb-hero-cards">
-          <div class="hb-hero-card">
-            <div class="hb-hero-img" style="background:var(--color-tint-teal)">
-              <span class="hb-hero-chip">BESTSELLER</span>
-            </div>
-            <div class="hb-hero-name">Fushimi Inari at sunrise, private guide</div>
-            <div class="hb-hero-stats"><span class="hb-hero-star">★</span><b>4.9</b><span class="n">(2,411)</span><span class="n">·</span><span class="p">£62</span></div>
-          </div>
-          <div class="hb-hero-card">
-            <div class="hb-hero-img" style="background:var(--color-tint-cyan)">
-              <span class="hb-hero-chip hb-hero-chip-new">NEW</span>
-            </div>
-            <div class="hb-hero-name">Nishiki market food walk, small group</div>
-            <div class="hb-hero-stats"><span class="hb-hero-star">★</span><b>4.8</b><span class="n">(867)</span><span class="n">·</span><span class="p">£41</span></div>
-          </div>
-        </div>
-
-        <div class="hb-hero-rev">
-          <div class="hb-hero-rev-top">
-            <div class="hb-hero-lbl">Experience revenue · April</div>
-            <div><span class="hb-hero-amt">£48,210</span><span class="hb-hero-delta">+22%</span></div>
-          </div>
-          <div class="hb-hero-bars">
-            <i class="hb-hero-bar" style="height:12px"></i>
-            <i class="hb-hero-bar" style="height:18px"></i>
-            <i class="hb-hero-bar" style="height:15px"></i>
-            <i class="hb-hero-bar" style="height:25px"></i>
-            <i class="hb-hero-bar" style="height:21px"></i>
-            <i class="hb-hero-bar hb-hero-bar-mid" style="height:37px"></i>
-            <i class="hb-hero-bar hb-hero-bar-peak" style="height:54px"></i>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="hb-hero-toast">
-        <span class="hb-hero-toast-dot"></span>
-        <span>New booking · <strong>£213</strong> captured</span>
-      </div>
-
-      <div class="hb-hero-nps">
-        <span class="hb-hero-heart">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5 L4.5 13 A4.6 4.6 0 0 1 11 6.2 L12 7.2 L13 6.2 A4.6 4.6 0 0 1 19.5 13 Z"/></svg>
-        </span>
-        <span class="hb-hero-nps-text">Brand love · <strong><em>+12</em> NPS</strong></span>
-      </div>
-
+    <div class="hero-media" role="img" aria-label="Product image placeholder">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+        <circle cx="8.5" cy="9.5" r="1.6"/>
+        <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+      </svg>
+      <span>Product image</span>
     </div>
   </section>
 
@@ -320,7 +459,6 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
         <span><img src="assets/logos/secret-escapes.png" alt="Secret Escapes"  style="height:44px"></span>
         <span><img src="assets/logos/inteletravel.png"   alt="InteleTravel"    style="height:50px"></span>
         <span><img src="assets/logos/akbar-travels.png"  alt="Akbar Travels"   style="height:42px"></span>
-        <span><img src="assets/logos/barrhead-travel.png" alt="Barrhead Travel" style="height:26px"></span>
         <span><img src="assets/logos/tarom.svg"          alt="TAROM"           style="height:42px"></span>
         <span><img src="assets/logos/tprofile.png"       alt="T-Profile"       style="height:36px"></span>
         <!-- duplicate set, hidden from AT so brand names aren't announced twice -->
@@ -332,7 +470,6 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
         <span aria-hidden="true"><img src="assets/logos/secret-escapes.png"  alt="" style="height:44px"></span>
         <span aria-hidden="true"><img src="assets/logos/inteletravel.png"    alt="" style="height:50px"></span>
         <span aria-hidden="true"><img src="assets/logos/akbar-travels.png"   alt="" style="height:42px"></span>
-        <span aria-hidden="true"><img src="assets/logos/barrhead-travel.png" alt="" style="height:26px"></span>
         <span aria-hidden="true"><img src="assets/logos/tarom.svg"           alt="" style="height:42px"></span>
         <span aria-hidden="true"><img src="assets/logos/tprofile.png"        alt="" style="height:36px"></span>
       </div>
@@ -463,7 +600,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     </div>
   </section>
 
-  <!-- ===== S4 · THE CONSUMER JOURNEY (heading + video, no cells) ===== -->
+  <!-- ===== S4 · THE CONSUMER JOURNEY (heading + client-type picker + demo screenshot) ===== -->
   <section class="section s4">
     <div class="shead">
       <div class="l">
@@ -472,14 +609,296 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
       </div>
     </div>
 
-    <!-- Video placeholder — 16:9 at the 1312px content width. Swap the
-         whole block for the real embed (iframe or <video>) when the cut
-         lands; keep .videoph on the wrapper so the frame survives. -->
-    <div class="videoph" role="img" aria-label="Placeholder for the product tour video.">
-      <span class="play">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5.5 L19 12 L9 18.5 Z"/></svg>
-      </span>
-      <span class="cap">Product tour · 2 min</span>
+    <!-- Client-type picker — floating pill rail, one panel per client
+         type, sitting above the product tour. CSS-only: the radios
+         drive both the selected pill and the visible panel (see the
+         "client-type picker" block in this page's <style>), so there is
+         no JS and no reveal hook here.
+
+         Both placeholders are swap-in targets: put an <img> inside
+         .pick-art and it fills the frame; replace the .sk bars in
+         .pick-copy with the real heading and paragraph. -->
+    <div class="label pick-eyebrow">Who we serve</div>
+    <div class="pick">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-otas" aria-label="Online Travel Agent" checked>
+      <input class="pick-in" type="radio" name="clienttype" id="ct-travel-agencies" aria-label="Travel Agencies">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-airlines" aria-label="Airlines">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-hotels" aria-label="Hotels">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-luxury" aria-label="Luxury">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-tour-operators" aria-label="Tour Operators">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-pms" aria-label="Property Management Systems">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-gds" aria-label="Global Distribution Systems">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-agency-software" aria-label="Agency Software Platform">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-cruise-rail" aria-label="Cruise &amp; Rail">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-dmos" aria-label="Destination Management Organisations">
+
+      <div class="pick-rail">
+        <label class="pick-pill" for="ct-otas">OTAs</label>
+        <label class="pick-pill" for="ct-travel-agencies">Travel Agencies</label>
+        <label class="pick-pill" for="ct-airlines">Airlines</label>
+        <label class="pick-pill" for="ct-hotels">Hotels</label>
+        <label class="pick-pill" for="ct-luxury">Luxury</label>
+        <label class="pick-pill" for="ct-tour-operators">Tour Operators</label>
+        <label class="pick-pill" for="ct-pms">PMS</label>
+        <label class="pick-pill" for="ct-gds">GDS</label>
+        <label class="pick-pill" for="ct-agency-software">Agency Software</label>
+        <label class="pick-pill" for="ct-cruise-rail">Cruise &amp; Rail</label>
+        <label class="pick-pill" for="ct-dmos">DMOs</label>
+      </div>
+
+      <div class="pick-panels">
+        <!-- Online Travel Agent (pill reads OTAs) -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Online Travel Agent">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Online Travel Agent</div>
+            <h3>Build an experiences vertical that lifts your P&amp;L and repeat rate</h3>
+            <p>Sourcing thousands of operators, contracts and connectivity without your own multi-year lift.</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Maximise your consumers&#x27; satisfaction in destination by adding personalised experiences to your platform, effortlessly.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Travel Agencies -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Travel Agencies">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Travel Agencies</div>
+            <h3>Sell experiences your clients can&#x27;t find alone effortlessly</h3>
+            <p>Agents lose margin and relevance when clients book tours and activities directly and miss out on that brand equity</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Add high-margin experiences to every booking effortlessly</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Airlines -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Airlines">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Airlines</div>
+            <h3>Turn every booking into a richer journey</h3>
+            <p>Ancillary revenue plateaus once seats, bags and seat-selection are maxed out while passengers book experiences elsewhere.</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Grow ancillary revenue and delight your passengers</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Hotels -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Hotels">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Hotels</div>
+            <h3>Make the stay the start, not the whole trip</h3>
+            <p>Guests spend most of their trip budget outside your walls, and concierge upsell doesn&#x27;t scale, is incomplete and lacks data-backed personalisation.</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Maximise your customers&#x27; enjoyment through an experience-rich trip</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Luxury -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Luxury">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Luxury</div>
+            <h3>Curate the moments that define a luxury trip</h3>
+            <p>Sourcing genuinely exclusive, quality-assured activities is manual and fragmented, and the moment a client books a tour elsewhere, you lose both the margin and the relationship at the exact point that matters most.</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Own the whole journey, from booking to the experiences that make it unforgettable</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Tour Operators -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Tour Operators">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Tour Operators</div>
+            <h3>Increase revenue by enriching every itinerary, end to end</h3>
+            <p>Packaging bespoke, high-quality activities across destinations is manual, fragmented and hard to keep current</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Enrich every itinerary with world-class experiences</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Property Management Systems -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Property Management Systems">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Property Management Systems</div>
+            <h3>Give every property an experiences engine for a captivated audience</h3>
+            <p>Your operators want ancillary revenue but building experiences distribution isn&#x27;t your core product</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Unlock ancillary revenue for every property on your platform</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Distribution Systems -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Global Distribution Systems">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Global Distribution Systems</div>
+            <h3>Capture the last untapped vertical in travel - the $300bn experiences space</h3>
+            <p>Experiences remain fragmented and under-connected relative to air, hotel and car within traditional distribution - but this is changing quickly</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Bring bookable experiences into your distribution network</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Agency Software Platform -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Agency Software Platform">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Agency Software Platform</div>
+            <h3>Experiences, built into the agent workflow seamlessly</h3>
+            <p>Your agency customers demand experiences but native connectivity is costly to build and maintain</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Embed experiences directly into your agency software</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Cruise &amp; Rail -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Cruise &amp; Rail">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Cruise &amp; Rail</div>
+            <h3>Extend the experience beyond the port</h3>
+            <p>Shore-excursion inventory is limited, hard to personalise, and leaves onboard revenue on the table</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Deliver personalised shore experiences at scale</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Destination Management Organisations -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Destination Management Organisations">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Destination Management Organisations</div>
+            <h3>Showcase your destination&#x27;s best experiences, while driving traffic and bookings</h3>
+            <p>Your website inspires visitors then loses them. They read a few pages, get excited about the destination, and leave to plan and book somewhere else, so the demand you created converts on an OTA instead of with your local suppliers.</p>
+            <p class="pick-out">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8.2L7.1 10.3L11.2 6.2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Inspire visitors through an LLM and turn destination promotion into bookable demand</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Divider into the platform half of S4. Both sentences carry the
+         same ink weight — the lead line reads as one statement. -->
+    <div class="sdiv">
+      <div class="label">The Platform</div>
+      <h3>We’ve built, trained and optimised the infrastructure so you don’t have to. Live in weeks, not months</h3>
+    </div>
+
+    <!-- Demo-site screenshot. data-demo-expand is the hook read by
+         assets/demo-expand.js, which scales .demo-frame up as the block
+         passes the middle of the viewport. -->
+    <div class="demo" data-demo-expand>
+      <div class="demo-frame">
+        <img src="assets/demo-site.png" width="1792" height="922" alt="The Holibob demo site: an experiences marketplace storefront." loading="lazy" decoding="async">
+        <a class="demo-cta" href="https://demo.holibob.tech/solutions" data-demo-handover>
+          View demo site
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -498,19 +917,22 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     <div class="fcols">
       <div class="fbrand">
         <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
-        <p>Chester · London · Lisbon · Singapore</p>
+        <p>London · Edinburgh · New York · Sydney</p>
       </div>
-      <div class="fcol">
+      <div class="fcol fcol--wide">
         <b>Platform</b>
-        <a href="#">Marketplace</a><a href="#">Storefronts</a><a href="#">Payments</a><a href="#">Reporting</a>
-      </div>
-      <div class="fcol">
-        <b>Developers</b>
-        <a href="#">API reference</a><a href="#">Guides</a><a href="#">Status</a><a href="#">Changelog</a>
+        <div class="flinks">
+          <a href="#" data-connect>Storefront</a><a href="#" data-connect>Agent Storefront</a>
+          <a href="#" data-connect>JavaScript Widget</a><a href="#" data-connect>Email Widget</a>
+          <a href="#" data-connect>Product Discovery</a><a href="#" data-connect>Engage</a>
+          <a href="#" data-connect>Partner Portal</a><a href="#" data-connect>Agent Portal</a>
+          <a href="#" data-connect>Supplier Portal</a><a href="#" data-connect>Partner API</a>
+          <a href="#" data-connect>Consumer Trip Ingestion</a><a href="#" data-connect>Event Notification Service</a>
+        </div>
       </div>
       <div class="fcol">
         <b>Company</b>
-        <a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Contact</a>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
       </div>
     </div>
     <div class="fbase">
@@ -519,7 +941,34 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
     </div>
   </footer>
 
+  <!-- ===== "connect link" modal ===== -->
+  <div class="modal" id="connect-modal" role="dialog" aria-modal="true" aria-label="connect link">
+    <div class="modal-card">
+      <p>connect link</p>
+      <div class="btn-sm" data-connect-close>Close</div>
+    </div>
+  </div>
+
 </div>
+<!-- Veil for the demo-site handover; invisible until
+     assets/demo-handover.js puts .demo-leaving on <html>. -->
+<div class="demo-veil" aria-hidden="true"></div>
 <script src="assets/reveal.js"></script>
+<script src="assets/demo-expand.js"></script>
+<script src="assets/demo-handover.js"></script>
+<script>
+(function(){
+  var modal = document.getElementById('connect-modal');
+  if(!modal) return;
+  function close(){ modal.removeAttribute('data-open'); }
+  document.querySelectorAll('[data-connect]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); modal.setAttribute('data-open',''); });
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-connect-close')) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>
