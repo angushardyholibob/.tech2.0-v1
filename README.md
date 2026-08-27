@@ -6,11 +6,47 @@ Static rebuild of the holibob.tech homepage. Designs live in the Paper file
 ```
 site/                     the web page — open site/index.html in a browser
   index.html                Version A  ("Increase revenue and customer retention")
+                              Photographic: the animated illustrations were
+                              replaced by brand photography, so this page loads
+                              neither animations.css nor reveal.js
   version-b.html            Version B  ("Earn incremental revenue…")
+  version-c.html            Version C  — the full "Q1 - 26 .tech" content spec
+                              on Version A's skeleton, with a blue header: the
+                              nav is a solid 7708 C bar and the hero band runs
+                              out of it. Carries every component in the spec —
+                              stat cards, the booking timeline, four customer
+                              profiles, the client-type picker, audience tabs,
+                              how-it-works, the personalisation tree, the
+                              comparison table, supply, platform architecture,
+                              testimonials and the demo punch-out
+  version-e.html            Version E · imagery — a build of the "Version E —
+                              imagery" artboard in the Paper file. A shorter
+                              re-cut of C: keeps the blue header, drops the
+                              audience tabs, how-it-works, personalisation
+                              engine, supply and platform sections, moves the
+                              customer profiles below the comparison table, and
+                              pulls the flow band in from index.html. Carries
+                              the photography — a full-bleed photographic CTA,
+                              two mirrored S3 blocks each beside a photo panel,
+                              a photograph in place of S4's booking timeline, a
+                              photo column beside the comparison table, and the
+                              third testimonial as a photo tile
+  version-c-brandpack.html  earlier Version C — Version A's content restyled to
+                              "The Holibob Brand V11": Pantone grounds, the
+                              dots as the supporting graphic, and the pack's
+                              own written elements (brand line, proposition,
+                              descriptor, "Discover more" CTA)
   assets/
     tokens.css              every colour, type and geometry value — single source of truth
     animations.css          styles for the animated components
     reveal.js               one IntersectionObserver driving all of them
+    dots-arc.svg            ┐ generated dot fields for version-c-brandpack —
+    dots-distributed.svg    ┘ the concentric rings, and the graduated run
+    photos/                 brand photography for Versions A and C, from the Image
+                              Library. Every shot is pre-cut to 4:3 at 1272x954
+                              (2x the largest slot), so any photo drops into any
+                              slot — hero 581, quadrant 636, picker 520 — with
+                              nothing to re-measure
 
 server.js                 static file server for site/ — no dependencies
 package.json              engines + start script, so Heroku's Node buildpack detects the app
@@ -45,7 +81,8 @@ It serves `site/` as the web root, which is what keeps the pages' relative
 `assets/...` references working unchanged. There are no dependencies; `npm
 start` runs `node server.js` and nothing is installed.
 
-`/version-b` resolves to `version-b.html`, so both pages have clean URLs.
+`/version-b` resolves to `version-b.html` (and `/version-c` likewise), so every
+page has a clean URL.
 
 Heroku deploy, once the app is created and the git remote added:
 
@@ -66,7 +103,9 @@ without the server at all. On Pages, set the source to the `site/` directory.
      `<script>` wrapper
 3. Put `data-hb-reveal` on the component root. `reveal.js` finds it automatically —
    it adds `.hb-in-view` when 40% of the component is on screen. No new JS.
-4. Inline the partial into `site/index.html` (and `version-b.html` if it applies).
+4. Inline the partial into `site/version-b.html` / `site/version-c-brandpack.html`.
+   Versions A and C no longer use the animated components — they run on
+   photography, and neither loads `animations.css` or `reveal.js`.
 
 ### reveal.js markup contract
 
