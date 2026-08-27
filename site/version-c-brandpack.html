@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1512">
+<title>holibob.tech — Version C (brand pack)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Commuters Sans is the corporate typeface (brand pack 3.5) and is not a
+     web-licensed Google font. Figtree is the closest freely-servable stand-in:
+     geometric, wide bowls, friendly terminals. Swap the family here once the
+     Commuters Sans web licence is in place — nothing else needs to change. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+/* ============================================================
+   holibob.tech 2.0 — Version C
+   Built to "The Holibob Brand V11" pack.
+
+   What this version takes from the pack, and where:
+     3.2  Written elements — brand line "Here's what's next...",
+          proposition "Curated things-to-do. Anytime. Anywhere.",
+          descriptor "A world of things-to-do", CTA "Discover more".
+     3.4  Colour — the Pantone set, used as full-bleed grounds rather
+          than as accents on white. 333 C is the primary, 7708 C is the
+          dark ground, 123 C and 637 C carry the dot graphics, and
+          191 C is reserved for the single "selected" dot.
+     3.5  Typography — one family, near-normal tracking. The pack sets
+          headlines loose and round, not tight and condensed, so the
+          -0.035em tracking Versions A/B use is dropped here.
+     3.6  Supporting graphics — the dots. Aggregated, organised,
+          selected, distributed, served: the five states run as their
+          own band, and the arc field carries the hero.
+   ============================================================ */
+:root{
+  /* Colour aliases -> assets/tokens.css (single source of truth). */
+  --paper:var(--color-paper);
+  --ink:var(--color-ink);
+  --muted:var(--color-muted);
+  --hairline:var(--color-hairline);
+  --well:var(--color-well);
+  --field:var(--color-field);
+  --ocean:var(--color-ocean);
+  --teal:var(--color-teal);
+  --teal-mid:var(--color-teal-300);
+  --teal-wash:var(--color-teal-wash);
+  --pink:var(--color-pink);
+  --pink-text:var(--color-pink-text);
+  --gold:var(--color-gold);
+  --cyan:var(--color-cyan);
+  --otb-yellow:var(--color-otb-yellow);
+  --otb-blue:var(--color-otb-blue);
+  --tint-teal:var(--color-tint-teal);
+  --tint-cyan:var(--color-tint-cyan);
+  --tint-pink:var(--color-tint-pink);
+  --grey-bar:var(--color-bar-grey);
+  --placeholder:var(--color-placeholder);
+  /* The lockup runs in Pantone 333 C here, not the brighter asset teal —
+     pack 3.3.2 display option 4, corporate colour on a white ground. */
+  --logo-teal:var(--color-teal);
+  --display:"Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* assets/animations.css reads the token names, not the local aliases, so
+     the animated cards have to be re-pointed too or they keep Inter Tight. */
+  --font-display:"Figtree",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Pack tracking: round and open. One value, used everywhere. */
+  --track:-0.012em;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* overflow-x:clip, not hidden — the full-bleed bands below overshoot the
+   1440 grid by design, and clip does not make .nav's sticky positioning
+   fall back to static the way an overflow scroll container would. */
+html{overflow-x:clip}
+body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;zoom:1.05;overflow-x:clip}
+.page{width:1440px;margin:0 auto;background:var(--paper)}
+.row{display:flex;flex-direction:row}
+.col{display:flex;flex-direction:column}
+.rule{height:1px;background:var(--hairline)}
+
+/* ---------- full-bleed grounds ----------
+   .page is a fixed 1440px column, so a coloured band paints itself with a
+   centred pseudo-element wider than the viewport instead of breaking out
+   of the grid. 120vw (not 100vw) so the zoom:1.05 on body can never leave
+   a hairline of paper down either edge. z-index 0 with the band's own
+   children at 1 keeps the copy above it. */
+.bleed{position:relative}
+.bleed>*{position:relative;z-index:1}
+.bleed::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:120vw;
+  transform:translateX(-50%);background:var(--bleed,var(--ocean));z-index:0}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:10;width:100%;min-width:1440px;border-bottom:1px solid var(--hairline);background:var(--paper)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:1440px;height:68px;margin:0 auto;padding:0 64px}
+.wordmark{display:flex;align-items:center;color:var(--logo-teal)}
+.wordmark-mark{display:block;height:26px;width:111px}
+/* Pill geometry throughout — the pack's whole visual language is round. */
+.navform{display:flex;align-items:center;gap:6px;width:352px;height:42px;padding:0 5px 0 18px;border:1px solid var(--hairline);border-radius:999px}
+.navform .ph{flex:1;font-size:14px;color:var(--placeholder)}
+.btn-sm{display:flex;align-items:center;justify-content:center;height:32px;padding:0 18px;background:var(--teal);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink)}
+
+/* ---------- hero ---------- */
+/* The hero is the pack's cover page: dark ground, brand line, and the
+   dot field doing the work an image would. */
+.hero{--bleed:var(--ocean);display:flex;align-items:center;gap:56px;padding:88px 64px 96px}
+.hero-left{width:660px;flex-shrink:0;display:flex;flex-direction:column;gap:30px}
+/* Brand line — pack 3.2.2. It sits above the headline as the voice of the
+   brand, and is the one place teal type runs on the dark ground. */
+.brandline{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:var(--track);color:var(--teal)}
+h1{font-family:var(--display);font-size:62px;font-weight:700;letter-spacing:var(--track);line-height:1.06;color:#fff}
+.sub{font-size:20px;line-height:32px;color:#CFE2E8;width:586px}
+.heroform{display:flex;align-items:center;gap:8px;width:512px;height:62px;padding:0 6px 0 24px;background:#fff;border:1px solid transparent;border-radius:999px}
+.heroform .ph{flex:1;font-size:16px;color:var(--placeholder)}
+.btn{display:flex;align-items:center;justify-content:center;height:50px;min-width:158px;padding:0 24px;background:var(--teal);border-radius:999px;font-size:16px;font-weight:600;color:var(--ink)}
+.ticks{display:flex;align-items:center;gap:22px;padding-top:4px}
+.tick{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:#BBD4DC}
+/* The tick marker is a dot, not a circled check — one gold dot per claim,
+   which is the pack's unit of "a thing to do". */
+.tick i{flex:0 0 auto;width:9px;height:9px;margin-top:6px;border-radius:999px;background:var(--gold);display:block}
+.tick:last-child i{background:var(--pink)}
+
+/* ---------- hero graphic ----------
+   Pack 3.6.2: the dot used as a container for imagery. Here the container
+   is the brand's cyan and the arc field sits inside it, so the hero reads
+   as one dot holding a world of them. */
+.hero-orb{position:relative;width:540px;height:540px;flex-shrink:0;border-radius:50%;
+  background:var(--cyan);overflow:hidden}
+.hero-orb img{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- social proof ---------- */
+.proof{display:flex;flex-direction:column;align-items:center;gap:40px;padding:72px 64px 56px;background:var(--paper)}
+.proof h2{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:var(--track);color:var(--muted)}
+.brands{width:1312px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.brands-track{display:flex;align-items:center;width:max-content;
+  animation:brands-marquee 78s linear infinite}
+.brands:hover .brands-track{animation-play-state:paused}
+.brands span{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 44px}
+.brands img{display:block;width:auto;opacity:.9;transition:opacity .25s ease}
+.brands span:hover img{opacity:1}
+@keyframes brands-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none}}
+
+/* ---------- content sections ---------- */
+.section{display:flex;flex-direction:column;gap:40px;padding:96px 64px 104px}
+.section.s4{padding-top:48px;padding-bottom:224px}
+.pick-eyebrow{margin-top:88px;margin-bottom:-20px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:16px}
+.shead .l{display:flex;flex-direction:column;gap:20px;width:760px}
+/* Eyebrows are the pack's running heads: sentence case, no tracking-out,
+   sitting quietly above the statement rather than shouting over it.
+   Ocean on paper, teal on the dark bands — 333 C is a display colour and
+   does not carry 15px type against white. */
+.label{font-size:15px;font-weight:600;letter-spacing:0;color:var(--ocean)}
+.bleed .label{color:var(--teal)}
+.shead h2{font-family:var(--display);font-size:46px;font-weight:700;letter-spacing:var(--track);line-height:1.1}
+.section.s4 .shead .l{width:960px}
+
+/* ---------- the five states (pack 3.6.1) ----------
+   Aggregated, organised, selected, distributed, served. The pack gives
+   each its own spread; here they run as one band so the platform story is
+   told in the brand's own words before the product tour starts. */
+.flow{--bleed:var(--ocean);display:flex;flex-direction:column;gap:56px;padding:104px 64px 112px}
+.flow-head{display:flex;flex-direction:column;gap:20px;width:900px}
+.flow-head .label{color:var(--teal)}
+.flow-head h2{font-family:var(--display);font-size:52px;font-weight:700;letter-spacing:var(--track);line-height:1.08;color:#fff}
+.flow-steps{display:flex;gap:28px}
+.step{flex:1;display:flex;flex-direction:column;gap:16px}
+.step-art{height:104px;display:flex;align-items:center;justify-content:flex-start}
+.step b{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:var(--track);color:var(--teal)}
+.step p{font-size:15px;line-height:24px;color:#B6D0D9}
+/* Only the last step turns the dot pink — one selected experience, served. */
+.step:last-child b{color:var(--gold)}
+
+/* ---------- cells ---------- */
+.cells{display:flex;gap:40px}
+.cell{display:flex;align-items:center;gap:28px;width:636px;flex-shrink:0}
+/* The wells here are .hb-anim (assets/animations.css owns their 298px
+   geometry). They stay rounded-rects rather than becoming true dots —
+   the animated cards inside are rectangles and a circle would clip their
+   corners — but they take the brand's radius and a dot at the shoulder,
+   so the dot language still runs through the quadrant. Each cell gets a
+   different one; the last is the pink "selected" dot. */
+.cell .hb-anim{position:relative;border-radius:34px;overflow:visible}
+.cell .hb-anim::after{content:"";position:absolute;top:-10px;right:-10px;width:32px;height:32px;border-radius:999px;background:var(--gold)}
+.cells .cell:nth-child(2) .hb-anim::after{background:var(--cyan)}
+.cells.row-2 .cell:nth-child(1) .hb-anim::after{background:var(--ocean)}
+.cells.row-2 .cell:nth-child(2) .hb-anim::after{background:var(--pink)}
+.copy{width:290px;display:flex;flex-direction:column;gap:16px}
+.copy h3{font-family:var(--display);font-size:27px;font-weight:700;letter-spacing:var(--track);line-height:1.16}
+.copy p{font-size:16px;line-height:26px;color:var(--muted)}
+/* ---------- demo-site screenshot (S4) ---------- */
+.demo{display:flex;align-items:center;justify-content:center;width:1312px;aspect-ratio:1792/922}
+.demo-frame{position:relative;width:100%;height:100%;
+  transform:scale(var(--demo-scale,.96));transform-origin:50% 50%;
+  border-radius:28px;overflow:hidden;
+  border:1px solid var(--hairline);background:var(--well);
+  box-shadow:0 30px 80px -30px rgba(0,92,119,.45);
+  will-change:transform}
+.demo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.demo-cta{position:absolute;left:50%;bottom:7%;z-index:2;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 30px;border-radius:999px;
+  font-size:16px;font-weight:700;letter-spacing:var(--track);
+  color:var(--ink);background:var(--teal);text-decoration:none;
+  box-shadow:0 14px 34px -10px rgba(0,92,119,.55);
+  transform:translateX(-50%) scale(var(--demo-cta-scale,1));
+  transform-origin:50% 100%;
+  animation:demo-bob 2.6s ease-in-out infinite}
+.demo-cta:hover{background:#35A996}
+.demo-cta svg{display:block}
+@keyframes demo-bob{
+  0%,100%{transform:translateX(-50%) scale(var(--demo-cta-scale,1)) translateY(0)}
+  50%    {transform:translateX(-50%) scale(var(--demo-cta-scale,1)) translateY(-10px)}
+}
+@media (prefers-reduced-motion:reduce){.demo-cta{animation:none}}
+
+/* ---------- handover to the demo site ---------- */
+.demo-veil{position:fixed;inset:0;z-index:5;background:var(--paper);
+  opacity:0;pointer-events:none;transition:opacity .28s ease}
+html.demo-leaving .demo-veil{opacity:1}
+.nav-load{position:absolute;left:0;bottom:-1px;width:100%;height:2px;overflow:hidden;opacity:0}
+html.demo-leaving .nav-load{opacity:1}
+.nav-load::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+  background:var(--teal);border-radius:2px;
+  animation:nav-load 1.1s ease-in-out infinite}
+@keyframes nav-load{
+  0%  {transform:translateX(-100%)}
+  100%{transform:translateX(350%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .demo-veil{transition:none}
+  .nav-load::after{animation:none;width:100%}
+}
+
+/* ---------- client-type picker ---------- */
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;width:1312px}
+.pick-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick-rail{position:relative;z-index:2;display:flex;gap:4px;max-width:100%;padding:6px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:999px;
+  box-shadow:0 18px 44px -22px color-mix(in srgb, var(--ocean) 40%, transparent);
+  overflow-x:auto;scrollbar-width:none}
+.pick-rail::-webkit-scrollbar{display:none}
+.pick-pill{flex:0 0 auto;display:flex;align-items:center;height:40px;padding:0 17px;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;cursor:pointer;
+  transition:background .18s ease,color .18s ease}
+.pick-pill:hover{background:var(--teal-wash);color:var(--ocean)}
+.pick-in:nth-of-type(1):checked ~ .pick-rail .pick-pill:nth-child(1),
+.pick-in:nth-of-type(2):checked ~ .pick-rail .pick-pill:nth-child(2),
+.pick-in:nth-of-type(3):checked ~ .pick-rail .pick-pill:nth-child(3),
+.pick-in:nth-of-type(4):checked ~ .pick-rail .pick-pill:nth-child(4),
+.pick-in:nth-of-type(5):checked ~ .pick-rail .pick-pill:nth-child(5),
+.pick-in:nth-of-type(6):checked ~ .pick-rail .pick-pill:nth-child(6),
+.pick-in:nth-of-type(7):checked ~ .pick-rail .pick-pill:nth-child(7),
+.pick-in:nth-of-type(8):checked ~ .pick-rail .pick-pill:nth-child(8),
+.pick-in:nth-of-type(9):checked ~ .pick-rail .pick-pill:nth-child(9),
+.pick-in:nth-of-type(10):checked ~ .pick-rail .pick-pill:nth-child(10),
+.pick-in:nth-of-type(11):checked ~ .pick-rail .pick-pill:nth-child(11)
+{background:var(--teal);color:var(--ink)}
+.pick-in:nth-of-type(1):focus-visible ~ .pick-rail .pick-pill:nth-child(1),
+.pick-in:nth-of-type(2):focus-visible ~ .pick-rail .pick-pill:nth-child(2),
+.pick-in:nth-of-type(3):focus-visible ~ .pick-rail .pick-pill:nth-child(3),
+.pick-in:nth-of-type(4):focus-visible ~ .pick-rail .pick-pill:nth-child(4),
+.pick-in:nth-of-type(5):focus-visible ~ .pick-rail .pick-pill:nth-child(5),
+.pick-in:nth-of-type(6):focus-visible ~ .pick-rail .pick-pill:nth-child(6),
+.pick-in:nth-of-type(7):focus-visible ~ .pick-rail .pick-pill:nth-child(7),
+.pick-in:nth-of-type(8):focus-visible ~ .pick-rail .pick-pill:nth-child(8),
+.pick-in:nth-of-type(9):focus-visible ~ .pick-rail .pick-pill:nth-child(9),
+.pick-in:nth-of-type(10):focus-visible ~ .pick-rail .pick-pill:nth-child(10),
+.pick-in:nth-of-type(11):focus-visible ~ .pick-rail .pick-pill:nth-child(11)
+{outline:2px solid var(--ocean);outline-offset:2px}
+.pick-panels{position:relative;width:100%;margin-top:-28px;padding:84px 56px 56px;
+  background:var(--teal-wash);border:1px solid transparent;border-radius:34px}
+.pick-panel{display:none;align-items:center;gap:56px;min-height:336px}
+.pick-in:nth-of-type(1):checked ~ .pick-panels .pick-panel:nth-child(1),
+.pick-in:nth-of-type(2):checked ~ .pick-panels .pick-panel:nth-child(2),
+.pick-in:nth-of-type(3):checked ~ .pick-panels .pick-panel:nth-child(3),
+.pick-in:nth-of-type(4):checked ~ .pick-panels .pick-panel:nth-child(4),
+.pick-in:nth-of-type(5):checked ~ .pick-panels .pick-panel:nth-child(5),
+.pick-in:nth-of-type(6):checked ~ .pick-panels .pick-panel:nth-child(6),
+.pick-in:nth-of-type(7):checked ~ .pick-panels .pick-panel:nth-child(7),
+.pick-in:nth-of-type(8):checked ~ .pick-panels .pick-panel:nth-child(8),
+.pick-in:nth-of-type(9):checked ~ .pick-panels .pick-panel:nth-child(9),
+.pick-in:nth-of-type(10):checked ~ .pick-panels .pick-panel:nth-child(10),
+.pick-in:nth-of-type(11):checked ~ .pick-panels .pick-panel:nth-child(11)
+{display:flex}
+.pick-art{position:relative;width:520px;aspect-ratio:520/336;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:var(--paper);border:1px dashed #BFE2DB;border-radius:26px;color:var(--placeholder)}
+.pick-art svg{display:block;opacity:.7}
+.pick-art .cap{font-size:13px;letter-spacing:.02em}
+.pick-art > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px}
+.pick-copy{flex:1;display:flex;flex-direction:column;gap:16px}
+.pick-copy .label{color:var(--ocean)}
+.pick-copy h3{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:var(--track);line-height:1.16}
+.pick-copy p{font-size:16px;line-height:26px;color:var(--muted)}
+.pick-out{display:flex;align-items:flex-start;gap:11px;margin-top:2px;
+  font-size:16px;font-weight:700;line-height:24px;color:var(--ocean)}
+/* Same dot marker as the hero ticks — the payoff line gets the pink one,
+   the single selected dot from pack 3.6.1. */
+.pick-out i{flex:0 0 auto;width:10px;height:10px;margin-top:7px;border-radius:999px;background:var(--pink);display:block}
+
+/* ---------- section divider (S4) ---------- */
+.sdiv{display:flex;flex-direction:column;gap:20px;width:1312px;padding-top:104px;padding-bottom:56px}
+.sdiv h3{font-family:var(--display);font-size:46px;font-weight:700;letter-spacing:var(--track);line-height:1.1;width:1060px}
+.sdiv .label{color:var(--ocean)}
+
+/* ---------- mocks ---------- */
+.mock{width:254px;background:#fff;border-radius:10px;padding:20px;display:flex;flex-direction:column}
+.mock .cap{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--placeholder)}
+.lrow{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.lrow .v{width:70px;flex-shrink:0;font-weight:500}
+
+/* ---------- CTA ----------
+   The proposition, on the primary. Pack 3.2.1: this is the line the brand
+   signs off with, so it gets the page's largest type and the least around it. */
+.cta{--bleed:var(--teal);display:flex;flex-direction:column;align-items:center;gap:26px;padding:104px 64px 112px}
+.cta h2{width:900px;text-align:center;font-family:var(--display);font-size:60px;font-weight:700;letter-spacing:var(--track);line-height:1.08;color:var(--ocean)}
+.cta p{width:560px;text-align:center;font-size:18px;line-height:28px;color:#0C4F62}
+.ctaform{display:flex;align-items:center;gap:8px;width:512px;height:62px;padding:0 6px 0 24px;margin-top:6px;background:#fff;border-radius:999px}
+.ctaform .ph{flex:1;font-size:16px;color:var(--placeholder)}
+.btn-cta{display:flex;align-items:center;justify-content:center;height:50px;min-width:158px;padding:0 24px;background:var(--ocean);border-radius:999px;font-size:16px;font-weight:600;color:#fff}
+/* The distributed dot row runs under the sign-off, left to right, the way
+   the pack's "Distributed" spread reads. */
+/* Ocean dots, not gold: 123 C over 333 C goes olive. The pack never puts
+   those two together — gold belongs on the cyan and the dark blue. */
+.cta-rule{width:1312px;margin-top:34px;opacity:.42}
+.cta-rule img{display:block;width:100%;height:34px}
+
+/* ---------- footer ---------- */
+.footer{--bleed:var(--ink);display:flex;flex-direction:column;gap:44px;padding:64px 64px 44px;color:#fff}
+.footer .wordmark{color:#fff}
+.fcols{display:flex;align-items:flex-start;gap:64px}
+.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+.fbrand p{font-size:14px;line-height:23px;color:#A9B3BB}
+/* Descriptor line — pack 3.2.1, the phrase that always sits with the mark. */
+.fbrand .descriptor{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:var(--track);color:var(--teal)}
+.fcol{width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.fcol b{font-size:13px;font-weight:700;color:var(--teal)}
+.fcol a{font-size:14px;color:#A9B3BB;text-decoration:none}
+.fcol a:hover{color:#fff}
+.fcol--wide{width:420px}
+.fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#8D98A1}
+.fbase .links{display:flex;gap:28px}
+
+/* ---------- "connect link" modal ---------- */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,92,119,.42);z-index:60}
+.modal[data-open]{display:flex}
+.modal-card{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:280px;padding:32px 36px;background:#fff;border-radius:26px;box-shadow:0 24px 60px rgba(0,92,119,.28);text-align:center}
+.modal-card p{font-size:18px;font-weight:600}
+.modal-card .btn-sm{cursor:pointer}
+</style>
+</head>
+<body>
+<!-- holibob wordmark · mirrors site/assets/logos/holibob.svg · fill inherits currentColor -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="hb-wordmark" viewBox="0 0 1280 300.82">
+    <path fill="currentColor" d="M564.25,107.52a64.23,64.23,0,0,1-35.76-10.68V296.29h70.29V97.2a62.1,62.1,0,0,1-34.53,10.32M369.77,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m64.35,105.32H504.4V15.11H434.12V165.84a107.25,107.25,0,0,0-28.78-52.76c-20.34-20.34-48-31.55-77.9-31.55s-57.54,11.21-77.88,31.55a106.9,106.9,0,0,0-27.64,48.12c-11.28-47.56-49.44-79.71-96.84-79.71-21.54,0-40.91,7.6-54.79,21.45V15.11H0V296.25H70.29V190.92A42.28,42.28,0,0,1,113,148.19c23.51,0,41.92,18.77,41.92,42.74h0V296.29l.14,0h70.25V231.38a107.17,107.17,0,0,0,24.22,37.68c20.37,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76a107.94,107.94,0,0,0,28.78-52.93ZM606,42.74C606,18.77,587.55,0,564.05,0a42.28,42.28,0,0,0-42.74,42.74c0,24.19,18.77,43.14,42.74,43.14,23.5,0,41.91-18.95,41.91-43.14M1209.6,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m-217,0c0,24.19-18.42,43.15-41.92,43.15-24,0-42.74-19-42.74-43.15a42.29,42.29,0,0,1,42.74-42.74c23.5,0,41.92,18.77,41.92,42.74m-217.19,0c0,24.19-18.41,43.15-41.92,43.15-24,0-42.73-19-42.73-43.15a42.28,42.28,0,0,1,42.73-42.74c23.51,0,41.92,18.77,41.92,42.74M1280,191c0-63.41-41.17-109.44-97.91-109.44-21.53,0-40.9,7.61-54.79,21.46V15.11H1057V166a107.14,107.14,0,0,0-28.82-52.95c-20.34-20.34-48-31.55-77.89-31.55s-57.55,11.21-77.89,31.55a107.14,107.14,0,0,0-28.83,53c-9.29-50.21-46.65-84.56-95.65-84.56-21.54,0-40.91,7.61-54.79,21.46V15.11H622.87V296.29h70.28v-17c14.22,13.9,33.74,21.53,55.2,21.53,48.79,0,86-34.48,95.25-84.88a107.8,107.8,0,0,0,28.82,53.12c20.36,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76A107.86,107.86,0,0,0,1057,216v80.34h70.28v-17c14.22,13.9,33.74,21.53,55.21,21.53,56.49,0,97.49-46.2,97.49-109.85"/>
+  </symbol>
+</svg>
+<!-- ===== NAV · full-bleed rule, contents on the 1440 grid ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+    <div class="navform">
+      <div class="ph">What's your work email?</div>
+      <div class="btn-sm">Discover more</div>
+    </div>
+  </div>
+  <!-- Loading line for the demo-site handover; invisible until
+       assets/demo-handover.js puts .demo-leaving on <html>. -->
+  <span class="nav-load" aria-hidden="true"></span>
+</header>
+
+<div class="page">
+
+  <!-- ===== S1 · HOME / HERO =====
+       Dark ground, brand line, dot field. Pack 3.2.2 puts "Here's what's
+       next..." above everything else the brand says, so it opens the page. -->
+  <section class="hero bleed">
+    <div class="hero-left">
+      <p class="brandline">Here's what's next&hellip;</p>
+      <h1>Increase revenue and customer retention — effortlessly.</h1>
+      <p class="sub">Connect your travellers to an incredible world of things-to-do to earn incremental revenue and increase customer loyalty.</p>
+      <div class="heroform">
+        <div class="ph">What's your work email?</div>
+        <div class="btn">Discover more</div>
+      </div>
+      <div class="ticks">
+        <div class="tick"><i></i><span>£200,000 per 1M marketable consumers</span></div>
+        <div class="tick"><i></i><span>35% higher repeat booking rate</span></div>
+        <div class="tick"><i></i><span>AI-matched to every traveller</span></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         Hero graphic — the dot as a container (pack 3.6.2)
+
+         assets/dots-arc.svg is the arc field from the "Organised"
+         spread, generated rather than drawn so the spacing stays even
+         at any radius. It is decorative, so it is loaded as an <img>
+         with empty alt and the orb carries no role.
+
+         To put photography here instead, drop an <img> in place of the
+         dot field — the orb already clips to the circle.
+         ============================================================ -->
+    <div class="hero-orb">
+      <img src="assets/dots-arc.svg" alt="" width="540" height="540" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- ===== S3 · SOCIAL PROOF ===== -->
+  <section class="proof">
+    <h2>Trusted by leading travel brands worldwide</h2>
+    <!-- Marquee: the logo set is repeated twice so the -50% keyframe loops seamlessly.
+         Heights are set per-logo to optically balance very different aspect ratios. -->
+    <div class="brands">
+      <div class="brands-track">
+        <span><img src="assets/logos/sabre-2026.svg"     alt="Sabre"           style="height:32px"></span>
+        <span><img src="assets/logos/amadeus.svg"        alt="Amadeus"         style="height:38px"></span>
+        <span><img src="assets/logos/travelport.svg"     alt="Travelport"      style="height:22px"></span>
+        <span><img src="assets/logos/hotelbeds.svg"      alt="HotelBeds"       style="height:26px"></span>
+        <span><img src="assets/logos/on-the-beach.svg"   alt="On The Beach"    style="height:44px"></span>
+        <span><img src="assets/logos/secret-escapes.png" alt="Secret Escapes"  style="height:44px"></span>
+        <span><img src="assets/logos/inteletravel.png"   alt="InteleTravel"    style="height:50px"></span>
+        <span><img src="assets/logos/akbar-travels.png"  alt="Akbar Travels"   style="height:42px"></span>
+        <span><img src="assets/logos/tarom.svg"          alt="TAROM"           style="height:42px"></span>
+        <span><img src="assets/logos/tprofile.png"       alt="T-Profile"       style="height:36px"></span>
+        <!-- duplicate set, hidden from AT so brand names aren't announced twice -->
+        <span aria-hidden="true"><img src="assets/logos/sabre-2026.svg"      alt="" style="height:32px"></span>
+        <span aria-hidden="true"><img src="assets/logos/amadeus.svg"         alt="" style="height:38px"></span>
+        <span aria-hidden="true"><img src="assets/logos/travelport.svg"      alt="" style="height:22px"></span>
+        <span aria-hidden="true"><img src="assets/logos/hotelbeds.svg"       alt="" style="height:26px"></span>
+        <span aria-hidden="true"><img src="assets/logos/on-the-beach.svg"    alt="" style="height:44px"></span>
+        <span aria-hidden="true"><img src="assets/logos/secret-escapes.png"  alt="" style="height:44px"></span>
+        <span aria-hidden="true"><img src="assets/logos/inteletravel.png"    alt="" style="height:50px"></span>
+        <span aria-hidden="true"><img src="assets/logos/akbar-travels.png"   alt="" style="height:42px"></span>
+        <span aria-hidden="true"><img src="assets/logos/tarom.svg"           alt="" style="height:42px"></span>
+        <span aria-hidden="true"><img src="assets/logos/tprofile.png"        alt="" style="height:36px"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S2 · WHAT'S IN IT FOR YOU ===== -->
+  <section class="section">
+    <div class="shead">
+      <div class="l">
+        <div class="label">What's in it for you</div>
+        <h2>In-destination spend is your largest untapped opportunity for increasing revenue per booking.</h2>
+      </div>
+    </div>
+
+    <div class="cells row-1">
+      <div class="cell">
+        <!-- spend-per-trip · "That spend is being lost"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-spend-trip" data-hb-reveal>
+          <div class="hb-card" role="img" aria-label="Spend per trip: flights, accommodation and transfers are all captured, but things to do returns £0 to you.">
+            <p class="hb-eyebrow">Spend per trip</p>
+            <div class="hb-row" style="--d:0.05s"><span>Flights</span><span class="hb-tag">captured</span></div>
+            <div class="hb-row" style="--d:0.25s"><span>Accommodation</span><span class="hb-tag">captured</span></div>
+            <div class="hb-row" style="--d:0.45s"><span>Transfers</span><span class="hb-tag">captured</span></div>
+            <div class="hb-rule" style="--d:0.72s"></div>
+            <div class="hb-row hb-row-final" style="--d:0.9s"><span>Things to do</span><span class="hb-zero">£0 to you</span></div>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>That spend is being lost</h3>
+          <p>Your customers are already spending in-destination. But right now, that in-destination spend is lost.</p>
+        </div>
+      </div>
+
+      <div class="cell">
+        <!-- excursions-storefront · "Drive repeat bookings"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-storefront" data-hb-reveal>
+          <div class="hb-card" role="img" aria-label="Mockup of a branded excursions storefront, On The Beach Excursions, with product thumbnails and an Explore all button.">
+            <div class="hb-header">
+              <span class="hb-brand">On The Beach &middot; Excursions</span>
+              <span class="hb-avatar"></span>
+            </div>
+            <div class="hb-rule" style="--d:0.08s"></div>
+            <div class="hb-thumbs">
+              <div class="hb-thumb" style="--d:0.15s;background:var(--color-tint-teal)"></div>
+              <div class="hb-thumb" style="--d:0.28s;background:var(--color-tint-cyan)"></div>
+              <div class="hb-thumb" style="--d:0.41s;background:var(--color-tint-pink)"></div>
+            </div>
+            <div class="hb-lines">
+              <div class="hb-line" style="--d:0.55s;width:186px"></div>
+              <div class="hb-line" style="--d:0.68s;width:124px"></div>
+            </div>
+            <button class="hb-cta" type="button" tabindex="-1" aria-hidden="true">Explore all</button>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>Drive repeat bookings by maximising the in-destination experience</h3>
+          <p>Turn great trips into repeat customers — keep the relationship alive in destination.</p>
+        </div>
+      </div>
+    </div>
+    <!-- second row of cells: parented into S2 on the canvas, not S4 -->
+    <div class="cells row-2">
+      <div class="cell">
+        <!-- booking-window · "70% are booked within the week of consumption"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-booking-window" data-hb-reveal>
+          <div class="hb-card">
+            <p class="hb-eyebrow">When they book</p>
+            <div class="hb-bars" role="img" aria-label="Bar chart showing bookings concentrate in the final week before the experience: 70% are booked in the final week.">
+              <div class="hb-bar" style="--h:8;  --d:0s;    background:var(--color-bar-grey)"></div>
+              <div class="hb-bar" style="--h:11; --d:0.08s; background:var(--color-bar-grey)"></div>
+              <div class="hb-bar" style="--h:14; --d:0.16s; background:var(--color-bar-grey)"></div>
+              <div class="hb-bar" style="--h:34; --d:0.24s; background:var(--color-teal-100)"></div>
+              <div class="hb-bar" style="--h:52; --d:0.32s; background:var(--color-teal-200)"></div>
+              <div class="hb-bar" style="--h:74; --d:0.40s; background:var(--color-teal-300)"></div>
+              <div class="hb-bar" style="--h:88; --d:0.48s; background:var(--color-teal-400)"></div>
+              <div class="hb-bar" style="--h:100;--d:0.58s; background:var(--color-pink)"></div>
+            </div>
+            <div class="hb-axis">
+              <span>8 weeks out</span>
+              <span>in destination</span>
+            </div>
+            <div class="hb-rule" style="--d:0.6s"></div>
+            <p class="hb-stat">
+              <strong data-count-to="70" data-count-delay="200" data-count-duration="1100">0%</strong>
+              <span>booked in the final week</span>
+            </p>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>70% are booked within the week of consumption</h3>
+          <p>Inspiration, discovery, booking and consumption all occur in a compressed timeframe for things-to-do.</p>
+        </div>
+      </div>
+
+      <div class="cell">
+        <!-- right-product · "Right product, right place, right time"
+             Needs assets/animations.css + assets/reveal.js -->
+        <div class="hb-anim hb-match" data-hb-reveal>
+          <div class="hb-card" role="img" aria-label="Personalised experience matches for a family in Kyoto on Friday: bamboo grove e-bike tour 96% match, ramen making kids welcome 91% match, sake tasting over-20s only 12% match.">
+            <div class="hb-context"><span class="hb-dot"></span><span>Family &middot; Kyoto &middot; Fri</span></div>
+            <div class="hb-rule" style="--d:0.1s"></div>
+            <div class="hb-row" style="--d:0.2s">
+              <span class="hb-thumb" style="background:var(--color-tint-teal)"></span>
+              <span class="hb-label">Bamboo grove e-bike tour</span>
+              <span class="hb-pct" data-count-to="96" data-count-delay="250">0%</span>
+            </div>
+            <div class="hb-row" style="--d:0.4s">
+              <span class="hb-thumb" style="background:var(--color-tint-cyan)"></span>
+              <span class="hb-label">Ramen making, kids welcome</span>
+              <span class="hb-pct" data-count-to="91" data-count-delay="450">0%</span>
+            </div>
+            <div class="hb-row hb-row-muted" style="--d:0.6s">
+              <span class="hb-thumb" style="background:var(--color-bar-grey)"></span>
+              <span class="hb-label">Sake tasting, 20+</span>
+              <span class="hb-pct" data-count-to="12" data-count-delay="650">0%</span>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>Right product, right place, right time</h3>
+          <p>The wrong consumer approach leaves soft attach rates, money on the table, and lets others take credit for the lasting memories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== A WORLD OF THINGS-TO-DO (pack 3.6.1) =====
+       The five states the pack gives the dots — aggregated, organised,
+       selected, distributed, served — are also, exactly, what the platform
+       does. Run as one band, they carry the descriptor line and stand in
+       for the feature list this page would otherwise need. The glyphs are
+       generated from the same rules as assets/dots-arc.svg. -->
+  <section class="flow bleed">
+    <div class="flow-head">
+      <div class="label">A world of things-to-do</div>
+      <h2>Millions of things to do, curated down to the one thing this traveller wants.</h2>
+    </div>
+    <div class="flow-steps">
+      <div class="step">
+        <div class="step-art"><svg class="step-svg" viewBox="0 0 200 104" width="200" height="104" fill="none" aria-hidden="true"><circle cx="102.2" cy="54.6" r="6.1" fill="#FFC72C"/><circle cx="116.9" cy="82.9" r="5.9" fill="#FFC72C"/><circle cx="21.0" cy="54.7" r="6.1" fill="#FFC72C"/><circle cx="90.7" cy="50.2" r="6.9" fill="#FFC72C"/><circle cx="85.0" cy="67.0" r="6.4" fill="#FFC72C"/><circle cx="36.2" cy="23.7" r="5.1" fill="#FFC72C"/><circle cx="80.4" cy="41.2" r="6.1" fill="#FFC72C"/><circle cx="30.0" cy="60.5" r="6.0" fill="#FFC72C"/><circle cx="84.7" cy="82.3" r="6.8" fill="#FFC72C"/><circle cx="150.5" cy="35.9" r="6.2" fill="#FFC72C"/><circle cx="53.3" cy="12.9" r="6.6" fill="#FFC72C"/><circle cx="189.8" cy="34.1" r="4.7" fill="#FFC72C"/><circle cx="145.8" cy="38.6" r="6.0" fill="#FFC72C"/><circle cx="114.4" cy="82.4" r="4.7" fill="#FFC72C"/><circle cx="165.7" cy="80.2" r="5.4" fill="#FFC72C"/><circle cx="10.8" cy="14.8" r="6.9" fill="#FFC72C"/><circle cx="99.5" cy="54.3" r="5.1" fill="#FFC72C"/><circle cx="100.4" cy="72.6" r="4.5" fill="#FFC72C"/><circle cx="127.1" cy="12.0" r="5.6" fill="#FFC72C"/><circle cx="125.3" cy="94.6" r="5.6" fill="#FFC72C"/><circle cx="93.6" cy="39.1" r="4.4" fill="#FFC72C"/><circle cx="143.9" cy="44.9" r="6.6" fill="#FFC72C"/><circle cx="62.5" cy="56.8" r="5.3" fill="#FFC72C"/><circle cx="164.4" cy="22.1" r="4.6" fill="#FFC72C"/><circle cx="124.5" cy="62.9" r="4.6" fill="#FFC72C"/><circle cx="75.4" cy="41.2" r="7.2" fill="#FFC72C"/><circle cx="166.3" cy="63.4" r="5.5" fill="#FFC72C"/><circle cx="178.7" cy="59.7" r="5.6" fill="#FFC72C"/><circle cx="63.9" cy="53.3" r="4.2" fill="#FFC72C"/><circle cx="171.6" cy="34.5" r="5.5" fill="#FFC72C"/><circle cx="29.2" cy="15.0" r="6.6" fill="#FFC72C"/><circle cx="108.4" cy="53.2" r="4.5" fill="#FFC72C"/><circle cx="111.2" cy="62.7" r="7.0" fill="#FFC72C"/><circle cx="186.7" cy="60.6" r="6.1" fill="#FFC72C"/><circle cx="113.8" cy="50.9" r="4.5" fill="#FFC72C"/><circle cx="128.5" cy="65.3" r="7.4" fill="#FFC72C"/><circle cx="139.6" cy="19.9" r="4.6" fill="#FFC72C"/><circle cx="127.6" cy="93.5" r="5.3" fill="#FFC72C"/><circle cx="180.0" cy="41.1" r="6.6" fill="#FFC72C"/><circle cx="128.9" cy="14.3" r="5.1" fill="#FFC72C"/><circle cx="130.8" cy="51.3" r="6.2" fill="#FFC72C"/><circle cx="48.3" cy="71.2" r="5.2" fill="#FFC72C"/><circle cx="23.3" cy="56.7" r="5.4" fill="#FFC72C"/><circle cx="40.0" cy="79.9" r="7.2" fill="#FFC72C"/><circle cx="147.1" cy="8.4" r="5.6" fill="#FFC72C"/><circle cx="165.9" cy="58.1" r="6.4" fill="#FFC72C"/><circle cx="124.2" cy="8.1" r="5.8" fill="#FFC72C"/><circle cx="98.3" cy="22.4" r="6.8" fill="#FFC72C"/><circle cx="18.0" cy="15.5" r="7.4" fill="#FFC72C"/><circle cx="121.2" cy="69.9" r="6.9" fill="#FFC72C"/><circle cx="178.7" cy="94.4" r="4.4" fill="#FFC72C"/><circle cx="37.7" cy="60.5" r="5.5" fill="#FFC72C"/><circle cx="84.5" cy="54.9" r="4.4" fill="#FFC72C"/><circle cx="17.5" cy="48.7" r="5.1" fill="#FFC72C"/><circle cx="84.4" cy="71.9" r="5.5" fill="#FFC72C"/><circle cx="69.6" cy="59.8" r="5.4" fill="#FFC72C"/><circle cx="189.4" cy="34.1" r="5.6" fill="#FFC72C"/><circle cx="52.1" cy="68.2" r="5.2" fill="#FFC72C"/><circle cx="111.7" cy="64.6" r="4.2" fill="#FFC72C"/><circle cx="30.6" cy="22.5" r="6.8" fill="#FFC72C"/><circle cx="31.5" cy="79.9" r="4.8" fill="#FFC72C"/><circle cx="124.8" cy="80.7" r="6.6" fill="#FFC72C"/><circle cx="158.7" cy="16.8" r="4.5" fill="#FFC72C"/><circle cx="145.9" cy="27.0" r="4.6" fill="#FFC72C"/><circle cx="70.4" cy="16.5" r="7.0" fill="#FFC72C"/><circle cx="126.1" cy="71.4" r="6.0" fill="#FFC72C"/><circle cx="148.2" cy="70.2" r="5.4" fill="#FFC72C"/><circle cx="149.6" cy="27.9" r="4.9" fill="#FFC72C"/><circle cx="32.1" cy="63.0" r="4.2" fill="#FFC72C"/><circle cx="112.0" cy="93.0" r="7.0" fill="#FFC72C"/><circle cx="168.0" cy="20.0" r="6.0" fill="#F4546F"/></svg></div>
+        <b>Aggregated</b>
+        <p>Millions of potential experiences, pulled in from suppliers all over the world.</p>
+      </div>
+      <div class="step">
+        <div class="step-art"><svg class="step-svg" viewBox="0 0 200 104" width="200" height="104" fill="none" aria-hidden="true"><circle cx="60" cy="52" r="4.4" fill="#FFC72C"/><circle cx="77.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="72.0" cy="64.0" r="4.4" fill="#FFC72C"/><circle cx="60.0" cy="69.0" r="4.4" fill="#FFC72C"/><circle cx="48.0" cy="64.0" r="4.4" fill="#FFC72C"/><circle cx="43.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="48.0" cy="40.0" r="4.4" fill="#FFC72C"/><circle cx="60.0" cy="35.0" r="4.4" fill="#FFC72C"/><circle cx="72.0" cy="40.0" r="4.4" fill="#FFC72C"/><circle cx="94.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="91.4" cy="65.0" r="4.4" fill="#FFC72C"/><circle cx="84.0" cy="76.0" r="4.4" fill="#FFC72C"/><circle cx="73.0" cy="83.4" r="4.4" fill="#FFC72C"/><circle cx="60.0" cy="86.0" r="4.4" fill="#FFC72C"/><circle cx="47.0" cy="83.4" r="4.4" fill="#FFC72C"/><circle cx="36.0" cy="76.0" r="4.4" fill="#FFC72C"/><circle cx="28.6" cy="65.0" r="4.4" fill="#FFC72C"/><circle cx="26.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="28.6" cy="39.0" r="4.4" fill="#FFC72C"/><circle cx="36.0" cy="28.0" r="4.4" fill="#FFC72C"/><circle cx="47.0" cy="20.6" r="4.4" fill="#FFC72C"/><circle cx="60.0" cy="18.0" r="4.4" fill="#FFC72C"/><circle cx="73.0" cy="20.6" r="4.4" fill="#FFC72C"/><circle cx="84.0" cy="28.0" r="4.4" fill="#FFC72C"/><circle cx="91.4" cy="39.0" r="4.4" fill="#FFC72C"/><circle cx="111.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="109.4" cy="64.7" r="4.4" fill="#FFC72C"/><circle cx="104.7" cy="76.6" r="4.4" fill="#FFC72C"/><circle cx="97.2" cy="86.9" r="4.4" fill="#FFC72C"/><circle cx="87.3" cy="95.1" r="4.4" fill="#FFC72C"/><circle cx="75.8" cy="100.5" r="4.4" fill="#FFC72C"/><circle cx="63.2" cy="102.9" r="4.4" fill="#FFC72C"/><circle cx="50.4" cy="102.1" r="4.4" fill="#FFC72C"/><circle cx="38.3" cy="98.1" r="4.4" fill="#FFC72C"/><circle cx="27.5" cy="91.3" r="4.4" fill="#FFC72C"/><circle cx="18.7" cy="82.0" r="4.4" fill="#FFC72C"/><circle cx="12.6" cy="70.8" r="4.4" fill="#FFC72C"/><circle cx="9.4" cy="58.4" r="4.4" fill="#FFC72C"/><circle cx="9.4" cy="45.6" r="4.4" fill="#FFC72C"/><circle cx="12.6" cy="33.2" r="4.4" fill="#FFC72C"/><circle cx="18.7" cy="22.0" r="4.4" fill="#FFC72C"/><circle cx="27.5" cy="12.7" r="4.4" fill="#FFC72C"/><circle cx="38.3" cy="5.9" r="4.4" fill="#FFC72C"/><circle cx="50.4" cy="1.9" r="4.4" fill="#FFC72C"/><circle cx="63.2" cy="1.1" r="4.4" fill="#FFC72C"/><circle cx="75.8" cy="3.5" r="4.4" fill="#FFC72C"/><circle cx="87.3" cy="8.9" r="4.4" fill="#FFC72C"/><circle cx="97.2" cy="17.1" r="4.4" fill="#FFC72C"/><circle cx="104.7" cy="27.4" r="4.4" fill="#FFC72C"/><circle cx="109.4" cy="39.3" r="4.4" fill="#FFC72C"/><circle cx="26.0" cy="52.0" r="5.2" fill="#F4546F"/><circle cx="152.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="165.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="158.5" cy="63.3" r="4.4" fill="#FFC72C"/><circle cx="145.5" cy="63.3" r="4.4" fill="#FFC72C"/><circle cx="139.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="145.5" cy="40.7" r="4.4" fill="#FFC72C"/><circle cx="158.5" cy="40.7" r="4.4" fill="#FFC72C"/><circle cx="178.0" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="175.0" cy="64.1" r="4.4" fill="#FFC72C"/><circle cx="166.8" cy="73.4" r="4.4" fill="#FFC72C"/><circle cx="155.1" cy="77.8" r="4.4" fill="#FFC72C"/><circle cx="142.8" cy="76.3" r="4.4" fill="#FFC72C"/><circle cx="132.5" cy="69.2" r="4.4" fill="#FFC72C"/><circle cx="126.8" cy="58.2" r="4.4" fill="#FFC72C"/><circle cx="126.8" cy="45.8" r="4.4" fill="#FFC72C"/><circle cx="132.5" cy="34.8" r="4.4" fill="#FFC72C"/><circle cx="142.8" cy="27.7" r="4.4" fill="#FFC72C"/><circle cx="155.1" cy="26.2" r="4.4" fill="#FFC72C"/><circle cx="166.8" cy="30.6" r="4.4" fill="#FFC72C"/><circle cx="175.0" cy="39.9" r="4.4" fill="#FFC72C"/></svg></div>
+        <b>Organised</b>
+        <p>Normalised, enriched and quality-checked, so the catalogue is one catalogue.</p>
+      </div>
+      <div class="step">
+        <div class="step-art"><svg class="step-svg" viewBox="0 0 200 104" width="200" height="104" fill="none" aria-hidden="true"><circle cx="8.0" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="16.8" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="25.5" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="34.3" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="43.0" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="51.8" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="60.6" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="69.3" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="78.1" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="86.9" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="95.6" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="104.4" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="113.1" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="121.9" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="130.7" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="139.4" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="148.2" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="157.0" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="165.7" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="174.5" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="183.2" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="192.0" cy="16.0" r="4.2" fill="#FFC72C"/><circle cx="8.0" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="20.3" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="32.5" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="44.8" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="57.1" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="69.3" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="81.6" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="93.9" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="106.1" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="118.4" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="130.7" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="142.9" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="155.2" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="167.5" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="179.7" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="192.0" cy="38.0" r="5.0" fill="#FFC72C"/><circle cx="8.0" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="26.4" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="44.8" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="63.2" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="81.6" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="100.0" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="118.4" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="136.8" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="155.2" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="173.6" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="192.0" cy="60.0" r="5.6" fill="#FFC72C"/><circle cx="8.0" cy="84.0" r="6.4" fill="#FFC72C"/><circle cx="38.7" cy="84.0" r="6.4" fill="#FFC72C"/><circle cx="69.3" cy="84.0" r="6.4" fill="#FFC72C"/><circle cx="100.0" cy="84.0" r="6.4" fill="#FFC72C"/><circle cx="130.7" cy="84.0" r="6.4" fill="#F4546F"/><circle cx="161.3" cy="84.0" r="6.4" fill="#FFC72C"/><circle cx="192.0" cy="84.0" r="6.4" fill="#FFC72C"/></svg></div>
+        <b>Selected</b>
+        <p>AI narrows the world down to the handful that suit this traveller, here, now.</p>
+      </div>
+      <div class="step">
+        <div class="step-art"><svg class="step-svg" viewBox="0 0 200 104" width="200" height="104" fill="none" aria-hidden="true"><circle cx="4.0" cy="52.0" r="2.2" fill="#FFC72C"/><circle cx="7.4" cy="52.0" r="2.3" fill="#FFC72C"/><circle cx="11.1" cy="52.0" r="2.4" fill="#FFC72C"/><circle cx="15.3" cy="52.0" r="2.6" fill="#FFC72C"/><circle cx="19.8" cy="52.0" r="2.7" fill="#FFC72C"/><circle cx="24.8" cy="52.0" r="2.9" fill="#FFC72C"/><circle cx="30.2" cy="52.0" r="3.0" fill="#FFC72C"/><circle cx="36.3" cy="52.0" r="3.2" fill="#FFC72C"/><circle cx="42.9" cy="52.0" r="3.4" fill="#FFC72C"/><circle cx="50.2" cy="52.0" r="3.6" fill="#FFC72C"/><circle cx="58.2" cy="52.0" r="3.8" fill="#FFC72C"/><circle cx="67.0" cy="52.0" r="4.0" fill="#FFC72C"/><circle cx="76.7" cy="52.0" r="4.2" fill="#FFC72C"/><circle cx="87.4" cy="52.0" r="4.4" fill="#FFC72C"/><circle cx="99.1" cy="52.0" r="4.7" fill="#FFC72C"/><circle cx="112.0" cy="52.0" r="4.9" fill="#FFC72C"/><circle cx="126.2" cy="52.0" r="5.2" fill="#FFC72C"/><circle cx="141.9" cy="52.0" r="5.5" fill="#FFC72C"/><circle cx="159.0" cy="52.0" r="5.8" fill="#FFC72C"/><circle cx="177.9" cy="52.0" r="6.1" fill="#FFC72C"/><circle cx="192.0" cy="52.0" r="7.6" fill="#F4546F"/></svg></div>
+        <b>Distributed</b>
+        <p>Delivered into your platform — storefront, widget, API or agent desktop.</p>
+      </div>
+      <div class="step">
+        <div class="step-art"><svg class="step-svg" viewBox="0 0 200 104" width="200" height="104" fill="none" aria-hidden="true"><circle cx="52.0" cy="52.0" r="46.0" fill="#3FC1AC"/><circle cx="52" cy="52" r="30" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><circle cx="52.0" cy="52.0" r="13.0" fill="#fff"/><circle cx="132.0" cy="34.0" r="9.0" fill="#FFC72C"/><circle cx="160.0" cy="62.0" r="7.0" fill="#FFC72C"/><circle cx="120.0" cy="74.0" r="6.0" fill="#F4546F"/><circle cx="178.0" cy="26.0" r="5.0" fill="#FFC72C"/></svg></div>
+        <b>Served</b>
+        <p>Booked, confirmed and enjoyed. The trip your customer remembers is yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S4 · THE CONSUMER JOURNEY (heading + client-type picker + demo screenshot) ===== -->
+  <section class="section s4">
+    <div class="shead">
+      <div class="l">
+        <div class="label">The consumer journey</div>
+        <h2>Embed a B2B2C bookable experiences marketplace into your platform, powered by AI personalisation.</h2>
+      </div>
+    </div>
+
+    <!-- Client-type picker — floating pill rail, one panel per client
+         type, sitting above the product tour. CSS-only: the radios
+         drive both the selected pill and the visible panel (see the
+         "client-type picker" block in this page's <style>), so there is
+         no JS and no reveal hook here.
+
+         Both placeholders are swap-in targets: put an <img> inside
+         .pick-art and it fills the frame; replace the .sk bars in
+         .pick-copy with the real heading and paragraph. -->
+    <div class="label pick-eyebrow">Who we serve</div>
+    <div class="pick">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-otas" aria-label="Online Travel Agent" checked>
+      <input class="pick-in" type="radio" name="clienttype" id="ct-travel-agencies" aria-label="Travel Agencies">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-airlines" aria-label="Airlines">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-hotels" aria-label="Hotels">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-luxury" aria-label="Luxury">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-tour-operators" aria-label="Tour Operators">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-pms" aria-label="Property Management Systems">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-gds" aria-label="Global Distribution Systems">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-agency-software" aria-label="Agency Software Platform">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-cruise-rail" aria-label="Cruise &amp; Rail">
+      <input class="pick-in" type="radio" name="clienttype" id="ct-dmos" aria-label="Destination Management Organisations">
+
+      <div class="pick-rail">
+        <label class="pick-pill" for="ct-otas">OTAs</label>
+        <label class="pick-pill" for="ct-travel-agencies">Travel Agencies</label>
+        <label class="pick-pill" for="ct-airlines">Airlines</label>
+        <label class="pick-pill" for="ct-hotels">Hotels</label>
+        <label class="pick-pill" for="ct-luxury">Luxury</label>
+        <label class="pick-pill" for="ct-tour-operators">Tour Operators</label>
+        <label class="pick-pill" for="ct-pms">PMS</label>
+        <label class="pick-pill" for="ct-gds">GDS</label>
+        <label class="pick-pill" for="ct-agency-software">Agency Software</label>
+        <label class="pick-pill" for="ct-cruise-rail">Cruise &amp; Rail</label>
+        <label class="pick-pill" for="ct-dmos">DMOs</label>
+      </div>
+
+      <div class="pick-panels">
+        <!-- Online Travel Agent (pill reads OTAs) -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Online Travel Agent">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Online Travel Agent</div>
+            <h3>Build an experiences vertical that lifts your P&amp;L and repeat rate</h3>
+            <p>Sourcing thousands of operators, contracts and connectivity without your own multi-year lift.</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Maximise your consumers&#x27; satisfaction in destination by adding personalised experiences to your platform, effortlessly.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Travel Agencies -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Travel Agencies">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Travel Agencies</div>
+            <h3>Sell experiences your clients can&#x27;t find alone effortlessly</h3>
+            <p>Agents lose margin and relevance when clients book tours and activities directly and miss out on that brand equity</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Add high-margin experiences to every booking effortlessly</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Airlines -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Airlines">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Airlines</div>
+            <h3>Turn every booking into a richer journey</h3>
+            <p>Ancillary revenue plateaus once seats, bags and seat-selection are maxed out while passengers book experiences elsewhere.</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Grow ancillary revenue and delight your passengers</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Hotels -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Hotels">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Hotels</div>
+            <h3>Make the stay the start, not the whole trip</h3>
+            <p>Guests spend most of their trip budget outside your walls, and concierge upsell doesn&#x27;t scale, is incomplete and lacks data-backed personalisation.</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Maximise your customers&#x27; enjoyment through an experience-rich trip</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Luxury -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Luxury">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Luxury</div>
+            <h3>Curate the moments that define a luxury trip</h3>
+            <p>Sourcing genuinely exclusive, quality-assured activities is manual and fragmented, and the moment a client books a tour elsewhere, you lose both the margin and the relationship at the exact point that matters most.</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Own the whole journey, from booking to the experiences that make it unforgettable</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Tour Operators -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Tour Operators">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Tour Operators</div>
+            <h3>Increase revenue by enriching every itinerary, end to end</h3>
+            <p>Packaging bespoke, high-quality activities across destinations is manual, fragmented and hard to keep current</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Enrich every itinerary with world-class experiences</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Property Management Systems -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Property Management Systems">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Property Management Systems</div>
+            <h3>Give every property an experiences engine for a captivated audience</h3>
+            <p>Your operators want ancillary revenue but building experiences distribution isn&#x27;t your core product</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Unlock ancillary revenue for every property on your platform</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Distribution Systems -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Global Distribution Systems">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Global Distribution Systems</div>
+            <h3>Capture the last untapped vertical in travel - the $300bn experiences space</h3>
+            <p>Experiences remain fragmented and under-connected relative to air, hotel and car within traditional distribution - but this is changing quickly</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Bring bookable experiences into your distribution network</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Agency Software Platform -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Agency Software Platform">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Agency Software Platform</div>
+            <h3>Experiences, built into the agent workflow seamlessly</h3>
+            <p>Your agency customers demand experiences but native connectivity is costly to build and maintain</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Embed experiences directly into your agency software</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Cruise &amp; Rail -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Cruise &amp; Rail">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Cruise &amp; Rail</div>
+            <h3>Extend the experience beyond the port</h3>
+            <p>Shore-excursion inventory is limited, hard to personalise, and leaves onboard revenue on the table</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Deliver personalised shore experiences at scale</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Destination Management Organisations -->
+        <div class="pick-panel">
+          <div class="pick-art" role="img" aria-label="Graphic placeholder — Destination Management Organisations">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.6"/>
+              <path d="M3.5 17l4.8-4.8a1.6 1.6 0 0 1 2.2 0L15 16.5m1.6-1.6a1.6 1.6 0 0 1 2.2 0l1.7 1.7"/>
+            </svg>
+            <span class="cap">Graphic placeholder</span>
+          </div>
+          <div class="pick-copy">
+            <div class="label">Destination Management Organisations</div>
+            <h3>Showcase your destination&#x27;s best experiences, while driving traffic and bookings</h3>
+            <p>Your website inspires visitors then loses them. They read a few pages, get excited about the destination, and leave to plan and book somewhere else, so the demand you created converts on an OTA instead of with your local suppliers.</p>
+            <p class="pick-out">
+              <i></i>
+              <span>Inspire visitors through an LLM and turn destination promotion into bookable demand</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Divider into the platform half of S4. Both sentences carry the
+         same ink weight — the lead line reads as one statement. -->
+    <div class="sdiv">
+      <div class="label">The Platform</div>
+      <h3>We’ve built, trained and optimised the infrastructure so you don’t have to. Live in weeks, not months</h3>
+    </div>
+
+    <!-- Demo-site screenshot. data-demo-expand is the hook read by
+         assets/demo-expand.js, which scales .demo-frame up as the block
+         passes the middle of the viewport. -->
+    <div class="demo" data-demo-expand>
+      <div class="demo-frame">
+        <img src="assets/demo-site.png" width="1792" height="922" alt="The Holibob demo site: an experiences marketplace storefront." loading="lazy" decoding="async">
+        <a class="demo-cta" href="https://demo.holibob.tech/solutions" data-demo-handover>
+          View demo site
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA =====
+       The proposition (pack 3.2.1) signs the page off, on the primary,
+       with the "Distributed" dot run beneath it. -->
+  <section class="cta bleed">
+    <h2>Curated things-to-do.<br>Anytime. Anywhere.</h2>
+    <p>Embed a bookable experiences marketplace into your platform and start earning on things-to-do.</p>
+    <div class="ctaform">
+      <div class="ph">What's your work email?</div>
+      <div class="btn-cta">Discover more</div>
+    </div>
+    <div class="cta-rule" aria-hidden="true"><img src="assets/dots-distributed.svg" alt="" width="1312" height="34"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer bleed">
+    <div class="fcols">
+      <div class="fbrand">
+        <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+        <p class="descriptor">A world of things-to-do</p>
+        <p>London · Edinburgh · New York · Sydney</p>
+      </div>
+      <div class="fcol fcol--wide">
+        <b>Platform</b>
+        <div class="flinks">
+          <a href="#" data-connect>Storefront</a><a href="#" data-connect>Agent Storefront</a>
+          <a href="#" data-connect>JavaScript Widget</a><a href="#" data-connect>Email Widget</a>
+          <a href="#" data-connect>Product Discovery</a><a href="#" data-connect>Engage</a>
+          <a href="#" data-connect>Partner Portal</a><a href="#" data-connect>Agent Portal</a>
+          <a href="#" data-connect>Supplier Portal</a><a href="#" data-connect>Partner API</a>
+          <a href="#" data-connect>Consumer Trip Ingestion</a><a href="#" data-connect>Event Notification Service</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <b>Company</b>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>1. £200,000 modelled per 1,000,000 marketable consumers.</span>
+      <div class="links"><span>Privacy</span><span>Terms</span><span>Security</span></div>
+    </div>
+  </footer>
+
+  <!-- ===== "connect link" modal ===== -->
+  <div class="modal" id="connect-modal" role="dialog" aria-modal="true" aria-label="connect link">
+    <div class="modal-card">
+      <p>connect link</p>
+      <div class="btn-sm" data-connect-close>Close</div>
+    </div>
+  </div>
+
+</div>
+<!-- Veil for the demo-site handover; invisible until
+     assets/demo-handover.js puts .demo-leaving on <html>. -->
+<div class="demo-veil" aria-hidden="true"></div>
+<script src="assets/reveal.js"></script>
+<script src="assets/demo-expand.js"></script>
+<script src="assets/demo-handover.js"></script>
+<script>
+(function(){
+  var modal = document.getElementById('connect-modal');
+  if(!modal) return;
+  function close(){ modal.removeAttribute('data-open'); }
+  document.querySelectorAll('[data-connect]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); modal.setAttribute('data-open',''); });
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-connect-close')) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>

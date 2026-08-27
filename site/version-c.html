@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1512">
+<title>holibob.tech — Version C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+/* ============================================================
+   holibob.tech 2.0 — Version C
+   Built to the "Q1 - 26 .tech" content spec (Confluence export).
+
+   Same skeleton as Version A — 1440px grid, 64px gutters, Inter
+   Tight display face, Pantone set out of assets/tokens.css — with
+   two deliberate departures:
+
+     1. The header is BLUE. The nav is a solid PANTONE 7708 C bar
+        and the hero band continues out of it, brightening toward
+        PANTONE 637 C before the diagonal cut into the page. In
+        Version A the nav is white and the band is teal-leaning; here
+        the bar and the hero read as one blue header block, and the
+        sticky bar stays blue for the whole scroll.
+
+     2. It carries the full spec. Version A ships four of the
+        components; this page ships all of them, in spec order:
+
+        S1   Home / hero                       (spec row 1)
+        S2   Social proof                      (spec row 3)
+        S3   What's in it for you              COMPONENT 1
+        S4   The opportunity — booking timeline COMPONENT 2
+        S5   Four customer profiles            COMPONENT 3
+        S6   Who we serve — client types       (Client Type table)
+        S7   Audience tabs                     COMPONENT 4
+        S8   How it works + personalisation    COMPONENTS 5 & 6
+        S9   Why Holibob — comparison          COMPONENT 7
+        S10  Global supply network             SECTION 8
+        S11  The platform — architecture       SECTION 9
+        S12  Testimonials                      SECTION 10
+        S13  Demo-site punch-out               SECTION 10 (demo)
+
+   House rule carried over from A: no new hex. Every colour is a
+   token or a color-mix of tokens.
+   ============================================================ */
+:root{
+  /* Colour aliases -> assets/tokens.css (single source of truth).
+     Local names match Version A's so the two stylesheets stay
+     readable side by side. */
+  --paper:var(--color-paper);
+  --ink:var(--color-ink);
+  --muted:var(--color-muted);
+  --hairline:var(--color-hairline);
+  --well:var(--color-well);
+  --field:var(--color-field);
+  --ocean:var(--color-ocean);
+  --teal:var(--color-teal);
+  --teal-wash:var(--color-teal-wash);
+  --pink:var(--color-pink);
+  --pink-text:var(--color-pink-text);
+  --gold:var(--color-gold);
+  --cyan:var(--color-cyan);
+  --tint-teal:var(--color-tint-teal);
+  --tint-cyan:var(--color-tint-cyan);
+  --placeholder:var(--color-placeholder);
+  --logo-teal:var(--color-logo-teal);
+  --display:"Inter Tight",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Text colours for use on the dark bands and the blue header.
+     Mixed off --paper so they stay on-palette rather than being
+     eyedropped greys. */
+  --on-dark:var(--color-paper);
+  --on-dark-soft:color-mix(in srgb, var(--color-paper) 78%, var(--color-ocean));
+  --on-dark-dim:color-mix(in srgb, var(--color-paper) 60%, var(--color-ocean));
+  --hairline-dark:color-mix(in srgb, var(--color-paper) 18%, transparent);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* Everything renders at a perceived 105%. zoom (not transform) so the
+   document reflows and its height grows with it — a scale() would
+   leave the layout box at 100% and clip the footer. 1440 grid -> 1512
+   rendered px, which is why the viewport meta above matches. */
+html{overflow-x:clip}
+body{background:var(--paper);font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;zoom:1.05;overflow-x:clip}
+.page{width:1440px;margin:0 auto;background:var(--paper)}
+
+/* ---------- nav · the blue bar ----------
+   Version A's nav is white with a hairline under it. Here the bar is
+   the top of the blue header, so the hairline goes and the ground is
+   solid --ocean; the hero's gradient starts from the same colour, which
+   is what makes the two read as one block rather than two stacked bands.
+   Still sticky and still in flow, so nothing below needs compensating
+   padding, and z-index 10 clears the hero overlays at 2. */
+.nav{position:sticky;top:0;z-index:10;width:100%;min-width:1440px;background:var(--ocean)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:1440px;height:60px;margin:0 auto;padding:0 64px}
+/* On blue the lockup goes white rather than to --logo-teal: the brand
+   teal against 7708 C is a low-contrast pairing at 28px. */
+.wordmark{display:flex;align-items:center;color:var(--on-dark)}
+.wordmark-mark{display:block;height:28px;width:119px}
+/* The field is a translucent well rather than a bordered white box —
+   a white input on a blue bar reads as a hole punched in the header. */
+.navform{display:flex;align-items:center;gap:6px;width:340px;height:38px;padding:0 4px 0 14px;
+  background:color-mix(in srgb, var(--paper) 12%, transparent);
+  border:1px solid var(--hairline-dark);border-radius:8px}
+.navform .ph{flex:1;font-size:14px;color:var(--on-dark-dim)}
+.btn-sm{display:flex;align-items:center;justify-content:center;height:30px;padding:0 14px;background:var(--teal);border-radius:6px;font-size:13px;font-weight:500;color:var(--ink)}
+
+/* ---------- hero ----------
+   .page is a fixed 1440px column, so the ground is painted by a
+   pseudo-element wider than the viewport rather than by breaking out of
+   the grid; 120vw covers the 5% body's zoom adds. Children sit at 1.
+
+   The gradient runs the opposite way to Version A's: deepest at the
+   top where it meets the nav, brightening toward 637 C at the bottom
+   edge, so the header lightens as it hands over to the white page. */
+.hero{position:relative;display:flex;align-items:center;gap:64px;padding:88px 64px 132px;
+  --hero-top:var(--ocean);
+  --hero-bottom:color-mix(in srgb, var(--cyan) 34%, var(--ocean))}
+.hero>*{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:120vw;
+  transform:translateX(-50%);z-index:0;
+  background:url("assets/hero-wallpaper.svg") 0 0 repeat,
+             linear-gradient(158deg,var(--hero-top),var(--hero-bottom));
+  /* 480px tile = the 6 x 80px cells it was authored on. The tile paints
+     only white/black at low opacity, so it takes the blue underneath. */
+  background-size:480px 480px,auto;
+  /* The diagonal cut, angled as the demo storefront's is: the band is
+     deeper on the right, so the white wedge rises left to right. */
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
+.hero-left{width:644px;flex-shrink:0;display:flex;flex-direction:column;gap:32px}
+h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.035em;line-height:64px;color:var(--on-dark)}
+.sub{font-size:20px;line-height:31px;color:var(--on-dark-soft);width:576px}
+.heroform{display:flex;align-items:center;gap:8px;width:500px;height:60px;padding:0 5px 0 22px;background:var(--paper);border:1px solid transparent;border-radius:14px}
+.heroform .ph{flex:1;font-size:16px;color:var(--placeholder)}
+/* Teal, not ocean: the ground here is ocean, so A's deep-blue button
+   would vanish into it. The pairing is inverted along with the band. */
+.btn{display:flex;align-items:center;justify-content:center;height:50px;min-width:152px;padding:0 20px;background:var(--teal);border-radius:10px;font-size:16px;font-weight:500;color:var(--ink)}
+.ticks{display:flex;align-items:center;gap:20px;padding-top:2px}
+.tick{display:flex;align-items:flex-start;gap:7px;font-size:14px;color:var(--on-dark-soft)}
+.tick svg{flex-shrink:0;margin-top:2px}
+
+/* 581px wide (hero-left 644 + 581 on gap:64 leaves 87px inside the 1312
+   content box) and 4:3, the ratio every photo on this page is cut to. */
+.hero-media{position:relative;width:581px;aspect-ratio:4/3;flex-shrink:0;
+  border-radius:22px;overflow:hidden;background:var(--well);
+  box-shadow:0 30px 70px -28px color-mix(in srgb, var(--ink) 55%, transparent)}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ---------- social proof ---------- */
+.proof{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 64px 56px;background:var(--paper)}
+.proof h2{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.03em}
+.brands{width:1312px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.brands-track{display:flex;align-items:center;width:max-content;
+  animation:brands-marquee 78s linear infinite}
+.brands:hover .brands-track{animation-play-state:paused}
+.brands span{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 44px}
+.brands img{display:block;width:auto;opacity:.9;transition:opacity .25s ease}
+.brands span:hover img{opacity:1}
+/* -50% == exactly one copy of the set, because spacing is per-item padding
+   (not flex gap), so the two copies are identical in width. */
+@keyframes brands-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none}}
+/* Pending logos are named, not shown — the spec lists Mews and Japan
+   Airways as pending, so they get a line of type rather than a mark. */
+.proof .pending{font-size:14px;color:var(--placeholder)}
+
+/* ---------- shared section furniture ---------- */
+.section{display:flex;flex-direction:column;gap:40px;padding:88px 64px 104px}
+.section--well{background:var(--well)}
+/* Full-bleed dark band. Same pseudo-element trick as the hero, because
+   .page is a fixed column and cannot be broken out of. */
+.band{position:relative;display:flex;flex-direction:column;gap:40px;padding:104px 64px 112px}
+.band>*{position:relative;z-index:1}
+.band::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:120vw;
+  transform:translateX(-50%);z-index:0;background:var(--ocean)}
+/* Two bands run back to back (S8's steps and the engine below them), so
+   the lower one drops its top padding and they read as one dark region. */
+.band--joined{padding-top:0}
+
+.shead{display:flex;flex-direction:column;gap:20px;width:940px;padding-bottom:16px}
+.label{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
+.shead h2{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:46px}
+.shead p{font-size:18px;line-height:28px;color:var(--muted)}
+/* On a dark band the eyebrow goes teal and the heading goes white. */
+.band .label{color:var(--teal)}
+.band .shead h2{color:var(--on-dark)}
+.band .shead p{color:var(--on-dark-soft)}
+
+/* The question-and-CTA line that closes each half of Component 1, and
+   is reused wherever the spec pairs a question with "Book a call". */
+.ask{display:flex;align-items:center;justify-content:space-between;gap:40px;width:1312px;
+  padding:26px 32px;background:var(--teal-wash);border-radius:16px}
+.ask p{flex:1;font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:31px;color:var(--ocean)}
+.btn-ask{flex-shrink:0;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;
+  background:var(--ocean);border-radius:10px;font-size:16px;font-weight:600;color:var(--paper);text-decoration:none}
+.btn-ask:hover{background:color-mix(in srgb, var(--ocean) 88%, #000)}
+
+/* ---------- S3 · COMPONENT 1 — what's in it for you ----------
+   Two rows of stat cards, 2 then 3, each row closed by an .ask line.
+   The card is one component at both widths: the row sets the width,
+   the card only ever sets its own internals. */
+.stats{display:flex;gap:40px;width:1312px}
+.stat{flex:1;display:flex;flex-direction:column;gap:14px;padding:34px 34px 36px;
+  background:var(--well);border:1px solid var(--hairline);border-radius:20px}
+.stat .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* The figure carries the card, so it runs at display size. tabular-nums
+   keeps "2-4wk" and "£300B" on the same optical baseline width. */
+.stat .n{font-family:var(--display);font-size:68px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ocean);font-variant-numeric:tabular-nums}
+.stat p{font-size:16px;line-height:26px;color:var(--muted)}
+/* The two-card row gets the brighter treatment: these are the headline
+   market numbers, and the three below them are the supporting set. */
+.stats--lead .stat{background:var(--paper);border-color:var(--hairline);
+  box-shadow:0 18px 44px -30px color-mix(in srgb, var(--ink) 40%, transparent)}
+.stats--lead .n{font-size:88px}
+
+/* ---------- S4 · COMPONENT 2 — the opportunity ----------
+   Copy left, booking timeline right. The timeline is the argument: the
+   three pre-trip products are booked months out and already sold, and
+   everything below the gold divider is the window nobody is serving. */
+.opp{display:flex;align-items:flex-start;gap:80px;width:1312px}
+.opp-copy{width:520px;flex-shrink:0;display:flex;flex-direction:column;gap:22px}
+.opp-copy h3{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:36px;color:var(--on-dark)}
+.opp-copy p{font-size:17px;line-height:28px;color:var(--on-dark-soft)}
+.opp-copy .lead{font-size:19px;line-height:30px;color:var(--on-dark)}
+.tl{flex:1;display:flex;flex-direction:column;
+  padding:12px 32px 20px;background:color-mix(in srgb, var(--paper) 7%, transparent);
+  border:1px solid var(--hairline-dark);border-radius:20px}
+.tl-row{display:flex;align-items:center;gap:24px;padding:17px 0;border-bottom:1px solid var(--hairline-dark)}
+.tl-row:last-child{border-bottom:0}
+/* Fixed-width slot for the timing column so the product names line up
+   as a column of their own down the whole list. */
+.tl-when{width:158px;flex-shrink:0;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--on-dark-dim)}
+.tl-what{flex:1;display:flex;align-items:center;gap:11px;font-size:18px;font-weight:500;color:var(--on-dark)}
+.tl-what .e{font-size:20px;line-height:1}
+/* Everything above the divider is already sold, so it sits back. */
+.tl-row--sold .tl-what{color:var(--on-dark-dim);font-weight:400}
+.tl-row--sold .tl-what .e{opacity:.7}
+/* The gold divider — arrival at the destination. PANTONE 123 C is the
+   pack's payoff colour and this is the moment the page is about. */
+.tl-arrive{display:flex;align-items:center;gap:14px;padding:22px 0 20px;border-bottom:1px solid var(--hairline-dark)}
+.tl-arrive .bar{flex:1;height:2px;background:var(--gold);border-radius:2px}
+.tl-arrive b{flex-shrink:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+/* Below the divider: the bookings Holibob captures. */
+.tl-row--open .tl-when{color:var(--gold)}
+.tl-foot{display:flex;align-items:center;gap:10px;padding-top:20px;font-size:15px;line-height:23px;color:var(--teal)}
+.tl-foot svg{flex-shrink:0}
+
+/* ---------- S5 · COMPONENT 3 — customer profiles ----------
+   Four profiles, one per full-width row, the photograph alternating
+   left and right down the stack. Each runs the same four-beat
+   structure — who / the old route / what Holibob enables / why it
+   wins — laid out 2×2 beside the shot, so the two argument beats land
+   together on the bottom row under a shared rule. */
+.profiles{display:flex;flex-direction:column;gap:40px;width:1312px}
+.profile{display:flex;width:1312px;
+  border:1px solid var(--hairline);border-radius:20px;overflow:hidden;background:var(--paper)}
+/* Even rows mirror: photograph right, text left. row-reverse rather
+   than order() so the source order stays who-then-picture. */
+.profile:nth-child(even){flex-direction:row-reverse}
+/* The art column is a fixed slot and stretches to the text's height —
+   no aspect-ratio, or the two halves fight over the row height. */
+.profile-art{position:relative;flex-shrink:0;width:528px;align-self:stretch;background:var(--well)}
+.profile-art img{display:block;width:100%;height:100%;object-fit:cover}
+/* The profile name sits on the shot, over a scrim, so the card opens on
+   a title rather than on an unlabelled photograph. */
+/* Three-stop scrim, not two: the eyebrow sits at the top of the block,
+   which on a two-stop ramp is already almost transparent — and these
+   are bright photographs. The middle stop holds enough ground under the
+   gold line to keep it legible over sky or foliage. */
+.profile-art .tag{position:absolute;left:0;right:0;bottom:0;padding:56px 28px 20px;
+  background:linear-gradient(to top,
+    color-mix(in srgb, var(--ink) 92%, transparent) 0%,
+    color-mix(in srgb, var(--ink) 84%, transparent) 52%,
+    color-mix(in srgb, var(--ink) 46%, transparent) 80%,
+    transparent 100%)}
+.profile-art .tag i{display:block;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.profile-art .tag b{display:block;margin-top:6px;font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:30px;color:var(--paper)}
+.profile-body{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;
+  align-content:center;gap:24px 36px;padding:36px 40px}
+.beat{display:flex;flex-direction:column;gap:6px}
+.beat b{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--placeholder)}
+.beat p{font-size:15px;line-height:25px;color:var(--muted)}
+/* The last two beats are the argument, so they take ink and a rule.
+   Both sit on the grid's bottom row, so the two rules read as one
+   line across the text column. */
+.beat--fix,.beat--win{gap:7px;padding-top:22px;border-top:1px solid var(--hairline)}
+.beat--win b{color:var(--ocean)}
+.beat--win p{color:var(--ink)}
+.beat--fix b{color:var(--teal)}
+.beat--fix p{color:var(--ink)}
+
+/* ---------- S6 · client-type picker ----------
+   Lifted from Version A unchanged in behaviour: CSS-only tab set, no
+   JS. Every radio sits ahead of both the rail and the panels, which is
+   what lets :checked reach a pill and its panel with one sibling
+   combinator. Adding a client type means four edits — an input, a
+   label, a panel, and one more index in each nth-of-type list.
+
+   Copy is transcribed from the spec's "Client Type" table: pill label,
+   h3 headline, the pain point, then the value proposition. Pills use
+   the trade acronym where the full name will not fit one rail (PMS,
+   GDS, DMOs, Agency Software); each panel's eyebrow spells it out. */
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;width:1312px}
+.pick-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick-rail{position:relative;z-index:2;display:flex;gap:4px;max-width:100%;padding:6px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:999px;
+  box-shadow:0 18px 44px -22px color-mix(in srgb, var(--ink) 32%, transparent);
+  overflow-x:auto;scrollbar-width:none}
+.pick-rail::-webkit-scrollbar{display:none}
+.pick-pill{flex:0 0 auto;display:flex;align-items:center;height:38px;padding:0 15px;border-radius:999px;
+  font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;cursor:pointer;
+  transition:background .18s ease,color .18s ease}
+.pick-pill:hover{background:var(--well);color:var(--ink)}
+/* selected */
+.pick-in:nth-of-type(1):checked ~ .pick-rail .pick-pill:nth-child(1),
+.pick-in:nth-of-type(2):checked ~ .pick-rail .pick-pill:nth-child(2),
+.pick-in:nth-of-type(3):checked ~ .pick-rail .pick-pill:nth-child(3),
+.pick-in:nth-of-type(4):checked ~ .pick-rail .pick-pill:nth-child(4),
+.pick-in:nth-of-type(5):checked ~ .pick-rail .pick-pill:nth-child(5),
+.pick-in:nth-of-type(6):checked ~ .pick-rail .pick-pill:nth-child(6),
+.pick-in:nth-of-type(7):checked ~ .pick-rail .pick-pill:nth-child(7),
+.pick-in:nth-of-type(8):checked ~ .pick-rail .pick-pill:nth-child(8),
+.pick-in:nth-of-type(9):checked ~ .pick-rail .pick-pill:nth-child(9),
+.pick-in:nth-of-type(10):checked ~ .pick-rail .pick-pill:nth-child(10),
+.pick-in:nth-of-type(11):checked ~ .pick-rail .pick-pill:nth-child(11)
+{background:var(--teal);color:var(--ink)}
+/* keyboard focus — the radios are off-screen, so the ring goes on the pill */
+.pick-in:nth-of-type(1):focus-visible ~ .pick-rail .pick-pill:nth-child(1),
+.pick-in:nth-of-type(2):focus-visible ~ .pick-rail .pick-pill:nth-child(2),
+.pick-in:nth-of-type(3):focus-visible ~ .pick-rail .pick-pill:nth-child(3),
+.pick-in:nth-of-type(4):focus-visible ~ .pick-rail .pick-pill:nth-child(4),
+.pick-in:nth-of-type(5):focus-visible ~ .pick-rail .pick-pill:nth-child(5),
+.pick-in:nth-of-type(6):focus-visible ~ .pick-rail .pick-pill:nth-child(6),
+.pick-in:nth-of-type(7):focus-visible ~ .pick-rail .pick-pill:nth-child(7),
+.pick-in:nth-of-type(8):focus-visible ~ .pick-rail .pick-pill:nth-child(8),
+.pick-in:nth-of-type(9):focus-visible ~ .pick-rail .pick-pill:nth-child(9),
+.pick-in:nth-of-type(10):focus-visible ~ .pick-rail .pick-pill:nth-child(10),
+.pick-in:nth-of-type(11):focus-visible ~ .pick-rail .pick-pill:nth-child(11)
+{outline:2px solid var(--ocean);outline-offset:2px}
+/* min-height holds the panel steady as the copy length changes between
+   types, so switching pills does not jump the page. */
+.pick-panels{position:relative;width:100%;margin-top:-27px;padding:81px 56px 56px;
+  background:var(--well);border:1px solid var(--hairline);border-radius:22px}
+.pick-panel{display:none;align-items:center;gap:56px;min-height:390px}
+.pick-in:nth-of-type(1):checked ~ .pick-panels .pick-panel:nth-child(1),
+.pick-in:nth-of-type(2):checked ~ .pick-panels .pick-panel:nth-child(2),
+.pick-in:nth-of-type(3):checked ~ .pick-panels .pick-panel:nth-child(3),
+.pick-in:nth-of-type(4):checked ~ .pick-panels .pick-panel:nth-child(4),
+.pick-in:nth-of-type(5):checked ~ .pick-panels .pick-panel:nth-child(5),
+.pick-in:nth-of-type(6):checked ~ .pick-panels .pick-panel:nth-child(6),
+.pick-in:nth-of-type(7):checked ~ .pick-panels .pick-panel:nth-child(7),
+.pick-in:nth-of-type(8):checked ~ .pick-panels .pick-panel:nth-child(8),
+.pick-in:nth-of-type(9):checked ~ .pick-panels .pick-panel:nth-child(9),
+.pick-in:nth-of-type(10):checked ~ .pick-panels .pick-panel:nth-child(10),
+.pick-in:nth-of-type(11):checked ~ .pick-panels .pick-panel:nth-child(11)
+{display:flex}
+/* Photo frame — 4:3 like every other image on the page, so the eleven
+   panels are interchangeable and swapping a shot needs no measuring. */
+.pick-art{position:relative;width:520px;aspect-ratio:4/3;flex-shrink:0;
+  border-radius:16px;overflow:hidden;background:var(--paper)}
+.pick-art img{display:block;width:100%;height:100%;object-fit:cover}
+.pick-copy{flex:1;display:flex;flex-direction:column;gap:18px}
+.pick-copy h3{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:34px}
+.pick-copy p{font-size:16px;line-height:26px;color:var(--muted)}
+/* the value proposition — the payoff, so it reads as a claim */
+.pick-out{display:flex;align-items:flex-start;gap:10px;margin-top:2px;
+  font-size:16px;font-weight:600;line-height:24px;color:var(--ocean)}
+.pick-out svg{flex-shrink:0;margin-top:3px;color:var(--teal)}
+
+/* ---------- S7 · COMPONENT 4 — audience tabs ----------
+   Second CSS-only tab set on the page, and a deliberately different
+   shape from the client-type rail above: three wide tabs across the
+   full measure instead of eleven pills, because these three panels are
+   long-form pitches rather than one-line summaries. Prefixed .aud so
+   the two sets share no selectors. */
+.aud{position:relative;width:1312px}
+.aud-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.aud-rail{position:relative;z-index:1;display:flex;gap:8px;margin-bottom:28px}
+.aud-tab{flex:1;display:flex;flex-direction:column;gap:5px;padding:20px 24px;cursor:pointer;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:16px;
+  transition:border-color .18s ease,background .18s ease}
+.aud-tab b{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.03em}
+.aud-tab span{font-size:14px;color:var(--muted)}
+.aud-tab:hover{border-color:color-mix(in srgb, var(--ocean) 40%, var(--hairline))}
+.aud-in:nth-of-type(1):checked ~ .aud-rail .aud-tab:nth-child(1),
+.aud-in:nth-of-type(2):checked ~ .aud-rail .aud-tab:nth-child(2),
+.aud-in:nth-of-type(3):checked ~ .aud-rail .aud-tab:nth-child(3)
+{background:var(--ocean);border-color:var(--ocean)}
+.aud-in:nth-of-type(1):checked ~ .aud-rail .aud-tab:nth-child(1) b,
+.aud-in:nth-of-type(2):checked ~ .aud-rail .aud-tab:nth-child(2) b,
+.aud-in:nth-of-type(3):checked ~ .aud-rail .aud-tab:nth-child(3) b
+{color:var(--paper)}
+.aud-in:nth-of-type(1):checked ~ .aud-rail .aud-tab:nth-child(1) span,
+.aud-in:nth-of-type(2):checked ~ .aud-rail .aud-tab:nth-child(2) span,
+.aud-in:nth-of-type(3):checked ~ .aud-rail .aud-tab:nth-child(3) span
+{color:var(--on-dark-soft)}
+.aud-in:nth-of-type(1):focus-visible ~ .aud-rail .aud-tab:nth-child(1),
+.aud-in:nth-of-type(2):focus-visible ~ .aud-rail .aud-tab:nth-child(2),
+.aud-in:nth-of-type(3):focus-visible ~ .aud-rail .aud-tab:nth-child(3)
+{outline:2px solid var(--ocean);outline-offset:2px}
+.aud-panel{display:none;flex-direction:column;gap:36px;padding:44px 48px 48px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:22px}
+.aud-in:nth-of-type(1):checked ~ .aud-panels .aud-panel:nth-child(1),
+.aud-in:nth-of-type(2):checked ~ .aud-panels .aud-panel:nth-child(2),
+.aud-in:nth-of-type(3):checked ~ .aud-panels .aud-panel:nth-child(3)
+{display:flex}
+.aud-head{display:flex;flex-direction:column;gap:16px;width:880px}
+.aud-head h3{font-family:var(--display);font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:40px}
+.aud-head p{font-size:17px;line-height:28px;color:var(--muted)}
+/* Benefit list — two columns, so six items read as one block rather
+   than as a long single-column scroll inside the panel. */
+.bens{display:grid;grid-template-columns:1fr 1fr;gap:14px 48px}
+.ben{display:flex;align-items:flex-start;gap:11px;font-size:16px;line-height:25px}
+.ben svg{flex-shrink:0;margin-top:4px;color:var(--teal)}
+.aud-ctas{display:flex;gap:12px}
+.btn-solid,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 24px;
+  border-radius:10px;font-size:16px;font-weight:600;text-decoration:none}
+.btn-solid{background:var(--ocean);color:var(--paper)}
+.btn-solid:hover{background:color-mix(in srgb, var(--ocean) 88%, #000)}
+.btn-ghost{background:var(--paper);color:var(--ocean);border:1px solid var(--ocean)}
+.btn-ghost:hover{background:var(--teal-wash)}
+/* "Wins for you / wins for your clients" — the two-column card pair in
+   the Agents tab. Rows are index-matched across the two cards, so the
+   list is a single grid rather than two independent lists. */
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.win{display:flex;flex-direction:column;gap:14px;padding:28px 30px;border-radius:16px}
+.win--you{background:var(--teal-wash)}
+.win--them{background:var(--tint-cyan)}
+.win h4{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.03em;color:var(--ocean)}
+.win div{display:flex;flex-direction:column;gap:11px}
+.win p{font-size:15px;line-height:24px;color:var(--ink)}
+.win p b{font-weight:600}
+/* Pain points solved — three across, each a short claim plus a gloss. */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pain{display:flex;flex-direction:column;gap:8px;padding:24px 26px;background:var(--well);border-radius:14px}
+.pain b{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.pain span{font-size:15px;line-height:23px;color:var(--muted)}
+.aud-sub{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--placeholder)}
+.aud-group{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- S8 · COMPONENT 5 — how it works ---------- */
+.steps{display:flex;gap:28px;width:1312px}
+.step{flex:1;display:flex;flex-direction:column;gap:14px;padding:32px 30px 34px;
+  background:color-mix(in srgb, var(--paper) 7%, transparent);
+  border:1px solid var(--hairline-dark);border-radius:20px}
+.step .n{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--teal)}
+.step b{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:29px;color:var(--on-dark)}
+.step p{font-size:16px;line-height:26px;color:var(--on-dark-soft)}
+/* The go-live claim, pulled out of the step set as a pill. */
+.pill-stat{display:inline-flex;align-self:flex-start;align-items:baseline;gap:12px;
+  padding:14px 24px;background:var(--gold);border-radius:999px}
+.pill-stat b{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.pill-stat span{font-size:15px;font-weight:500;color:var(--ink)}
+
+/* ---------- S8 · COMPONENT 6 — the personalisation engine ----------
+   The spec asks the graphic to say two things at once: personalisation
+   is cumulative and signal-driven, and the system compounds over time.
+   So the diagram is a left-to-right chain of classifications, each one
+   a signal plus the branch it took and the branch it rejected, with a
+   candidate count shrinking underneath it — and a feedback line
+   returning from the outcome to the front of the chain. */
+.tree{display:flex;flex-direction:column;gap:26px;width:1312px}
+.tree-stages{display:flex;gap:12px}
+.tree-stage{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px;
+  background:color-mix(in srgb, var(--paper) 7%, transparent);
+  border:1px solid var(--hairline-dark);border-radius:16px}
+.tree-stage .n{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--on-dark-dim)}
+.tree-stage .sig{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+/* The two branches. The taken one is filled, the rejected one is an
+   outline at half strength — the classification is legible at a glance
+   without a legend. */
+.branch{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;font-size:14px;line-height:19px}
+.branch--take{background:var(--teal);color:var(--ink);font-weight:600}
+/* margin-top:auto pins the rejected branch to the bottom of the stage
+   card. The stages are equal-height flex items but their taken-branch
+   labels wrap to one or two lines, so without this the rejected row sits
+   at a different height in every column. */
+.branch--drop{margin-top:auto;border:1px dashed var(--hairline-dark);color:var(--on-dark-dim)}
+.branch svg{flex-shrink:0}
+/* Candidate count under each stage, plus the bar that shrinks with it.
+   The bar widths are hard-coded per stage rather than computed: the real
+   ratios (500,000 down to 6) are unreadable as widths, so these are the
+   perceptual steps, and the figures carry the actual numbers. */
+.tree-narrow{display:flex;gap:12px;align-items:flex-start}
+.narrow{flex:1;display:flex;flex-direction:column;gap:8px}
+.narrow .bar{height:6px;border-radius:999px;background:var(--gold)}
+.narrow .c{font-size:13px;color:var(--on-dark-dim);font-variant-numeric:tabular-nums}
+.narrow b{color:var(--gold);font-weight:600}
+/* The result, and the loop back. */
+.tree-out{display:flex;align-items:center;gap:28px;padding:26px 30px;
+  background:var(--teal-wash);border-radius:18px}
+.tree-out .who{width:268px;flex-shrink:0;display:flex;flex-direction:column;gap:5px}
+.tree-out .who i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tree-out .who b{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.03em;color:var(--ocean)}
+.tree-out .served{flex:1;display:flex;gap:10px;flex-wrap:wrap}
+.served-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;
+  background:var(--paper);border-radius:999px;font-size:15px;font-weight:500;color:var(--ink)}
+.served-chip .e{font-size:16px;line-height:1}
+.tree-loop{display:flex;align-items:center;gap:14px;padding:18px 22px;
+  border:1px dashed var(--hairline-dark);border-radius:14px}
+.tree-loop svg{flex-shrink:0;color:var(--gold)}
+.tree-loop p{font-size:15px;line-height:24px;color:var(--on-dark-soft)}
+.tree-loop p b{color:var(--gold);font-weight:600}
+
+/* ---------- S9 · COMPONENT 7 — why Holibob ----------
+   A comparison, so it is a real <table>: three options across, one
+   capability per row. The Holibob column is the one being argued for,
+   so it is tinted and its rule weight is heavier. */
+/* The rounding lives on a wrapper, not on the table: overflow:hidden on
+   a <table> is not a reliable way to clip corners, and the thead cells
+   carry their own ground which would square them off. */
+.cmp-wrap{width:1312px;overflow:hidden;background:var(--paper);
+  border:1px solid var(--hairline);border-radius:20px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0}
+.cmp th,.cmp td{padding:18px 24px;text-align:left;border-bottom:1px solid var(--hairline)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{padding-top:24px;padding-bottom:22px;background:var(--well);
+  font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cmp thead th:first-child{font-size:13px;letter-spacing:.12em;color:var(--placeholder)}
+.cmp tbody th{font-weight:500;font-size:16px;line-height:24px;color:var(--ink)}
+/* The three option columns are equal and centred; the capability column
+   takes whatever is left, which is what keeps the ticks in a column. */
+.cmp col.opt{width:190px}
+.cmp .mark{text-align:center}
+/* Holibob column */
+.cmp .col-hb{background:var(--teal-wash)}
+.cmp thead th.col-hb{background:var(--teal);color:var(--ink);font-weight:700;letter-spacing:.06em}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px}
+.mk--yes{background:var(--teal);color:var(--paper)}
+.mk--no{background:var(--color-bar-grey);color:var(--placeholder)}
+
+/* ---------- S10 · SECTION 8 — global supply network ---------- */
+.supply-stats{display:flex;gap:20px;width:1312px}
+.sup-stat{flex:1;display:flex;flex-direction:column;gap:8px;padding:30px 32px;
+  background:var(--ocean);border-radius:18px}
+.sup-stat .n{font-family:var(--display);font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--teal)}
+.sup-stat .k{font-size:15px;color:var(--on-dark-soft)}
+/* Benefits left, category grid right. */
+.supply-cols{display:flex;gap:64px;width:1312px;align-items:flex-start}
+.supply-bens{flex:1;display:flex;flex-direction:column;gap:14px}
+.supply-cats{width:520px;flex-shrink:0;display:flex;flex-direction:column;gap:16px}
+.cats{display:flex;flex-wrap:wrap;gap:10px}
+.cat{display:inline-flex;align-items:center;padding:10px 16px;background:var(--well);
+  border:1px solid var(--hairline);border-radius:999px;font-size:15px;font-weight:500}
+.supply-note{font-size:15px;line-height:24px;color:var(--muted)}
+
+/* ---------- S11 · SECTION 9 — platform architecture ----------
+   Three colour-coded columns, exactly as the spec's table sets them:
+   SUPPLY blue, STOREFRONT teal, DEMAND yellow. The columns are
+   different lengths in the spec, so the rows do not align across them
+   and are not made to — each column is its own stack. */
+.arch{display:flex;gap:24px;width:1312px;align-items:stretch}
+.arch-col{flex:1;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:20px}
+.arch-col h3{padding:20px 26px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.arch-col--supply h3{background:var(--ocean);color:var(--paper)}
+.arch-col--store h3{background:var(--teal);color:var(--ink)}
+.arch-col--demand h3{background:var(--gold);color:var(--ink)}
+/* flex:1 + space-between spreads five rows over the same height as six,
+   so the three columns fill to a common bottom edge instead of leaving
+   a ragged tail under the shorter two. Row heights therefore differ
+   between columns, which is fine — see the note above. */
+.arch-col ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0}
+.arch-col li{padding:15px 26px;font-size:16px;font-weight:500;border-bottom:1px solid var(--hairline)}
+.arch-col li:last-child{border-bottom:0}
+/* The flow arrows between the columns — supply feeds storefront feeds
+   demand. Drawn as chevrons in the gap rather than as SVG connectors,
+   so nothing has to be positioned against the column heights. */
+.arch-arrow{align-self:center;flex-shrink:0;color:var(--placeholder)}
+
+/* ---------- S12 · testimonials ---------- */
+.quotes{display:flex;gap:32px;width:1312px;align-items:stretch}
+.quote{flex:1;display:flex;flex-direction:column;gap:20px;padding:34px 34px 32px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:20px}
+.quote .who{display:flex;align-items:center;height:40px}
+.quote .who img{display:block;width:auto;max-height:30px}
+.quote .who b{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--ocean)}
+.quote blockquote{flex:1;font-size:15px;line-height:25px;color:var(--ink)}
+.quote cite{font-style:normal;font-size:14px;line-height:21px;color:var(--muted);padding-top:18px;border-top:1px solid var(--hairline)}
+.quote cite b{display:block;font-weight:600;color:var(--ink)}
+
+/* ---------- S13 · demo-site screenshot ----------
+   The layout box is the full 1312px content width so nothing below it
+   moves; the visible shot is a transform on .demo-frame, which is what
+   assets/demo-expand.js animates as the block scrolls through the
+   middle of the viewport — a deliberately small move, 0.96 -> 1.02.
+   With JS off, or under prefers-reduced-motion, it just sits at rest. */
+.demo{display:flex;align-items:center;justify-content:center;width:1312px;aspect-ratio:1792/922}
+.demo-frame{position:relative;width:100%;height:100%;
+  transform:scale(var(--demo-scale,.96));transform-origin:50% 50%;
+  border-radius:16px;overflow:hidden;
+  border:1px solid var(--hairline);background:var(--well);
+  box-shadow:0 30px 80px -30px color-mix(in srgb, var(--ink) 45%, transparent);
+  will-change:transform}
+.demo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+/* Floating CTA — bobs over the shot, and counter-scales so the label
+   stays the same size on screen however far the frame has expanded. */
+.demo-cta{position:absolute;left:50%;bottom:7%;z-index:2;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 26px;border-radius:999px;
+  font-size:16px;font-weight:600;letter-spacing:-.01em;
+  color:var(--paper);background:var(--ocean);text-decoration:none;
+  box-shadow:0 14px 34px -10px color-mix(in srgb, var(--ocean) 55%, transparent);
+  transform:translateX(-50%) scale(var(--demo-cta-scale,1));
+  transform-origin:50% 100%;
+  animation:demo-bob 2.6s ease-in-out infinite}
+.demo-cta:hover{background:color-mix(in srgb, var(--ocean) 88%, #000)}
+.demo-cta svg{display:block}
+/* The bob is a transform too, so the keyframes have to restate the
+   translate/scale pair or they would drop it for the animation's run. */
+@keyframes demo-bob{
+  0%,100%{transform:translateX(-50%) scale(var(--demo-cta-scale,1)) translateY(0)}
+  50%    {transform:translateX(-50%) scale(var(--demo-cta-scale,1)) translateY(-10px)}
+}
+@media (prefers-reduced-motion:reduce){.demo-cta{animation:none}}
+/* The demo section runs extra bottom padding: the frame scales to 1.02
+   as it scrolls, so the shot visually eats into the gap below it just as
+   the CTA band comes up. */
+.section.s-demo{padding-bottom:200px}
+
+/* ---------- handover to the demo site ----------
+   Clicking the CTA veils the page but leaves .nav standing — same bar,
+   same lockup — with a loading line running under it. The browser keeps
+   painting this page until demo.holibob.tech responds, so the header is
+   what carries across the gap instead of a white flash.
+   assets/demo-handover.js sets .demo-leaving on <html>; with JS off the
+   link is an ordinary link and nothing here applies. */
+.demo-veil{position:fixed;inset:0;z-index:5;background:var(--paper);
+  opacity:0;pointer-events:none;transition:opacity .28s ease}
+html.demo-leaving .demo-veil{opacity:1}
+/* No hairline under this nav to hide behind, so the line sits flush on
+   the bar's bottom edge. */
+.nav-load{position:absolute;left:0;bottom:0;width:100%;height:2px;overflow:hidden;opacity:0}
+html.demo-leaving .nav-load{opacity:1}
+.nav-load::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+  background:var(--teal);border-radius:2px;
+  animation:nav-load 1.1s ease-in-out infinite}
+@keyframes nav-load{
+  0%  {transform:translateX(-100%)}
+  100%{transform:translateX(350%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .demo-veil{transition:none}
+  .nav-load::after{animation:none;width:100%}
+}
+
+/* ---------- CTA ---------- */
+.cta{display:flex;flex-direction:column;align-items:center;gap:26px;padding:88px 64px 96px;background:var(--ocean)}
+.cta h2{width:760px;text-align:center;font-family:var(--display);font-size:52px;font-weight:700;letter-spacing:-.035em;line-height:54px;color:var(--teal-wash)}
+.cta p{width:560px;text-align:center;font-size:18px;line-height:28px;color:var(--on-dark-soft)}
+.ctaform{display:flex;align-items:center;gap:8px;width:500px;height:60px;padding:0 5px 0 22px;margin-top:6px;background:var(--paper);border:1px solid transparent;border-radius:14px}
+.ctaform .ph{flex:1;font-size:16px;color:var(--placeholder)}
+.btn-cta{display:flex;align-items:center;justify-content:center;height:50px;min-width:152px;padding:0 20px;background:var(--teal);border-radius:10px;font-size:16px;font-weight:500;color:var(--ink)}
+
+/* ---------- footer ---------- */
+.footer{display:flex;flex-direction:column;gap:44px;padding:56px 64px 40px}
+.fcols{display:flex;align-items:flex-start;gap:64px}
+.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.fbrand .wordmark{color:var(--logo-teal)}
+.fbrand p{font-size:14px;line-height:23px;color:var(--muted)}
+.fcol{width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.fcol b{font-size:13px;font-weight:600}
+.fcol a{font-size:14px;color:var(--muted);text-decoration:none}
+.fcol--wide{width:420px}
+.fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--placeholder)}
+.fbase .links{display:flex;gap:28px}
+
+/* ---------- "connect link" modal ---------- */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);z-index:60}
+.modal[data-open]{display:flex}
+.modal-card{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:280px;padding:32px 36px;background:var(--paper);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.18);text-align:center}
+.modal-card p{font-size:18px;font-weight:500}
+.modal-card .btn-sm{cursor:pointer}
+</style>
+</head>
+<body>
+<!-- holibob wordmark · mirrors site/assets/logos/holibob.svg · fill inherits currentColor -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="hb-wordmark" viewBox="0 0 1280 300.82">
+    <path fill="currentColor" d="M564.25,107.52a64.23,64.23,0,0,1-35.76-10.68V296.29h70.29V97.2a62.1,62.1,0,0,1-34.53,10.32M369.77,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m64.35,105.32H504.4V15.11H434.12V165.84a107.25,107.25,0,0,0-28.78-52.76c-20.34-20.34-48-31.55-77.9-31.55s-57.54,11.21-77.88,31.55a106.9,106.9,0,0,0-27.64,48.12c-11.28-47.56-49.44-79.71-96.84-79.71-21.54,0-40.91,7.6-54.79,21.45V15.11H0V296.25H70.29V190.92A42.28,42.28,0,0,1,113,148.19c23.51,0,41.92,18.77,41.92,42.74h0V296.29l.14,0h70.25V231.38a107.17,107.17,0,0,0,24.22,37.68c20.37,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76a107.94,107.94,0,0,0,28.78-52.93ZM606,42.74C606,18.77,587.55,0,564.05,0a42.28,42.28,0,0,0-42.74,42.74c0,24.19,18.77,43.14,42.74,43.14,23.5,0,41.91-18.95,41.91-43.14M1209.6,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m-217,0c0,24.19-18.42,43.15-41.92,43.15-24,0-42.74-19-42.74-43.15a42.29,42.29,0,0,1,42.74-42.74c23.5,0,41.92,18.77,41.92,42.74m-217.19,0c0,24.19-18.41,43.15-41.92,43.15-24,0-42.73-19-42.73-43.15a42.28,42.28,0,0,1,42.73-42.74c23.51,0,41.92,18.77,41.92,42.74M1280,191c0-63.41-41.17-109.44-97.91-109.44-21.53,0-40.9,7.61-54.79,21.46V15.11H1057V166a107.14,107.14,0,0,0-28.82-52.95c-20.34-20.34-48-31.55-77.89-31.55s-57.55,11.21-77.89,31.55a107.14,107.14,0,0,0-28.83,53c-9.29-50.21-46.65-84.56-95.65-84.56-21.54,0-40.91,7.61-54.79,21.46V15.11H622.87V296.29h70.28v-17c14.22,13.9,33.74,21.53,55.2,21.53,48.79,0,86-34.48,95.25-84.88a107.8,107.8,0,0,0,28.82,53.12c20.36,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76A107.86,107.86,0,0,0,1057,216v80.34h70.28v-17c14.22,13.9,33.74,21.53,55.21,21.53,56.49,0,97.49-46.2,97.49-109.85"/>
+  </symbol>
+  <!-- The tick used everywhere a benefit or claim is listed. -->
+  <symbol id="hb-tick" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M5 8.2L7.1 10.3L11.2 6.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+</svg>
+
+<!-- ===== NAV · the blue bar, contents on the 1440 grid ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+    <div class="navform">
+      <div class="ph">What's your work email?</div>
+      <div class="btn-sm">Get started free</div>
+    </div>
+  </div>
+  <!-- Loading line for the demo-site handover; invisible until
+       assets/demo-handover.js puts .demo-leaving on <html>. -->
+  <span class="nav-load" aria-hidden="true"></span>
+</header>
+
+<div class="page">
+
+  <!-- ===== S1 · HOME / HERO · spec row 1 ===== -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Increase revenue and customer retention — effortlessly.</h1>
+      <p class="sub">Connect your travellers to an incredible world of things-to-do to earn incremental revenue and increase customer loyalty.</p>
+      <div class="heroform">
+        <div class="ph">What's your work email?</div>
+        <div class="btn">Get started free</div>
+      </div>
+      <div class="ticks">
+        <div class="tick"><svg width="16" height="16"><use href="#hb-tick"/></svg><span>£200,000 per 1M consumers</span></div>
+        <div class="tick"><svg width="16" height="16"><use href="#hb-tick"/></svg><span>35% higher repeat bookings</span></div>
+        <div class="tick"><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Live in 2–4 weeks</span></div>
+      </div>
+    </div>
+
+    <!-- 581 x 436 on the grid. Every photo on this page is pre-cut to 4:3
+         and object-fit:cover'd, so swapping one needs no re-measuring.
+         Not lazy — it is above the fold. -->
+    <div class="hero-media">
+      <img src="assets/photos/pantheon-notifications.jpg" width="581" height="436" alt="A traveller at the Pantheon in Rome, with three message cards over the photo: Pantheon tickets one week before by email, a pizza class one day before by WhatsApp, and an electric bike tour the same day by push notification">
+    </div>
+  </section>
+
+  <!-- ===== S2 · SOCIAL PROOF · spec row 3 ===== -->
+  <section class="proof">
+    <h2>Trusted by leading travel brands worldwide</h2>
+    <!-- The logo set is repeated twice so the -50% keyframe loops
+         seamlessly. Heights are set per-logo to optically balance very
+         different aspect ratios. -->
+    <div class="brands">
+      <div class="brands-track">
+        <span><img src="assets/logos/sabre-2026.svg"     alt="Sabre"           style="height:32px"></span>
+        <span><img src="assets/logos/amadeus.svg"        alt="Amadeus"         style="height:38px"></span>
+        <span><img src="assets/logos/travelport.svg"     alt="Travelport"      style="height:22px"></span>
+        <span><img src="assets/logos/hotelbeds.svg"      alt="HotelBeds"       style="height:26px"></span>
+        <span><img src="assets/logos/on-the-beach.svg"   alt="On The Beach"    style="height:44px"></span>
+        <span><img src="assets/logos/secret-escapes.png" alt="Secret Escapes"  style="height:44px"></span>
+        <span><img src="assets/logos/inteletravel.png"   alt="InteleTravel"    style="height:50px"></span>
+        <span><img src="assets/logos/akbar-travels.png"  alt="Akbar Travels"   style="height:42px"></span>
+        <span><img src="assets/logos/tarom.svg"          alt="TAROM Airlines"  style="height:42px"></span>
+        <span><img src="assets/logos/tprofile.png"       alt="T-Profile"       style="height:36px"></span>
+        <span><img src="assets/logos/barrhead-travel.png" alt="Barrhead Travel" style="height:40px"></span>
+        <!-- duplicate set, hidden from AT so brand names aren't announced twice -->
+        <span aria-hidden="true"><img src="assets/logos/sabre-2026.svg"       alt="" style="height:32px"></span>
+        <span aria-hidden="true"><img src="assets/logos/amadeus.svg"          alt="" style="height:38px"></span>
+        <span aria-hidden="true"><img src="assets/logos/travelport.svg"       alt="" style="height:22px"></span>
+        <span aria-hidden="true"><img src="assets/logos/hotelbeds.svg"        alt="" style="height:26px"></span>
+        <span aria-hidden="true"><img src="assets/logos/on-the-beach.svg"     alt="" style="height:44px"></span>
+        <span aria-hidden="true"><img src="assets/logos/secret-escapes.png"   alt="" style="height:44px"></span>
+        <span aria-hidden="true"><img src="assets/logos/inteletravel.png"     alt="" style="height:50px"></span>
+        <span aria-hidden="true"><img src="assets/logos/akbar-travels.png"    alt="" style="height:42px"></span>
+        <span aria-hidden="true"><img src="assets/logos/tarom.svg"            alt="" style="height:42px"></span>
+        <span aria-hidden="true"><img src="assets/logos/tprofile.png"         alt="" style="height:36px"></span>
+        <span aria-hidden="true"><img src="assets/logos/barrhead-travel.png"  alt="" style="height:40px"></span>
+      </div>
+    </div>
+    <!-- Spec lists these two as pending, so they are named rather than
+         shown as marks. Delete this line when the logos are cleared. -->
+    <p class="pending">Coming soon: Mews · Japan Airlines</p>
+  </section>
+
+  <!-- ===== S3 · WHAT'S IN IT FOR YOU · COMPONENT 1 ===== -->
+  <section class="section">
+    <div class="shead">
+      <div class="label">What's in it for you</div>
+      <h2>In-destination spend is your largest untapped opportunity for increasing revenue per booking.</h2>
+      <p>Your customers are already spending in destination. Right now, that spend is lost — to concierges, reps, and third-party marketplaces that own the moment your brand created.</p>
+    </div>
+
+    <!-- Top row: the two market-sizing figures. -->
+    <div class="stats stats--lead">
+      <div class="stat">
+        <div class="k">Market opportunity</div>
+        <div class="n">£300B</div>
+        <p>Access the £300bn experiences industry: the fastest-growing segment in travel, and one most brands are yet to monetise.</p>
+      </div>
+      <div class="stat">
+        <div class="k">In-destination revenue</div>
+        <div class="n">70%</div>
+        <p>Capture spend your customers are already making, instead of losing it to third parties. 70% of activities are booked within 72 hours of travel.</p>
+      </div>
+    </div>
+
+    <div class="ask">
+      <p>How much of this customer spend are you capturing today?</p>
+      <a class="btn-ask" href="#" data-connect>Book a call today
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Bottom row: the three supporting figures. -->
+    <div class="stats">
+      <div class="stat">
+        <div class="k">Customer loyalty</div>
+        <div class="n">83%</div>
+        <p>Of surveyed customers say they are likely to re-book. Experiences drive repeat business and long-term loyalty.</p>
+      </div>
+      <div class="stat">
+        <div class="k">Experiences per trip</div>
+        <div class="n">7</div>
+        <p>U.S. travellers take on average 7 experiences per trip. That's 7 revenue opportunities per booking you're currently missing.</p>
+      </div>
+      <div class="stat">
+        <div class="k">Time to launch</div>
+        <div class="n">2-4wk</div>
+        <p>Average time from contract to live. Integrate in days, not months, with minimal technical effort.</p>
+      </div>
+    </div>
+
+    <div class="ask">
+      <p>Are you helping maximise your customers' holiday enjoyment? Or just providing the utility to get them there?</p>
+      <a class="btn-ask" href="#" data-connect>Book a call today
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== S4 · THE OPPORTUNITY · COMPONENT 2 =====
+       Dark band. The timeline on the right is the whole argument: the
+       products above the gold divider are booked months out and already
+       spoken for; everything below it happens inside the trip, in a
+       window no incumbent is serving. -->
+  <section class="band">
+    <div class="shead">
+      <div class="label">The opportunity</div>
+      <h2>Today's travel brands don't serve consumers in a compelling way for their in-destination needs.</h2>
+    </div>
+
+    <div class="opp">
+      <div class="opp-copy">
+        <p class="lead">Inspiration, discovery, booking and consumption all happen in a compressed timeframe for things-to-do.</p>
+        <p>Discovering, researching and booking experiences is fragmented and frustrating — a radically different consumer journey to flights, hotels or any other ancillary. The wrong approach leaves soft attach rates, money on the table, and lets somebody else take the credit for the memories.</p>
+        <h3>70% of things-to-do are booked within the week of consumption.</h3>
+        <p>Holibob connects your brand to your consumers in the post-core-booking journey, and our personalisation engine provides the right product, in the right place, at the right time.</p>
+      </div>
+
+      <!-- Booking timeline. Rows above .tl-arrive are marked --sold and
+           sit back; rows below are marked --open and take the gold. -->
+      <div class="tl">
+        <div class="tl-row tl-row--sold">
+          <div class="tl-when">3–6 months before</div>
+          <div class="tl-what"><span class="e" aria-hidden="true">✈️</span> Flights</div>
+        </div>
+        <div class="tl-row tl-row--sold">
+          <div class="tl-when">1–3 months before</div>
+          <div class="tl-what"><span class="e" aria-hidden="true">🏨</span> Accommodation</div>
+        </div>
+        <div class="tl-row tl-row--sold">
+          <div class="tl-when">2–4 weeks before</div>
+          <div class="tl-what"><span class="e" aria-hidden="true">🚗</span> Transfers &amp; car hire</div>
+        </div>
+
+        <div class="tl-arrive">
+          <b>Traveller arrives</b>
+          <span class="bar" aria-hidden="true"></span>
+        </div>
+
+        <div class="tl-row tl-row--open">
+          <div class="tl-when">Day 1</div>
+          <div class="tl-what"><span class="e" aria-hidden="true">🎟️</span> Walking tour of the old town</div>
+        </div>
+        <div class="tl-row tl-row--open">
+          <div class="tl-when">Day 3</div>
+          <div class="tl-what"><span class="e" aria-hidden="true">🍷</span> Wine tasting <span class="e" aria-hidden="true">🏛️</span> Museum skip-the-line</div>
+        </div>
+        <div class="tl-row tl-row--open">
+          <div class="tl-when">Day 5</div>
+          <div class="tl-what"><span class="e" aria-hidden="true">🚤</span> Boat trip &amp; snorkelling</div>
+        </div>
+
+        <div class="tl-foot">
+          <svg width="18" height="18"><use href="#hb-tick"/></svg>
+          <span>Seven discretionary purchases sit below that line. Holibob captures them on your behalf, in your brand.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S5 · FOUR CUSTOMER PROFILES · COMPONENT 3 =====
+       Each profile runs the same four beats, so they can be read down a
+       column: who they are, the old route, what Holibob enables, why it
+       wins. Two per row on the 1312px grid. -->
+  <section class="section">
+    <div class="shead">
+      <div class="label">Capturing the spend</div>
+      <h2>Four customer profiles, and what the Holibob stack does with each one.</h2>
+      <p>The same engine, four very different trips. What they have in common is a discretionary purchase that either happens through your brand or happens somewhere else.</p>
+    </div>
+
+    <div class="profiles">
+
+      <!-- 1 -->
+      <div class="profile">
+        <div class="profile-art">
+          <img src="assets/photos/fairground-swings.jpg" width="636" height="358" alt="A family fairground ride on an overcast day" loading="lazy" decoding="async">
+          <div class="tag"><i>Young family in Corfu</i><b>The Rainy-Day Reactors</b></div>
+        </div>
+        <div class="profile-body">
+          <div class="beat">
+            <b>Who they are</b>
+            <p>Sarah and Tom, mid-thirties, travelling with two kids (6 and 9). Booked a week's package to Corfu through a demand partner. Beach days planned, no fixed itinerary, price-conscious but willing to spend on the right thing to keep the children happy.</p>
+          </div>
+          <div class="beat">
+            <b>The old route</b>
+            <p>Day three brings unforecast rain. The family scrambles to the hotel lobby, thumbs through a dog-eared brochure rack, and either books an overpriced attraction through a concierge who takes the margin, or writes the day off entirely. The spend leaks to a third party or evaporates.</p>
+          </div>
+          <div class="beat beat--fix">
+            <b>What Holibob enables</b>
+            <p>A geo- and weather-triggered notification lands mid-morning: “Rain today? Here are 5 indoor experiences the kids will love, bookable in 2 taps.” An aquarium, an indoor pottery workshop, a mythology museum tour — booked instantly through a branded flow, with confirmed availability and no lobby haggling.</p>
+          </div>
+          <div class="beat beat--win">
+            <b>Why it wins</b>
+            <p>The demand partner captures commission that would otherwise have leaked away. More importantly they turn a moment of frustration into a moment of delight — brand equity that outlasts the trip. The parents remember who rescued the rainy day.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="profile">
+        <div class="profile-art">
+          <img src="assets/photos/friends-eating-outdoors.jpg" width="636" height="358" alt="A group of friends sharing a meal at an outdoor table" loading="lazy" decoding="async">
+          <div class="tag"><i>Group of young adults in Dubai</i><b>The Boat-Tour Believers</b></div>
+        </div>
+        <div class="profile-body">
+          <div class="beat">
+            <b>Who they are</b>
+            <p>Six friends, early twenties, on a lively summer trip to Dubai. High social energy, budget-aware but experience-hungry, and — crucially — extremely vocal on social media and in their friend groups back home.</p>
+          </div>
+          <div class="beat">
+            <b>The old route</b>
+            <p>A resort rep corners them poolside and sells the one boat tour on offer. No comparison, cash payment, uncertain quality, and zero recourse if it disappoints. The rep pockets the margin; the group has no idea whether they overpaid or got the best option.</p>
+          </div>
+          <div class="beat beat--fix">
+            <b>What Holibob enables</b>
+            <p>Through the app they see a curated range of boat tours — party boats, snorkelling trips, sunset cruises — with transparent pricing, real reviews, clear inclusions and secure card payment. An informed booking flow means they pick the one that actually fits the group, with price certainty and buyer protection built in.</p>
+          </div>
+          <div class="beat beat--win">
+            <b>Why it wins</b>
+            <p>The demand partner captures spend the rep would have taken, at a better attach rate because choice drives conversion. And this cohort talks: word-of-mouth and social posts become free acquisition, while the transparent, secure experience builds the trust that turns a one-off booking into a returning customer.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="profile">
+        <div class="profile-art">
+          <img src="assets/photos/friends-in-a-garden.jpg" width="636" height="358" alt="Wine glasses on a garden table in the afternoon sun" loading="lazy" decoding="async">
+          <div class="tag"><i>Retired couple touring the South of France</i><b>The Repeat-Booking Roamers</b></div>
+        </div>
+        <div class="profile-body">
+          <div class="beat">
+            <b>Who they are</b>
+            <p>Margaret and David, comfortably retired, three weeks driving through Provence and the Riviera. High disposable income, unhurried, curious — and, the key insight, making multiple discretionary purchase decisions across a long, flexible trip.</p>
+          </div>
+          <div class="beat">
+            <b>The old route</b>
+            <p>They stumble on experiences ad hoc, book direct with individual vineyards, or miss the best options because they never knew they existed. Each transaction is one-off, fragmented, and captured by no single brand.</p>
+          </div>
+          <div class="beat beat--fix">
+            <b>What Holibob enables</b>
+            <p>A week before departure a personalised wine-tasting is surfaced in front of them and they book. It is excellent — and now the brand owns the relationship. Over the next three weeks the app becomes their trusted concierge: a truffle hunt, a perfume workshop in Grasse, a guided old-town tour in Nice. Each great experience drives the next booking back through the same brand.</p>
+          </div>
+          <div class="beat beat--win">
+            <b>Why it wins</b>
+            <p>This is the compounding case. The demand partner doesn't capture one transaction — they capture a stream of them across a 21-day window, each satisfied booking lowering the friction and raising the trust for the next. High lifetime value from a single acquisition, and the kind of loyalty that turns a holiday into an annual habit.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="profile">
+        <div class="profile-art">
+          <img src="assets/photos/new-york-skyline.jpg" width="636" height="358" alt="A downtown skyline at dusk from above" loading="lazy" decoding="async">
+          <div class="tag"><i>Corporate visitor in Vancouver</i><b>The Time-Rich, Options-Poor Business Traveller</b></div>
+        </div>
+        <div class="profile-body">
+          <div class="beat">
+            <b>Who they are</b>
+            <p>James, forties, in Vancouver for a two-day client engagement. Meetings wrap Thursday lunchtime; his flight isn't until Friday morning. He has never been to the city, has a free afternoon and evening, and is exactly the wrong mix of curious and time-starved. Expensable budget, high standards, zero tolerance for faff.</p>
+          </div>
+          <div class="beat">
+            <b>The old route</b>
+            <p>He asks the concierge for “something to do”, gets a generic recommendation, or defaults to what he always does — a hotel-bar dinner and emails. The city goes unseen, the discretionary spend never happens, and the trip leaves no positive residue beyond the meetings.</p>
+          </div>
+          <div class="beat beat--fix">
+            <b>What Holibob enables</b>
+            <p>A location-aware prompt recognises the afternoon window and surfaces experiences sized to fit it: a two-hour Stanley Park seaplane tour, a Granville Island food walk, a Capilano suspension bridge trip with hotel pickup. Clear durations, instant confirmation, transport sorted — bookable from the back of a cab between meetings.</p>
+          </div>
+          <div class="beat beat--win">
+            <b>Why it wins</b>
+            <p>This is spend that simply would not have existed otherwise — pure incremental capture, not a channel switch. Solo business travellers are among the highest-margin, most under-served segments: high willingness to pay, low price sensitivity, and a standing pattern of repeat travel. Nail the Vancouver afternoon and the brand becomes his default in Toronto, Singapore and Sydney.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== S6 · WHO WE SERVE · the spec's Client Type table =====
+       Eleven client types on a floating pill rail, OTAs first. Copy is
+       transcribed from the table: pill, headline, pain point, then the
+       value proposition on the tick line. CSS-only — see the
+       "client-type picker" block in this page's <style>. -->
+  <section class="section">
+    <div class="shead">
+      <div class="label">Who we serve</div>
+      <h2>Embed a B2B2C bookable experiences marketplace into your platform, powered by AI personalisation.</h2>
+    </div>
+
+    <div class="pick">
+      <input class="pick-in" type="radio" name="clienttype" id="c-otas" aria-label="Online Travel Agents" checked>
+      <input class="pick-in" type="radio" name="clienttype" id="c-agencies" aria-label="Travel Agencies">
+      <input class="pick-in" type="radio" name="clienttype" id="c-airlines" aria-label="Airlines">
+      <input class="pick-in" type="radio" name="clienttype" id="c-hotels" aria-label="Hotels">
+      <input class="pick-in" type="radio" name="clienttype" id="c-luxury" aria-label="Luxury">
+      <input class="pick-in" type="radio" name="clienttype" id="c-touroperators" aria-label="Tour Operators">
+      <input class="pick-in" type="radio" name="clienttype" id="c-pms" aria-label="Property Management Systems">
+      <input class="pick-in" type="radio" name="clienttype" id="c-gds" aria-label="Global Distribution Systems">
+      <input class="pick-in" type="radio" name="clienttype" id="c-agencysoftware" aria-label="Agency Software Platforms">
+      <input class="pick-in" type="radio" name="clienttype" id="c-cruiserail" aria-label="Cruise and Rail">
+      <input class="pick-in" type="radio" name="clienttype" id="c-dmos" aria-label="Destination Management Organisations">
+
+      <div class="pick-rail">
+        <label class="pick-pill" for="c-otas">OTAs</label>
+        <label class="pick-pill" for="c-agencies">Travel Agencies</label>
+        <label class="pick-pill" for="c-airlines">Airlines</label>
+        <label class="pick-pill" for="c-hotels">Hotels</label>
+        <label class="pick-pill" for="c-luxury">Luxury</label>
+        <label class="pick-pill" for="c-touroperators">Tour Operators</label>
+        <label class="pick-pill" for="c-pms">PMS</label>
+        <label class="pick-pill" for="c-gds">GDS</label>
+        <label class="pick-pill" for="c-agencysoftware">Agency Software</label>
+        <label class="pick-pill" for="c-cruiserail">Cruise &amp; Rail</label>
+        <label class="pick-pill" for="c-dmos">DMOs</label>
+      </div>
+
+      <div class="pick-panels">
+        <!-- OTAs -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/gardens-by-the-bay.jpg" width="520" height="390" alt="Gardens by the Bay, Singapore, at twilight" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Online Travel Agents</div>
+            <h3>Build an experiences vertical that meaningfully contributes to your P&amp;L and increases your repeat rate.</h3>
+            <p>Sourcing thousands of operators, contracts and connectivity without your own multi-year lift.</p>
+            <p>Plug into Holibob's aggregated supply through an optimised touchpoint approach and instantly offer a global catalogue of bookable experiences. We manage supplier connectivity, availability and settlement so you can launch a competitive experiences line in weeks, not years.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Maximise your consumers' satisfaction in destination by adding personalised experiences to your platform, effortlessly.</span></p>
+          </div>
+        </div>
+
+        <!-- Travel Agencies -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/old-town-street.jpg" width="520" height="390" alt="Travellers walking a narrow old-town street" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Travel Agencies</div>
+            <h3>Sell experiences your clients can't find alone, effortlessly</h3>
+            <p>Agents lose margin and relevance when clients book tours and activities directly, and miss out on that brand equity.</p>
+            <p>Give agents a branded booking tool to search, quote and confirm curated experiences alongside flights and hotels, speaking to clients at the most relevant times. Commission on every booking, backed by Holibob's supply and support — no supplier contracts to manage.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Add high-margin experiences to every booking effortlessly.</span></p>
+          </div>
+        </div>
+
+        <!-- Airlines -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/mountain-bikers.jpg" width="520" height="390" alt="Mountain bikers stopped on a ridge above a valley" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Airlines</div>
+            <h3>Turn every booking into a richer journey</h3>
+            <p>Ancillary revenue plateaus once seats, bags and seat-selection are maxed out, while passengers book experiences elsewhere.</p>
+            <p>Use Holibob's multi-touchpoint approach to surface destination-relevant experiences across your booking flow, app, post-booking and in-destination comms. Holibob handles supply, fulfilment and payments; you keep the margin and the customer relationship.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Grow ancillary revenue and delight your passengers.</span></p>
+          </div>
+        </div>
+
+        <!-- Hotels -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/tower-bridge-dusk.jpg" width="520" height="390" alt="Tower Bridge lit against a purple dusk sky" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Hotels</div>
+            <h3>Make the stay the start, not the whole trip</h3>
+            <p>Guests spend most of their trip budget outside your walls, and concierge upsell doesn't scale, is incomplete and lacks data-backed personalisation.</p>
+            <p>Embed experiences at every point in the guest journey: your booking engine, guest app or in-room channel. Guests browse and book tours and activities pre-arrival and on-property, earning you commission on every booking with zero operational overhead.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Maximise your customers' enjoyment through an experience-rich trip.</span></p>
+          </div>
+        </div>
+
+        <!-- Luxury -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/skier-mid-air.jpg" width="520" height="390" alt="A skier mid-jump against a clear sky" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Luxury</div>
+            <h3>Curate the moments that define a luxury trip</h3>
+            <p>Sourcing genuinely exclusive, quality-assured activities is manual and fragmented — and the moment a client books a tour elsewhere, you lose both the margin and the relationship at the exact point that matters most.</p>
+            <p>Give your clients access to a curated, quality-assured catalogue of experiences, surfaced at the right moment across your booking flow, concierge tools and pre-trip communications, and matched to each traveller by Holibob's personalisation engine.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Own the whole journey, from booking to the experiences that make it unforgettable.</span></p>
+          </div>
+        </div>
+
+        <!-- Tour Operators -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/machu-picchu-group.jpg" width="520" height="390" alt="A small group looking out over Machu Picchu at sunrise" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Tour Operators</div>
+            <h3>Increase revenue by enriching every itinerary, end to end</h3>
+            <p>Packaging bespoke, high-quality activities across destinations is manual, fragmented and hard to keep current.</p>
+            <p>Access a curated, quality-assured inventory to slot experiences directly into your itineraries and reservation systems. Real-time availability and 24/7 support mean seamless bookings for you and your travellers.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Enrich every itinerary with world-class experiences.</span></p>
+          </div>
+        </div>
+
+        <!-- Property Management Systems -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/desert-road.jpg" width="520" height="390" alt="A camper van on a dirt road through desert hills" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Property Management Systems</div>
+            <h3>Give every property an experiences engine for a captivated audience</h3>
+            <p>Your operators want ancillary revenue, but building experiences distribution isn't your core product.</p>
+            <p>A single PMS-level integration switches on experiences across your entire property portfolio. Holibob powers discovery, booking and fulfilment; your operators earn commission and you deepen platform stickiness.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Unlock ancillary revenue for every property on your platform.</span></p>
+          </div>
+        </div>
+
+        <!-- Global Distribution Systems -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/london-riverside.jpg" width="520" height="390" alt="The City of London skyline across the river at dusk" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Global Distribution Systems</div>
+            <h3>Capture the last untapped vertical in travel — the $300bn experiences space</h3>
+            <p>Experiences remain fragmented and under-connected relative to air, hotel and car within traditional distribution — but this is changing quickly.</p>
+            <p>Holibob's aggregation layer feeds a normalised, bookable experiences catalogue into your distribution rails, letting connected agents and partners sell activities with the same reliability as core travel products.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Bring bookable experiences into your distribution network.</span></p>
+          </div>
+        </div>
+
+        <!-- Agency Software Platforms -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/bike-tour-briefing.jpg" width="520" height="390" alt="A cycling guide briefing a tour group under the Eiffel Tower" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Agency Software Platform</div>
+            <h3>Experiences, built into the agent workflow seamlessly</h3>
+            <p>Your agency customers demand experiences, but native connectivity is costly to build and maintain.</p>
+            <p>Holibob embeds search, booking and fulfilment inside your agent-facing tools. Your customers sell experiences without leaving your platform, and you add a differentiated, revenue-generating feature.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Embed experiences directly into your agency software.</span></p>
+          </div>
+        </div>
+
+        <!-- Cruise & Rail -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/lake-viewpoint.jpg" width="520" height="390" alt="A walker at a mountain lake viewpoint" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Cruise &amp; Rail</div>
+            <h3>Extend the experience beyond the port</h3>
+            <p>Shore-excursion inventory is limited, hard to personalise, and leaves onboard revenue on the table.</p>
+            <p>Surface a curated catalogue of in-destination experiences across your pre-cruise, app and onboard channels. Holibob manages availability and fulfilment so guests book confidently and you capture more of their trip spend.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Deliver personalised shore experiences at scale.</span></p>
+          </div>
+        </div>
+
+        <!-- Destination Management Organisations -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/old-town-street.jpg" width="520" height="390" alt="A narrow old-town street busy with visitors" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Destination Management Organisations</div>
+            <h3>Showcase your destination's best experiences, while driving traffic and bookings</h3>
+            <p>Your website inspires visitors then loses them. They read a few pages, get excited about the destination, and leave to plan and book somewhere else — so the demand you created converts on an OTA instead of with your local suppliers.</p>
+            <p>An experiences layer on your destination site lets visitors discover and book local operators directly. You drive measurable economic impact for the region; operators gain distribution with no upfront cost. 82% of travellers say they'd use an AI trip planner if one was available on the destination's website.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Inspire visitors through an LLM and turn destination promotion into bookable demand.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S7 · AUDIENCE TABS · COMPONENT 4 =====
+       Three long-form pitches rather than the one-line summaries above,
+       so this set gets wide tabs instead of pills. Second CSS-only tab
+       set on the page, prefixed .aud so it shares no selectors with the
+       client-type rail. -->
+  <section class="section section--well">
+    <div class="shead">
+      <div class="label">Where you fit</div>
+      <h2>Pick the seat you sit in, and see what changes.</h2>
+    </div>
+
+    <div class="aud">
+      <input class="aud-in" type="radio" name="audience" id="a-brands" aria-label="Travel brands" checked>
+      <input class="aud-in" type="radio" name="audience" id="a-agents" aria-label="Agents">
+      <input class="aud-in" type="radio" name="audience" id="a-dmos" aria-label="Destination management organisations">
+
+      <div class="aud-rail">
+        <label class="aud-tab" for="a-brands"><b>Travel Brands</b><span>Airlines, OTAs, hotels, tour operators</span></label>
+        <label class="aud-tab" for="a-agents"><b>Agents</b><span>Agencies, advisors, agency software</span></label>
+        <label class="aud-tab" for="a-dmos"><b>DMOs</b><span>Destinations and tourism boards</span></label>
+      </div>
+
+      <div class="aud-panels">
+
+        <!-- Tab 1 · Travel Brands -->
+        <div class="aud-panel">
+          <div class="aud-head">
+            <h3>Adding experience revenue with no cost, and making customers return next year</h3>
+            <p>Partnering with Holibob enables you to reach your travellers when and where they are most likely to book, with experiences we know they will love. We delight your travellers, whilst delivering for your bottom line.</p>
+          </div>
+          <div class="bens">
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span><b>White-label storefront:</b> your brand, our inventory</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Holibob drives traffic through email, WhatsApp, SMS, push, web-view and tactical touchpoint placement</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>AI-powered personalisation</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>500K+ experiences in 190 countries, one integration</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Zero operational overhead: we handle supply, curation and fulfilment</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Integrate in days, not months — go live in weeks</span></div>
+          </div>
+          <div class="aud-ctas">
+            <a class="btn-solid" href="#" data-connect>Explore for Travel Brands</a>
+            <a class="btn-ghost" href="#" data-connect>Book a demo</a>
+          </div>
+        </div>
+
+        <!-- Tab 2 · Agents -->
+        <div class="aud-panel">
+          <div class="aud-head">
+            <h3>Unlock the £300B experiences market for your clients</h3>
+            <p>US travellers average 7 experiences per trip, and 72% of millennials prefer spending on experiences over possessions. Your clients want this. Holibob gives you the tools to discover, book and earn from the world's best things to do, all from one place.</p>
+          </div>
+          <div class="bens">
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span><b>Intelligent search:</b> natural language queries like “kid-friendly museum passes near central Paris”</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Instant booking with real-time confirmations and mobile tickets</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>No system juggling, no manual re-keying, no reconciliation nightmares</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Earn optimised commission on every booking your customers make</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Build experience-rich itineraries that turn one-time clients into repeat customers</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Trigger automated flows to engage your agents and customers in the experience booking window</span></div>
+          </div>
+
+          <!-- Rows are index-matched across the two cards: "Save time"
+               pairs with "Tailored recommendations", and so on. -->
+          <div class="aud-group">
+            <div class="aud-sub">What it's worth</div>
+            <div class="wins">
+              <div class="win win--you">
+                <h4>For you</h4>
+                <div>
+                  <p><b>Save time:</b> curated, search-ready inventory</p>
+                  <p><b>Effortless revenue:</b> no extra lift from you</p>
+                  <p><b>Maximise earnings:</b> higher bookings per trip — ancillary revenue could nearly double</p>
+                </div>
+              </div>
+              <div class="win win--them">
+                <h4>For your clients</h4>
+                <div>
+                  <p><b>Tailored recommendations:</b> personalised to each traveller</p>
+                  <p><b>Activity-rich itineraries:</b> experience-packed trip plans</p>
+                  <p><b>Instant confirmations:</b> clear vouchers, real-time booking</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aud-group">
+            <div class="aud-sub">Pain points solved</div>
+            <div class="pains">
+              <div class="pain"><b>No more system juggling</b><span>Stop switching between supplier portals.</span></div>
+              <div class="pain"><b>Share bookable links</b><span>Let your clients book the recommendations you share with them.</span></div>
+              <div class="pain"><b>Clean reconciliation</b><span>All bookings and commissions in one system.</span></div>
+            </div>
+          </div>
+
+          <div class="aud-ctas">
+            <a class="btn-solid" href="#" data-connect>Explore for Agents</a>
+          </div>
+        </div>
+
+        <!-- Tab 3 · DMOs. The spec points this tab at the DMO row of the
+             Client Type table, so the copy is the same source as the DMO
+             panel in S6 above. -->
+        <div class="aud-panel">
+          <div class="aud-head">
+            <h3>Inspire visitors through an LLM and turn destination promotion into bookable demand</h3>
+            <p>Your website inspires visitors then loses them. They read a few pages, get excited about the destination, and leave to plan and book somewhere else — so the demand you created converts on an OTA instead of with your local suppliers.</p>
+          </div>
+          <div class="bens">
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>An experiences layer on your destination site lets visitors discover and book local operators directly</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Drive measurable economic impact for the region</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Operators gain distribution with no upfront cost</span></div>
+            <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>82% of travellers say they'd use an AI trip planner if one was available on the destination's website</span></div>
+          </div>
+          <div class="aud-ctas">
+            <a class="btn-solid" href="#" data-connect>Explore for DMOs</a>
+            <a class="btn-ghost" href="#" data-connect>Book a demo</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S8a · HOW IT WORKS · COMPONENT 5 ===== -->
+  <section class="band">
+    <div class="shead">
+      <div class="label">How the magic happens</div>
+      <h2>Live in weeks, not months</h2>
+      <p>Three steps from contract to revenue. You connect your data, we handle the rest — we've built, trained and optimised the infrastructure so you don't have to.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">STEP 01</div>
+        <b>Connect your data</b>
+        <p>Pass data over a URL, or integrate via webhooks or your GDS. We plug into your existing systems — no rip-and-replace.</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 02</div>
+        <b>We build your platform</b>
+        <p>We create an end-to-end bookable experiences marketplace, white-labelled to your brand across web, app or agent portal, instantly.</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 03</div>
+        <b>Reach your customers</b>
+        <p>AI-powered personalisation delivers the right experience to the right traveller via WhatsApp, email, in-app or web.</p>
+      </div>
+    </div>
+
+    <div class="pill-stat"><b>2–4 weeks</b><span>average time to go-live</span></div>
+  </section>
+
+  <!-- ===== S8b · THE PERSONALISATION ENGINE · COMPONENT 6 =====
+       Joined to the band above, so the two read as one dark region.
+
+       The spec asks the graphic to communicate two things at once:
+       personalisation is cumulative and signal-driven, and the system
+       compounds in intelligence over time. So the diagram is a chain of
+       classifications — each stage a signal, the branch it took and the
+       branch it rejected — with the candidate count narrowing beneath
+       it, and a feedback line returning from the outcome to the front. -->
+  <section class="band band--joined">
+    <div class="shead">
+      <div class="label">Machine learning framework</div>
+      <h2>One consumer record in. An increasingly specific experience profile out.</h2>
+      <p>Every branch reflects patterns learned across millions of historical bookings on our network, not fixed rules. Each node applies one categorisation and routes the record down the matching branch.</p>
+    </div>
+
+    <div class="tree">
+      <div class="tree-stages">
+
+        <div class="tree-stage">
+          <div class="n">01</div>
+          <div class="sig">Booking record</div>
+          <div class="branch branch--take"><svg width="15" height="15"><use href="#hb-tick"/></svg> Long-haul flight</div>
+          <div class="branch branch--drop">Short-haul / domestic</div>
+        </div>
+
+        <div class="tree-stage">
+          <div class="n">02</div>
+          <div class="sig">Party composition</div>
+          <div class="branch branch--take"><svg width="15" height="15"><use href="#hb-tick"/></svg> Family — children detected</div>
+          <div class="branch branch--drop">Couple · solo · group</div>
+        </div>
+
+        <div class="tree-stage">
+          <div class="n">03</div>
+          <div class="sig">Accommodation</div>
+          <div class="branch branch--take"><svg width="15" height="15"><use href="#hb-tick"/></svg> City-centre hotel</div>
+          <div class="branch branch--drop">Resort · villa · out of town</div>
+        </div>
+
+        <div class="tree-stage">
+          <div class="n">04</div>
+          <div class="sig">Live context</div>
+          <div class="branch branch--take"><svg width="15" height="15"><use href="#hb-tick"/></svg> Rain forecast that week</div>
+          <div class="branch branch--drop">Clear and warm</div>
+        </div>
+
+        <div class="tree-stage">
+          <div class="n">05</div>
+          <div class="sig">Behavioural signal</div>
+          <div class="branch branch--take"><svg width="15" height="15"><use href="#hb-tick"/></svg> Browsing shows museums</div>
+          <div class="branch branch--drop">Adventure · food · nightlife</div>
+        </div>
+
+      </div>
+
+      <!-- Bar widths are perceptual steps, not the true ratios: 500,000
+           down to 6 is unreadable as width, so the figures carry the
+           numbers and the bars carry the direction of travel. -->
+      <div class="tree-narrow" aria-hidden="true">
+        <div class="narrow"><span class="bar" style="width:100%"></span><span class="c"><b>500,000</b> candidates</span></div>
+        <div class="narrow"><span class="bar" style="width:68%"></span><span class="c"><b>84,000</b> candidates</span></div>
+        <div class="narrow"><span class="bar" style="width:44%"></span><span class="c"><b>12,400</b> candidates</span></div>
+        <div class="narrow"><span class="bar" style="width:26%"></span><span class="c"><b>2,100</b> candidates</span></div>
+        <div class="narrow"><span class="bar" style="width:12%"></span><span class="c"><b>6</b> recommendations</span></div>
+      </div>
+
+      <div class="tree-out">
+        <div class="who">
+          <i>Served to this traveller</i>
+          <b>Indoor cultural attractions, walkable from the hotel, family-suitable</b>
+        </div>
+        <div class="served">
+          <span class="served-chip"><span class="e" aria-hidden="true">🏛️</span> Museum skip-the-line</span>
+          <span class="served-chip"><span class="e" aria-hidden="true">🐠</span> Aquarium family pass</span>
+          <span class="served-chip"><span class="e" aria-hidden="true">🏺</span> Indoor pottery workshop</span>
+          <span class="served-chip"><span class="e" aria-hidden="true">🎭</span> Mythology museum tour</span>
+        </div>
+      </div>
+
+      <div class="tree-loop">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 4v5h-5"/>
+        </svg>
+        <p><b>Self-improving.</b> Whether the consumer books or ignores each recommendation feeds back as new training signal, so the tree sharpens its classifications with every booking it sees. Personalisation is cumulative; the system compounds in intelligence over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S9 · WHY HOLIBOB · COMPONENT 7 ===== -->
+  <section class="section">
+    <div class="shead">
+      <div class="label">The B2B partner for experiences</div>
+      <h2>Use a true B2B partner to leverage the most out of your consumer relationships, for no additional cost.</h2>
+      <p>Get the edge on your competition by providing a better all-round holiday, only possible through the true application of rich in-destination content delivered in the way that's best for your customers. B2C experience brands don't deliver for a B2B partnership.</p>
+    </div>
+
+    <div class="cmp-wrap">
+    <table class="cmp">
+      <colgroup><col><col class="opt"><col class="opt"><col class="opt"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Capability</th>
+          <th scope="col">B2C experience OTA</th>
+          <th scope="col">Build it yourself</th>
+          <th scope="col" class="col-hb">Holibob</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Personalise from your booking record</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Use pre-trained conversion models</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Continuously improved</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">First-class low-code / no-code integration</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Dedicated enterprise solution architect</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">500,000 live bookable experiences</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Global language and currency</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Custom development options</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Omni-channel touchpoint engagement off the shelf</th>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark"><span class="mk mk--no" role="img" aria-label="No"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></td>
+          <td class="mark col-hb"><span class="mk mk--yes" role="img" aria-label="Yes"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ===== S10 · GLOBAL SUPPLY NETWORK · SECTION 8 ===== -->
+  <section class="section">
+    <div class="shead">
+      <div class="label">Global supply network</div>
+      <h2>Access the world's most in-demand experiences</h2>
+      <p>One integration gives you access to the largest aggregated experiences inventory on the planet, with quality you can trust. Don't waste time and resource developing into the complex landscape of experience APIs.</p>
+    </div>
+
+    <div class="supply-stats">
+      <div class="sup-stat"><div class="n">45+</div><div class="k">Supply-side API connections</div></div>
+      <div class="sup-stat"><div class="n">500K+</div><div class="k">Bookable experiences</div></div>
+      <div class="sup-stat"><div class="n">190</div><div class="k">Countries covered, across 2,000 cities</div></div>
+    </div>
+
+    <div class="supply-cols">
+      <div class="supply-bens">
+        <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Direct contracts with the most in-demand attractions, tours and activities worldwide</span></div>
+        <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Aggregated supply from 45+ API partners, normalised into a single clean catalogue</span></div>
+        <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Real-time availability and instant confirmation — no manual checks</span></div>
+        <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Intelligent de-duplication, so customers only see the best option at the best price</span></div>
+        <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>New suppliers and experiences added continuously, with no integration work required</span></div>
+        <div class="ben"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Net rates or commission sharing, whichever suits your model</span></div>
+        <p class="supply-note">With unique content such as Legends Golf tours, restaurants and destination-specific inventory, Holibob has it all. Or use your own content, ingested via your APIs or Holibob's closed booking management system.</p>
+      </div>
+
+      <div class="supply-cats">
+        <div class="aud-sub">Categories</div>
+        <div class="cats">
+          <span class="cat">Major attractions</span>
+          <span class="cat">Guided tours</span>
+          <span class="cat">Food &amp; wine</span>
+          <span class="cat">Restaurants</span>
+          <span class="cat">Adventure &amp; water sports</span>
+          <span class="cat">Cultural experiences</span>
+          <span class="cat">Spa &amp; wellness</span>
+          <span class="cat">Transfers</span>
+          <span class="cat">Classes &amp; workshops</span>
+          <span class="cat">eSIM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S11 · THE PLATFORM · SECTION 9 =====
+       Three colour-coded columns as the spec sets them: SUPPLY blue,
+       STOREFRONT teal, DEMAND yellow. The columns are different lengths
+       and are not forced to align — each is its own stack, with a
+       chevron in the gutter showing the direction of flow. -->
+  <section class="section section--well">
+    <div class="shead">
+      <div class="label">The platform</div>
+      <h2>End-to-end infrastructure, not just a feed</h2>
+      <p>From supplier aggregation to AI-powered personalisation: everything your team needs to sell experiences at scale.</p>
+    </div>
+
+    <div class="arch">
+      <div class="arch-col arch-col--supply">
+        <h3>Supply</h3>
+        <ul>
+          <li>Aggregation engine</li>
+          <li>Content normalisation</li>
+          <li>Availability management</li>
+          <li>Pricing engine</li>
+          <li>Booking engine</li>
+          <li>Supplier settlement</li>
+        </ul>
+      </div>
+
+      <svg class="arch-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+
+      <div class="arch-col arch-col--store">
+        <h3>Storefront</h3>
+        <ul>
+          <li>Partner interfaces</li>
+          <li>Brand customisation</li>
+          <li>Consumer portals</li>
+          <li>Agent portals</li>
+          <li>Widgets &amp; APIs</li>
+        </ul>
+      </div>
+
+      <svg class="arch-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+
+      <div class="arch-col arch-col--demand">
+        <h3>Demand</h3>
+        <ul>
+          <li>AI personalisation</li>
+          <li>Multi-channel delivery</li>
+          <li>Consumer profiling</li>
+          <li>Trip intelligence</li>
+          <li>Performance analytics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S12 · TESTIMONIALS · SECTION 10 ===== -->
+  <section class="section">
+    <div class="shead">
+      <div class="label">Testimonials</div>
+      <h2>Trusted by industry leaders.</h2>
+    </div>
+
+    <div class="quotes">
+      <div class="quote">
+        <div class="who"><img src="assets/logos/amadeus.svg" alt="Amadeus" style="height:30px"></div>
+        <blockquote>“Holibob has been a fantastic partner for Amadeus Discover. When we first contracted with them there was significant effort required in order to prepare the solution for the use cases that we had. The Holibob team worked incredibly hard to deliver on our requirements, and together we have been able to deliver innovative solutions to Amadeus Discover customers. It is the agility and speed of execution which has been so key for Amadeus, since we are looking to make a meaningful impact in this market quickly — and Holibob have been able to make a significant impact.”</blockquote>
+        <cite><b>Nicolas Martiquet</b>Director, Amadeus Discover platform (Tours, Activities, Food &amp; Beverage)</cite>
+      </div>
+
+      <!-- NEOM has no logo in assets/logos, so the name is set in the
+           display face at the same optical weight as the marks. -->
+      <div class="quote">
+        <div class="who"><b>NEOM</b></div>
+        <blockquote>“Holibob are working with us (NEOM Tourism) to enable key capability for our PlanIT solution — a digital personal concierge that informs you, recommends itineraries, streamlines the booking process and assists tourists throughout their journey. Holibob is providing NEOM the backend solution which enables us to aggregate all travel content in the region: hotels, experiences, transportation and flights. The Holibob team have been incredibly collaborative and operate as a trusted partner, providing value through their significant expertise and understanding of the travel industry, and enabling swiftly the core technology capabilities required for the PlanIT milestones and roadmap.”</blockquote>
+        <cite><b>Francie Stevens</b>Tourism Digital Transformation Director, NEOM</cite>
+      </div>
+
+      <div class="quote">
+        <div class="who"><b>Classictic</b></div>
+        <blockquote>“Partnering with Holibob offers us a fast, easy way to expand that offering, adding world-class ‘things to do’ with little-to-no technical implementation on our side thanks to Holibob's turnkey solution.”</blockquote>
+        <cite><b>Daniel Maider</b>General Manager, Classictic</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== S13 · DEMO-SITE PUNCH-OUT · SECTION 10 (demo) =====
+       data-demo-expand is the hook read by assets/demo-expand.js, which
+       scales .demo-frame up as the block passes the middle of the
+       viewport. The CTA hands over to the demo storefront, which is
+       where the email capture lives. -->
+  <section class="section s-demo">
+    <div class="shead">
+      <div class="label">The Holibob product suite</div>
+      <h2>See it running. The demo site is the whole stack, live.</h2>
+      <p>Storefront, personalisation, booking and fulfilment, in one place. Land on the demo site and enter your email to explore it as one of your own travellers would.</p>
+    </div>
+
+    <div class="demo" data-demo-expand>
+      <div class="demo-frame">
+        <img src="assets/demo-site.png" width="1792" height="922" alt="The Holibob demo site: an experiences marketplace storefront." loading="lazy" decoding="async">
+        <a class="demo-cta" href="https://demo.holibob.tech/solutions" data-demo-handover>
+          View demo site
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <h2>Turn in-destination spend into your revenue.</h2>
+    <p>A B2B2C platform that drives customer retention and increased revenue. Embed a bookable experiences marketplace into your platform and start earning on things-to-do.</p>
+    <div class="ctaform">
+      <div class="ph">What's your work email?</div>
+      <div class="btn-cta">Get started free</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="fcols">
+      <div class="fbrand">
+        <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+        <p>London · Edinburgh · New York · Sydney</p>
+      </div>
+      <div class="fcol fcol--wide">
+        <b>Platform</b>
+        <div class="flinks">
+          <a href="#" data-connect>Storefront</a><a href="#" data-connect>Agent Storefront</a>
+          <a href="#" data-connect>JavaScript Widget</a><a href="#" data-connect>Email Widget</a>
+          <a href="#" data-connect>Product Discovery</a><a href="#" data-connect>Engage</a>
+          <a href="#" data-connect>Partner Portal</a><a href="#" data-connect>Agent Portal</a>
+          <a href="#" data-connect>Supplier Portal</a><a href="#" data-connect>Partner API</a>
+          <a href="#" data-connect>Consumer Trip Ingestion</a><a href="#" data-connect>Event Notification Service</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <b>Company</b>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>1. £200,000 modelled per 1,000,000 marketable consumers. 2. 83% of surveyed customers say they are likely to re-book.</span>
+      <div class="links"><span>Privacy</span><span>Terms</span><span>Security</span></div>
+    </div>
+  </footer>
+
+  <!-- ===== "connect link" modal ===== -->
+  <div class="modal" id="connect-modal" role="dialog" aria-modal="true" aria-label="connect link">
+    <div class="modal-card">
+      <p>connect link</p>
+      <div class="btn-sm" data-connect-close>Close</div>
+    </div>
+  </div>
+
+</div>
+<!-- Veil for the demo-site handover; invisible until
+     assets/demo-handover.js puts .demo-leaving on <html>. -->
+<div class="demo-veil" aria-hidden="true"></div>
+<script src="assets/demo-expand.js"></script>
+<script src="assets/demo-handover.js"></script>
+<script>
+(function(){
+  var modal = document.getElementById('connect-modal');
+  if(!modal) return;
+  function close(){ modal.removeAttribute('data-open'); }
+  document.querySelectorAll('[data-connect]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); modal.setAttribute('data-open',''); });
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-connect-close')) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
