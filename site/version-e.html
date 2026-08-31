@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css">
+<!-- Gate for the motion layer at the foot of the stylesheet. Set here,
+     synchronously, before the first paint: nothing is hidden unless
+     there is script running to bring it back. -->
+<script>document.documentElement.classList.add('hb-anim');</script>
 <style>
 /* ============================================================
    holibob.tech 2.0 — Version E · imagery
@@ -42,8 +46,15 @@
    here — which is why the flow band's rules are scoped to
    .flow-steps, or C's .step cards would win over them.
 
-   Every animation is C's, untouched: the brand marquee, the sticky
-   blue nav, the demo CTA bob, the nav load bar, and both demo scripts.
+   Every animation C shipped is here untouched: the brand marquee, the
+   sticky nav, the demo CTA bob, the nav load bar, and both demo
+   scripts. On top of them this page adds a light motion layer of its
+   own — a hero that arrives on load, sections that rise into place as
+   they scroll in, counting market figures, and hover states on the
+   cards and photographs. It is one CSS block ("motion — the light
+   layer", at the foot of this stylesheet) and one IIFE at the end of
+   the body, and it is inert without JS or under
+   prefers-reduced-motion.
 
    Built to the "Q1 - 26 .tech" content spec (Confluence export), on
    Version A's skeleton — 1440px grid, 64px gutters, Inter Tight
@@ -816,18 +827,52 @@ html.demo-leaving .nav-load{opacity:1}
 
 /* ---------- CTA ---------- */
 /* The close is a photograph under an ocean scrim rather than a flat
-   panel — the page should end on the thing it is selling. The scrim
-   eases from 86% to 62% so the balloons keep their colour while the
-   white headline stays legible over the sky. */
+   panel — the page should end on the thing it is selling: a kayaker
+   alone on a lake at sunset, out doing the thing they booked.
+
+   Two things this band asks of a photograph, and they are what the
+   file was chosen for. It is ~2900px wide (220vw) and ~500px tall,
+   near 6:1, so `cover` on a 4:3 shot shows a horizontal slice about a
+   quarter of the image's height — the picture has to survive being
+   cut to a strip, which means its subject has to sit in a band rather
+   than fill a frame. And it has to be landscape: this slot previously
+   held cappadocia-balloons.jpg, which is 1125x2000 portrait, so it was
+   scaled to 2.6x and the slice landed on empty sky — the balloons
+   never appeared at all, and the band read as a flat gradient. (It
+   also already carried S3's first block, so it was a repeat.)
+
+   `cover` on this 220vw box is what was zooming the picture in: cover
+   scales to the box, so the photo was drawn ~2900px wide while only the
+   middle 1440 of that is ever on screen — half the frame paid for, none
+   of it seen. Sizing the photo layer to the visible width instead backs
+   the crop all the way out: max(1460px, 97vw) is the least that still
+   covers, since the body's zoom is min(1.05, innerWidth/1440), so what
+   has to be covered is innerWidth/1.05 on wide windows and the fixed
+   1440 grid on narrow ones. Any smaller and the band's own edges show.
+   That roughly doubles the slice of the image on screen — a bit over
+   half its height rather than a quarter. The gradient layer keeps
+   `cover`, because the scrim does have to reach the full bleed.
+
+   68% down the image is where that slice holds the whole scene: hills
+   and the last of the sky along the top, the reed bank running off to
+   the right, the kayaker low-left. Centred, the paddler drops out of
+   frame; lower and it is water alone.
+
+   The scrim eases 84% -> 58%, a touch heavier than the previous shot
+   asked for, because low sun on open water is the brightest thing this
+   band has carried and the centred headline crosses it. */
 .cta{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;
   padding:124px 64px 132px;background:var(--ocean)}
 .cta>*{position:relative;z-index:1}
 .cta::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:220vw;
   transform:translateX(-50%);z-index:0;
-  background:
-    linear-gradient(color-mix(in srgb, #003A4C 88%, transparent),
-                    color-mix(in srgb, #00485E 62%, transparent)),
-    url("assets/photos/cappadocia-balloons.jpg") center 26%/cover no-repeat}
+  background-image:
+    linear-gradient(color-mix(in srgb, #003A4C 84%, transparent),
+                    color-mix(in srgb, #00485E 58%, transparent)),
+    url("assets/photos/lake-kayak-sunset.jpg");
+  background-size:cover, max(1460px, 97vw) auto;
+  background-position:center, center 68%;
+  background-repeat:no-repeat, no-repeat}
 .cta h2{width:760px;text-align:center;font-family:var(--display);font-size:52px;font-weight:700;letter-spacing:-.035em;line-height:54px;color:var(--teal-wash)}
 .cta p{width:560px;text-align:center;font-size:18px;line-height:28px;color:var(--on-dark-soft)}
 .ctaform{display:flex;align-items:center;gap:8px;width:500px;height:60px;padding:0 5px 0 22px;margin-top:6px;background:var(--paper);border:1px solid transparent;border-radius:14px}
@@ -854,6 +899,77 @@ html.demo-leaving .nav-load{opacity:1}
 .modal-card{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:280px;padding:32px 36px;background:var(--paper);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.18);text-align:center}
 .modal-card p{font-size:18px;font-weight:500}
 .modal-card .btn-sm{cursor:pointer}
+
+/* ============================================================
+   motion — the light layer
+   Three things only, so the page settles rather than performs:
+
+     1. the hero arrives on load, its five parts a beat apart;
+     2. everything below it rises 18px into place as it scrolls in,
+        once, siblings staggered — driven by the observer at the end
+        of the body, which sets .is-in on each [data-hb-r];
+     3. cards, photographs and buttons answer the cursor.
+
+   The market figures count up to their value the first time their
+   card is reached (see the counter in the script below).
+
+   Two rules the whole layer obeys:
+   · every resting state is the finished state. The hidden-before
+     rules live inside prefers-reduced-motion:no-preference, and
+     <html> only gets .hb-anim if the inline head script runs — so
+     with JS off, or motion turned down, the page is simply the page.
+   · only opacity and transform move. Nothing here reflows, so none
+     of it can fight the fixed 1440 grid or the body's zoom.
+   ============================================================ */
+@media (prefers-reduced-motion:no-preference){
+  html.hb-anim [data-hb-r]{opacity:0;transform:translateY(18px);
+    transition:opacity .72s cubic-bezier(.2,.7,.3,1) var(--hb-d,0ms),
+               transform .72s cubic-bezier(.2,.7,.3,1) var(--hb-d,0ms)}
+  html.hb-anim [data-hb-r].is-in{opacity:1;transform:none}
+
+  /* The hero is on the load, not the scroll — it is already in view. */
+  @keyframes hb-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  html.hb-anim .hero-left>*{animation:hb-rise .85s cubic-bezier(.2,.7,.3,1) both}
+  html.hb-anim .hero-left>h1{animation-delay:.06s}
+  html.hb-anim .hero-left>.sub{animation-delay:.17s}
+  html.hb-anim .hero-left>.heroform{animation-delay:.28s}
+  html.hb-anim .hero-left>.ticks{animation-delay:.39s}
+  /* The photograph comes up a touch slower and out of a hair of scale,
+     so it reads as settling under its shadow rather than sliding. */
+  @keyframes hb-rise-media{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+  html.hb-anim .hero-media{animation:hb-rise-media 1.05s cubic-bezier(.2,.7,.3,1) both .2s}
+}
+
+/* Hover states — not motion in the reduced-motion sense at the
+   colour end, but the lifts are, so the whole block is transform-only
+   and sits outside the reveal rules above. */
+.stat{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s ease,border-color .35s ease}
+.stat:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--ocean) 28%, var(--hairline));
+  box-shadow:0 22px 50px -32px color-mix(in srgb, var(--ink) 50%, transparent)}
+/* The profile rows already clip, so the shot can take the zoom. */
+.profile-art img{transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.profile:hover .profile-art img{transform:scale(1.045)}
+.quote{transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.quote:hover{transform:translateY(-3px)}
+/* The reveal rules land on these same two cards, and land heavier —
+   [data-hb-r].is-in resolves transform to none — so the lift has to
+   restate itself through that selector or it never fires. Only the
+   cards that are both revealed and lifted need this. */
+html.hb-anim [data-hb-r].is-in.stat:hover{transform:translateY(-4px)}
+html.hb-anim [data-hb-r].is-in.quote:hover{transform:translateY(-3px)}
+.pick-art img{transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.pick-panel:hover .pick-art img{transform:scale(1.04)}
+.btn,.btn-sm,.btn-cta,.btn-ask,.btn-solid,.btn-ghost{
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:hover,.btn-sm:hover,.btn-cta:hover,.btn-ask:hover,.btn-solid:hover,.btn-ghost:hover{transform:translateY(-1px)}
+/* The sticky bar earns a shadow once the hero has gone under it. */
+.nav{transition:box-shadow .3s ease}
+html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 60%, transparent)}
+@media (prefers-reduced-motion:reduce){
+  .stat:hover,.quote:hover,
+  .btn:hover,.btn-sm:hover,.btn-cta:hover,.btn-ask:hover,.btn-solid:hover,.btn-ghost:hover{transform:none}
+  .profile:hover .profile-art img,.pick-panel:hover .pick-art img{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1334,7 +1450,7 @@ html.demo-leaving .nav-load{opacity:1}
       <!-- 1 -->
       <div class="profile">
         <div class="profile-art">
-          <img src="assets/photos/fairground-swings.jpg" width="636" height="358" alt="A family fairground ride on an overcast day" loading="lazy" decoding="async">
+          <img src="assets/photos/family-aquarium.jpg" width="636" height="358" alt="A father holding his small daughter up to the glass of an indoor aquarium tank" loading="lazy" decoding="async">
           <div class="tag"><i>Young family in Corfu</i><b>The Rainy-Day Reactors</b></div>
         </div>
         <div class="profile-body">
@@ -1360,7 +1476,7 @@ html.demo-leaving .nav-load{opacity:1}
       <!-- 2 -->
       <div class="profile">
         <div class="profile-art">
-          <img src="assets/photos/friends-eating-outdoors.jpg" width="636" height="358" alt="A group of friends sharing a meal at an outdoor table" loading="lazy" decoding="async">
+          <img src="assets/photos/dubai-creek-boat-tour.jpg" width="636" height="358" alt="A group on a small boat tour crossing Dubai Creek at sunset" loading="lazy" decoding="async">
           <div class="tag"><i>Group of young adults in Dubai</i><b>The Boat-Tour Believers</b></div>
         </div>
         <div class="profile-body">
@@ -1386,7 +1502,7 @@ html.demo-leaving .nav-load{opacity:1}
       <!-- 3 -->
       <div class="profile">
         <div class="profile-art">
-          <img src="assets/photos/friends-in-a-garden.jpg" width="636" height="358" alt="Wine glasses on a garden table in the afternoon sun" loading="lazy" decoding="async">
+          <img src="assets/photos/retired-couple-wine.jpg" width="636" height="358" alt="A retired couple with glasses of red wine outdoors on a bright day" loading="lazy" decoding="async">
           <div class="tag"><i>Retired couple touring the South of France</i><b>The Repeat-Booking Roamers</b></div>
         </div>
         <div class="profile-body">
@@ -1412,7 +1528,7 @@ html.demo-leaving .nav-load{opacity:1}
       <!-- 4 -->
       <div class="profile">
         <div class="profile-art">
-          <img src="assets/photos/new-york-skyline.jpg" width="636" height="358" alt="A downtown skyline at dusk from above" loading="lazy" decoding="async">
+          <img src="assets/photos/vancouver-seaplane.jpg" width="636" height="358" alt="A Harbour Air seaplane on the dock at Vancouver's Coal Harbour, downtown towers behind it at sunset" loading="lazy" decoding="async">
           <div class="tag"><i>Corporate visitor in Vancouver</i><b>The Time-Rich, Options-Poor Business Traveller</b></div>
         </div>
         <div class="profile-body">
@@ -1563,6 +1679,126 @@ html.demo-leaving .nav-load{opacity:1}
    a narrow window would hide the right-hand side with no scrollbar to
    recover it. zoom (not transform) so the document reflows and the page
    height follows; capped at 1.05 so nothing changes on a wide screen. */
+/* ------------------------------------------------------------
+   The motion layer's script half. Styles: the "motion" block at the
+   foot of this page's <style>.
+
+   Runs here, at the end of the body, so the DOM is parsed and nothing
+   has to wait for DOMContentLoaded — the tagging lands with the first
+   paint rather than a frame after it.
+
+   It does three things and holds no state: tags the components it
+   reveals (staggering siblings), watches them with one
+   IntersectionObserver, and counts the market figures up the first
+   time their card is reached. Under prefers-reduced-motion the CSS
+   never hides anything, so this is left doing nothing visible — but
+   the counters still print their target, immediately.
+   ------------------------------------------------------------ */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Read down the page. Where a selector picks a set of siblings —
+     the stat cards, the flow steps, the profile rows — they stagger
+     against each other; everything else reveals on its own. */
+  var SELECTORS = [
+    '.proof h2',
+    '.section > .shead','.band > .shead','.flow-head',
+    '.stats > .stat',
+    '.split > .split-art',
+    '.opp-copy','.opp-photo',
+    '.pick',
+    '.flow-steps > .step',
+    '.cmp-row > .cmp-wrap','.cmp-row > .cmp-photo',
+    '.profiles > .profile',
+    '.quotes > .quote',
+    '.demo','.ask',
+    '.cta > h2','.cta > p','.cta > .ctaform'
+  ].join(',');
+
+  var STEP = 90, MAX_STEPS = 3;   /* 270ms is the longest a row waits */
+  var seen = new Map();           /* parent -> how many already tagged */
+  var roots = document.querySelectorAll(SELECTORS);
+
+  Array.prototype.forEach.call(roots, function(el){
+    var i = seen.get(el.parentNode) || 0;
+    seen.set(el.parentNode, i + 1);
+    el.setAttribute('data-hb-r','');
+    if(i) el.style.setProperty('--hb-d', Math.min(i, MAX_STEPS) * STEP + 'ms');
+  });
+
+  /* The market figures. Split "£200,000" into prefix / number /
+     suffix so the count keeps the currency mark and the unit, and
+     remember whether the original was comma-grouped. Anything that
+     isn't a single clean number — a range like "2-4wk" — is left
+     alone. */
+  Array.prototype.forEach.call(document.querySelectorAll('.stat .n'), function(el){
+    var m = /^([^\d]*)(\d[\d,]*)([^\d]*)$/.exec(el.textContent.trim());
+    if(!m) return;
+    var digits = m[2].replace(/,/g,'');
+    if(digits.length > 9) return;
+    el.setAttribute('data-hb-count', digits);
+    el.setAttribute('data-hb-pre', m[1]);
+    el.setAttribute('data-hb-post', m[3]);
+    if(m[2].indexOf(',') !== -1) el.setAttribute('data-hb-group','');
+    /* Start from zero rather than from the target, or the first frame
+       of the count is a jump backwards. */
+    if(!reduced) el.textContent = m[1] + '0' + m[3];
+  });
+
+  function render(el, value){
+    var s = String(value);
+    if(el.hasAttribute('data-hb-group')) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    el.textContent = el.getAttribute('data-hb-pre') + s + el.getAttribute('data-hb-post');
+  }
+
+  function count(el){
+    var target = parseInt(el.getAttribute('data-hb-count'), 10);
+    if(reduced){ render(el, target); return; }
+    var DUR = 1100, start = null;
+    requestAnimationFrame(function step(ts){
+      if(start === null) start = ts;
+      var p = Math.min((ts - start) / DUR, 1);
+      render(el, Math.round((1 - Math.pow(1 - p, 3)) * target));   /* ease-out cubic */
+      if(p < 1) requestAnimationFrame(step);
+    });
+  }
+
+  function activate(el){
+    el.classList.add('is-in');
+    /* The figure is a child of the card that was revealed, so the
+       count starts as the card arrives — with the card's own stagger
+       already spent. */
+    Array.prototype.forEach.call(el.querySelectorAll('[data-hb-count]'), count);
+    if(el.hasAttribute('data-hb-count')) count(el);
+  }
+
+  if(reduced || !('IntersectionObserver' in window)){
+    Array.prototype.forEach.call(roots, activate);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hb-count]'), count);
+  } else {
+    /* A shallow threshold plus a little negative margin at the foot:
+       a row starts moving as it comes over the edge, not once it is
+       already sitting in the middle of the screen. */
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        activate(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold:.12, rootMargin:'0px 0px -6% 0px' });
+    Array.prototype.forEach.call(roots, function(el){ io.observe(el); });
+  }
+
+  /* The sticky bar's shadow, once the page has moved under it. */
+  var doc = document.documentElement, on = false;
+  function onScroll(){
+    var next = window.scrollY > 24;
+    if(next !== on){ on = next; doc.classList.toggle('hb-scrolled', on); }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+})();
+
 (function(){
   var GRID = 1440, MAX = 1.05;
   function fit(){
