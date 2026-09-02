@@ -374,15 +374,37 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
    than a sentence: the list is scanned, not read. */
 .sup-cats{display:flex;flex-direction:column;gap:20px;width:1312px;
   padding:34px 36px 36px;background:var(--well);border:1px solid var(--hairline);border-radius:20px}
-.sup-cats .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sup-cats .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean)}
 .sup-chips{display:flex;flex-wrap:wrap;gap:10px}
-.sup-chips span{display:inline-flex;align-items:center;height:38px;padding:0 18px;
-  background:var(--paper);border:1px solid var(--hairline);border-radius:19px;
-  font-size:15px;color:var(--ink);
-  transition:border-color .22s ease, color .22s ease, transform .22s ease}
-/* The chips answer the cursor like the cards do, in the teal the ticks
-   use, so the row reads as part of this section rather than as tags. */
-.sup-chips span:hover{border-color:var(--teal);color:var(--ocean);transform:translateY(-2px)}
+/* Each chip carries a brand colour rather than sitting white on the
+   well: a tint for the ground, the same hue deepened for the rule, and
+   a text colour dark enough to read on it. The four cycle in order down
+   the row, so the list looks like a catalogue of different things —
+   which is the point of the section — without any one category being
+   singled out. Colour is decoration here; the categories are the
+   content, so nothing depends on which colour a chip gets. */
+.sup-chips span{--chip-tint:var(--tint-teal);--chip-line:var(--color-teal-200);--chip-ink:var(--ocean);
+  display:inline-flex;align-items:center;height:40px;padding:0 18px;
+  background:var(--chip-tint);border:1px solid var(--chip-line);border-radius:20px;
+  font-size:15px;font-weight:500;color:var(--chip-ink);
+  transition:background .22s ease, border-color .22s ease, color .22s ease,
+             transform .22s ease, box-shadow .22s ease}
+.sup-chips span:nth-child(4n+2){--chip-tint:var(--tint-cyan);
+  --chip-line:color-mix(in srgb, var(--cyan) 42%, var(--paper));--chip-ink:var(--ocean)}
+.sup-chips span:nth-child(4n+3){--chip-tint:color-mix(in srgb, var(--gold) 24%, var(--paper));
+  --chip-line:color-mix(in srgb, var(--gold) 62%, var(--paper));--chip-ink:var(--ink)}
+.sup-chips span:nth-child(4n+4){--chip-tint:var(--color-tint-pink);
+  --chip-line:color-mix(in srgb, var(--pink) 46%, var(--paper));--chip-ink:var(--pink-text)}
+/* The chips answer the cursor like the cards do: the ground deepens
+   into the chip's own colour and it lifts, so the row reads as part of
+   this section rather than as tags. */
+.sup-chips span:hover{background:color-mix(in srgb, var(--chip-tint) 62%, var(--chip-line));
+  border-color:var(--chip-line);transform:translateY(-2px);
+  box-shadow:0 6px 16px color-mix(in srgb, var(--chip-line) 42%, transparent)}
+@media (prefers-reduced-motion:reduce){
+  .sup-chips span{transition:none}
+  .sup-chips span:hover{transform:none;box-shadow:none}
+}
 
 /* ---------- S3 · the two figure blocks ----------
    The mirrored second block right-aligns its heading so the type runs
