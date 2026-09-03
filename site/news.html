@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1512">
+<title>News — holibob.tech</title>
+<meta name="description" content="Product releases, partnerships and company news from Holibob.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/subpage.css">
+<script>document.documentElement.classList.add('hb-anim');</script>
+<style>
+/* ============================================================
+   News — page-specific block. The shell (grid, nav, section head,
+   footer, motion) is assets/subpage.css.
+
+   The archive is a plain grid of cards, three to a row, newest
+   first, with a row of filter chips above it. Filtering hides
+   cards in place rather than re-ordering or paginating, so a
+   reader's position in the list survives a change of filter, and
+   with no JS at all every story is still there in date order.
+   ============================================================ */
+.news{display:flex;flex-direction:column;gap:32px;width:1312px}
+
+/* The shell centres a 940px section head; here it runs the full
+   width of the grid instead, so the label, headline and standfirst
+   all start on the left edge of the first card. The paragraph keeps
+   a readable measure rather than stretching to 1312. */
+.shead{width:1312px}
+.shead p{max-width:760px}
+
+/* ---------- the filters ----------
+   Real buttons in a group, so they are reachable by keyboard and
+   announced as pressed/not pressed. With JS off they never render,
+   and the full list below is the correct fallback. */
+.filters{display:none;flex-wrap:wrap;align-items:center;gap:10px}
+.filters.is-on{display:flex}
+.filter{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:19px;color:var(--ink);
+  font-family:var(--body);font-size:15px;font-weight:500;cursor:pointer;
+  transition:background .22s ease, border-color .22s ease, color .22s ease}
+.filter .n{font-size:13px;color:var(--placeholder);font-variant-numeric:tabular-nums;transition:color .22s ease}
+.filter:hover{border-color:var(--teal);background:var(--teal-wash)}
+.filter[aria-pressed="true"]{background:var(--ocean);border-color:var(--ocean);color:var(--paper)}
+.filter[aria-pressed="true"] .n{color:color-mix(in srgb, var(--paper) 70%, transparent)}
+.filter:focus-visible{outline:2px solid var(--ocean);outline-offset:3px}
+
+/* ---------- the grid ----------
+   Three to a row: (1312 - 2 gaps of 24) / 3 = 421.3 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:20px;overflow:hidden;
+  transition:border-color .22s ease, transform .22s ease, box-shadow .22s ease}
+.card[hidden]{display:none}
+.card:hover{border-color:color-mix(in srgb, var(--teal) 55%, var(--paper));transform:translateY(-3px);
+  box-shadow:0 16px 34px -22px color-mix(in srgb, var(--ink) 62%, transparent)}
+/* The whole card is the link — one target, one tab stop, rather
+   than a headline link with a dead card around it. */
+.card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.card-link:focus-visible{outline:2px solid var(--ocean);outline-offset:-2px;border-radius:20px}
+.card-art{width:100%;aspect-ratio:4/3;background:var(--well);overflow:hidden}
+.card-art img{display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-art img{transform:scale(1.04)}
+.card-body{display:flex;flex-direction:column;gap:12px;padding:26px 28px 30px;flex:1}
+.card-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--placeholder)}
+/* The tag colour carries the category, so a reader can pick the
+   news out of the insight without reading the label. */
+.tag{--tag-tint:var(--tint-teal);--tag-ink:var(--ocean);
+  display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:13px;
+  background:var(--tag-tint);color:var(--tag-ink);
+  font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card[data-cat="insight"] .tag{--tag-tint:var(--tint-cyan);--tag-ink:var(--ocean)}
+.card[data-cat="blog"] .tag{--tag-tint:color-mix(in srgb, var(--gold) 26%, var(--paper));--tag-ink:var(--ink)}
+.card[data-cat="people"] .tag{--tag-tint:var(--color-tint-pink);--tag-ink:var(--pink-text)}
+.card h3{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:27px}
+/* Standfirsts run to very different lengths on the source posts;
+   clamping keeps the cards on a common rhythm without editing the
+   copy down by hand. */
+.card p{font-size:16px;line-height:25px;color:var(--muted);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.more{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:6px;
+  font-size:15px;font-weight:600;color:var(--ocean)}
+.more svg{transition:transform .22s ease}
+.card:hover .more svg{transform:translateX(3px)}
+
+.empty{padding:44px 0;color:var(--muted);font-size:17px}
+.empty[hidden]{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.card-art img,.filter,.more svg{transition:none}
+  .card:hover{transform:none}
+  .card:hover .card-art img{transform:none}
+  .card:hover .more svg{transform:none}
+}
+
+/* ---------- press enquiries ---------- */
+.press{display:flex;align-items:center;justify-content:space-between;gap:40px;width:1312px;
+  padding:30px 36px;background:var(--well);border:1px solid var(--hairline);border-radius:20px}
+.press p{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:27px}
+.press .sub{font-family:var(--body);font-size:16px;font-weight:400;line-height:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!-- holibob wordmark · mirrors site/assets/logos/holibob.svg · fill inherits currentColor -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="hb-wordmark" viewBox="0 0 1280 300.82">
+    <path fill="currentColor" d="M564.25,107.52a64.23,64.23,0,0,1-35.76-10.68V296.29h70.29V97.2a62.1,62.1,0,0,1-34.53,10.32M369.77,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m64.35,105.32H504.4V15.11H434.12V165.84a107.25,107.25,0,0,0-28.78-52.76c-20.34-20.34-48-31.55-77.9-31.55s-57.54,11.21-77.88,31.55a106.9,106.9,0,0,0-27.64,48.12c-11.28-47.56-49.44-79.71-96.84-79.71-21.54,0-40.91,7.6-54.79,21.45V15.11H0V296.25H70.29V190.92A42.28,42.28,0,0,1,113,148.19c23.51,0,41.92,18.77,41.92,42.74h0V296.29l.14,0h70.25V231.38a107.17,107.17,0,0,0,24.22,37.68c20.37,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76a107.94,107.94,0,0,0,28.78-52.93ZM606,42.74C606,18.77,587.55,0,564.05,0a42.28,42.28,0,0,0-42.74,42.74c0,24.19,18.77,43.14,42.74,43.14,23.5,0,41.91-18.95,41.91-43.14M1209.6,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m-217,0c0,24.19-18.42,43.15-41.92,43.15-24,0-42.74-19-42.74-43.15a42.29,42.29,0,0,1,42.74-42.74c23.5,0,41.92,18.77,41.92,42.74m-217.19,0c0,24.19-18.41,43.15-41.92,43.15-24,0-42.73-19-42.73-43.15a42.28,42.28,0,0,1,42.73-42.74c23.51,0,41.92,18.77,41.92,42.74M1280,191c0-63.41-41.17-109.44-97.91-109.44-21.53,0-40.9,7.61-54.79,21.46V15.11H1057V166a107.14,107.14,0,0,0-28.82-52.95c-20.34-20.34-48-31.55-77.89-31.55s-57.55,11.21-77.89,31.55a107.14,107.14,0,0,0-28.83,53c-9.29-50.21-46.65-84.56-95.65-84.56-21.54,0-40.91,7.61-54.79,21.46V15.11H622.87V296.29h70.28v-17c14.22,13.9,33.74,21.53,55.2,21.53,48.79,0,86-34.48,95.25-84.88a107.8,107.8,0,0,0,28.82,53.12c20.36,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76A107.86,107.86,0,0,0,1057,216v80.34h70.28v-17c14.22,13.9,33.74,21.53,55.21,21.53,56.49,0,97.49-46.2,97.49-109.85"/>
+  </symbol>
+</svg>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="version-e.html" aria-label="holibob.tech — home">
+      <svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg>
+    </a>
+    <nav class="navlinks">
+      <a href="version-e.html">Home</a>
+      <a href="news.html" aria-current="page">News</a>
+      <a href="careers.html">Careers</a>
+      <a class="btn-sm" href="mailto:info@holibob.tech">info@holibob.tech</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ===== HERO ===== -->
+  <section class="sub-hero">
+    <div style="width:900px;display:flex;flex-direction:column;gap:22px">
+      <h1>News from Holibob.</h1>
+      <p class="sub" style="width:680px">Product releases, new partners, industry thinking and the occasional milestone — everything we have published, in one place.</p>
+    </div>
+  </section>
+
+  <!-- ===== THE ARCHIVE =====
+       Every post from holibob.tech/blogs, newest first. Titles,
+       standfirsts, dates, categories and card images are the
+       published ones; each card links out to the post itself.
+       Refresh this list when the blog gains a post. -->
+  <section class="section">
+    <div class="shead" data-hb-r>
+      <div class="label">Newsroom</div>
+      <h2>What we've been shipping.</h2>
+      <p>Releases, partnerships, industry thinking and the people behind it — most recent first.</p>
+    </div>
+
+    <div class="news">
+      <div class="filters" data-filters role="group" aria-label="Filter stories by category"></div>
+
+      <div class="grid" data-grid data-hb-r>
+
+        <article class="card" data-cat="blog">
+          <a class="card-link" href="https://www.holibob.tech/blog/why-otas-are-funding-their-competitors-growth">
+            <div class="card-art"><img src="assets/photos/news/why-otas-are-funding-their-competitors-growth.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Blog</span><time datetime="2026-05-28">28 May 2026</time></div>
+              <h3>The £9M Post-Booking Gap: Why OTAs Are Funding Their Competitors&#x27; Growth</h3>
+              <p>OTA product teams understand the revenue case. Where most stall is not on the numbers — it is on the product question: what are the surfaces, what does each one take to activate, and what does each one earn? GetYourGuide doesn&#x27;t wait for that question to be answered. Its retargeting pixel fires twelve minutes after your confirmation email. The post-booking window isn&#x27;t sitting empty while the decision gets made. It&#x27;s already occupied. We&#x27;ve helped launch on all four of the surfaces between booking confirmation and travel day. Here is what each one looks like in practice.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/in-destination-experiences-neednt-be-a-blind-spot-for-sustainable-development-any-more-with-new-tech-at-hand">
+            <div class="card-art"><img src="assets/photos/news/in-destination-experiences-neednt-be-a-blind-spot-fo.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2025-02-18">18 February 2025</time></div>
+              <h3>In-destination experiences needn’t be a blind spot for sustainable development any more with new tech at hand</h3>
+              <p>Sustainable tourism goes beyond flights and hotels—DMOs can lead the way in making in-destination experiences more ethical, local, and impactful through tech-driven solutions</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/could-the-latest-tech-turn-social-influencers-into-kings-and-queens-of-travel">
+            <div class="card-art"><img src="assets/photos/news/could-the-latest-tech-turn-social-influencers-into-k.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2024-10-17">17 October 2024</time></div>
+              <h3>Could the latest tech turn social influencers into kings and queens of travel?</h3>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="people">
+          <a class="card-link" href="https://www.holibob.tech/blog/meet-the-team-destina">
+            <div class="card-art"><img src="assets/photos/news/meet-the-team-destina.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">People</span><time datetime="2024-09-04">4 September 2024</time></div>
+              <h3>Meet the Team: Destina Saccılarlı, Lead Specialist</h3>
+              <p>Meet Destina, Lead Specialist and learn more about her time at Holibob</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="people">
+          <a class="card-link" href="https://www.holibob.tech/blog/meet-the-team-kasia-slowdowksa-director-of-operations-and-support">
+            <div class="card-art"><img src="assets/photos/news/meet-the-team-kasia-slowdowksa-director-of-operation.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">People</span><time datetime="2024-09-04">4 September 2024</time></div>
+              <h3>Meet the Team: Kasia Slowdowksa, Director of Operations and Support</h3>
+              <p>Meet Kasia, Director of Operations and Support and learn more about her time at Holibob</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="people">
+          <a class="card-link" href="https://www.holibob.tech/blog/meet-the-team-sara-steurer-partner-success-executive">
+            <div class="card-art"><img src="assets/photos/news/meet-the-team-sara-steurer-partner-success-executive.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">People</span><time datetime="2024-09-04">4 September 2024</time></div>
+              <h3>Meet the Team: Sara Steurer, Partner Success Executive</h3>
+              <p>Meet Sara, Partner Success Executive and learn more about her time at Holibob</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="people">
+          <a class="card-link" href="https://www.holibob.tech/blog/meet-the-team-chi-lei-finance-associate">
+            <div class="card-art"><img src="assets/photos/news/meet-the-team-chi-lei-finance-associate.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">People</span><time datetime="2024-09-04">4 September 2024</time></div>
+              <h3>Meet the Team: Chi Lei, Finance Associate</h3>
+              <p>Meet Chi, Finance Associate and learn more about her time at Holibob</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/alex-saint-joins-holibob">
+            <div class="card-art"><img src="assets/photos/news/alex-saint-joins-holibob.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2024-08-19">19 August 2024</time></div>
+              <h3>Alex Saint joins Holibob as Chairman of the Board</h3>
+              <p>B2B2C provider of technologies designed to help travellers easily discover and book amazing things-to-do has added the Founder &amp; CEO of Secret Escapes to its Board of Directors as Chairman.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/zytlyn-and-holibob-announce-strategic-partnership">
+            <div class="card-art"><img src="assets/photos/news/zytlyn-and-holibob-announce-strategic-partnership.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2024-07-31">31 July 2024</time></div>
+              <h3>ZYTLYN and Holibob Announce Strategic Partnership</h3>
+              <p>ZYTLYN and Holibob partner to transform how travel brands &amp; destinations distribute, market, and sell travel experiences</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-secures-new-funding-to-power-our-ecommerce-engine-for-experiences">
+            <div class="card-art"><img src="assets/photos/news/holibob-secures-new-funding-to-power-our-ecommerce-e.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2024-06-10">10 June 2024</time></div>
+              <h3>Holibob Secures New Funding to Power our Ecommerce Engine for Experiences</h3>
+              <p>Holibob is pleased to announce the addition of funding to our previously announced Series A raise. Led by Guinness Ventures, this marks our first institutional capital raised.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-reveals-record-2023-on-track-to-be-broken-this-year">
+            <div class="card-art"><img src="assets/photos/news/holibob-reveals-record-2023-on-track-to-be-broken-th.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2024-05-23">23 May 2024</time></div>
+              <h3>Holibob Reveals Record 2023 On Track To Be Broken This Year</h3>
+              <p>Holibob has today confirmed that it achieved record growth in 2023 and that 2024 was looking positive.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/what-does-the-end-of-third-party-cookies-mean-for-travel-brands">
+            <div class="card-art"><img src="assets/photos/news/what-does-the-end-of-third-party-cookies-mean-for-tr.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2024-05-15">15 May 2024</time></div>
+              <h3>What does the end of third-party cookies mean for travel brands?</h3>
+              <p>For a couple of years now, there’s been talk but - until the start of this year - not much action on the phasing out of third-party cookies. You know - those things responsible for you getting streams of targeted ads for similar products after you spend time on e-commerce sites. Well, the time is finally here for the phase-out.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-to-power-move-into-experiences-for-mena-focused-ota-travelwings">
+            <div class="card-art"><img src="assets/photos/news/holibob-to-power-move-into-experiences-for-mena-focu.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2024-05-02">2 May 2024</time></div>
+              <h3>Holibob to power move into experiences for MENA-focused OTA Travelwings</h3>
+              <p>Holibob are pleased to announce that we will be partnering with Travelwings, the Dubai-based bespoke online tourism brand that excels in delivering unique travel experiences, to provide access to our tours &amp; experiences technology.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/can-innovation-tame-travels-consumer-rollercoaster">
+            <div class="card-art"><img src="assets/photos/news/can-innovation-tame-travels-consumer-rollercoaster.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2024-03-26">26 March 2024</time></div>
+              <h3>Can Innovation Tame Travel&#x27;s Consumer Rollercoaster?</h3>
+              <p>As we steam toward the 2024 travel season (for much of the globe), it seems a good time to take stock of where the industry has been in the past couple of years, and what we might see in the couple ahead.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="blog">
+          <a class="card-link" href="https://www.holibob.tech/blog/reflecting-on-itb-berlin-2024">
+            <div class="card-art"><img src="assets/photos/news/reflecting-on-itb-berlin-2024.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Blog</span><time datetime="2024-03-14">14 March 2024</time></div>
+              <h3>Reflecting on ITB Berlin 2024</h3>
+              <p>After giving them a chance to catch their breath after ITB Berlin 2024 last week, we caught up with our team to get their thoughts on the discussions and trends that defined this year&#x27;s event.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-founders-in-hurun-watch-list">
+            <div class="card-art"><img src="assets/photos/news/holibob-founders-in-hurun-watch-list.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2024-02-13">13 February 2024</time></div>
+              <h3>Holibob Founders Recognised in Hurun UK Under30s Young Entrepreneurs to Watch List</h3>
+              <p>Holibob is happy to announce that our co-founders, Craig Everett and Angus Hardy, have been selected for the Hurun UK Under30s Young Entrepreneurs to Watch list.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/2023-the-year-experiences-took-centre-stage">
+            <div class="card-art"><img src="assets/photos/news/2023-the-year-experiences-took-centre-stage.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2024-01-15">15 January 2024</time></div>
+              <h3>2023: The Year Experiences Took Centre Stage</h3>
+              <p>Explore the transformative travel trends of 2023 and their impact on travel brands. From the rise of experiential travel to increased in-destination spending.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-adds-former-expedia-executive-andreas-nau-to-board-of-directors">
+            <div class="card-art"><img src="assets/photos/news/holibob-adds-former-expedia-executive-andreas-nau-to.jpg" width="200" height="150" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-12-06">6 December 2023</time></div>
+              <h3>Holibob adds former Expedia executive Andreas Nau to Board of Directors</h3>
+              <p>Nau’s years of travel experience, product innovation, and operational expertise will provide a valuable addition to Holibob’s accomplished executive team</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="blog">
+          <a class="card-link" href="https://www.holibob.tech/blog/why-does-holibob-exist">
+            <div class="card-art"><img src="assets/photos/news/why-does-holibob-exist.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Blog</span><time datetime="2023-11-01">1 November 2023</time></div>
+              <h3>Why does Holibob exist?</h3>
+              <p>Reflecting on Our Purpose and Journey at Holibob</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/reflections-on-another-amazing-arival-conference">
+            <div class="card-art"><img src="assets/photos/news/reflections-on-another-amazing-arival-conference.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Reflections on Another Amazing Arival Conference</h3>
+              <p>Taking a moment to reflect on some of the key themes the event brought to life.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-adds-industry-veteran-and-desert-adventures-ceo-peter-peyet-to-advisory-board">
+            <div class="card-art"><img src="assets/photos/news/holibob-adds-industry-veteran-and-desert-adventures-.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Holibob Adds Industry Veteran and Desert Adventures CEO Peter Peyet to Advisory Board</h3>
+              <p>Peyet joins the Advisory Board at a time when Holibob is deepening its existing relationships with innovative tourism boards.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/presenting-the-hot-25-travel-startups-for-2023">
+            <div class="card-art"><img src="assets/photos/news/presenting-the-hot-25-travel-startups-for-2023.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Presenting the Hot 25 Travel Startups for 2023</h3>
+              <p>Holibob named as one of Phocuswire&#x27;s Hot 25 Travel Startups for 2023.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-co-founders-recognised-by-forbes-as-a-30-under-30-retail-and-ecommerce-leaders">
+            <div class="card-art"><img src="assets/photos/news/holibob-co-founders-recognised-by-forbes-as-a-30-und.jpg" width="564" height="423" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Holibob co-founders recognised by Forbes as a 30 under 30 retail and Ecommerce leaders</h3>
+              <p>Our co-founders Craig and Angus have been recognised on the Forbes 30-under-30 list for European entrepreneurs.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="insight">
+          <a class="card-link" href="https://www.holibob.tech/blog/embracing-horizontalisation-unravelling-the-driving-forces-behind-the-travel-industries-conversion">
+            <div class="card-art"><img src="assets/photos/news/embracing-horizontalisation-unravelling-the-driving-.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">Insight</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Embracing Horizontalisation: Unravelling The Driving Forces Behind The Travel Industries Conversion</h3>
+              <p>A deeper look at some of the forces at play in travel right now.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-secures-12m-series-a-investment-to-transform-curation-distribution-and-commerce-in-tours-and-activities">
+            <div class="card-art"><img src="assets/photos/news/holibob-secures-12m-series-a-investment-to-transform.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Holibob secures $12M Series A investment</h3>
+              <p>The funding will power Holibob’s continued development of next-generation technologies that connect travellers and experiences.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-acquires-digital-marketing-platform-tourismsolved">
+            <div class="card-art"><img src="assets/photos/news/holibob-acquires-digital-marketing-platform-tourisms.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Holibob Acquires Digital Marketing Platform TourismSolved</h3>
+              <p>The acquisition will bolster Holibob’s innovative approach to delivering effective solutions for collecting, curating, and distributing tours and attractions globally.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="news">
+          <a class="card-link" href="https://www.holibob.tech/blog/holibob-adds-travel-tech-veteran-alejandro-gomez-losada-to-strategic-leadership-team">
+            <div class="card-art"><img src="assets/photos/news/holibob-adds-travel-tech-veteran-alejandro-gomez-los.jpg" width="840" height="630" alt="" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">News</span><time datetime="2023-10-31">31 October 2023</time></div>
+              <h3>Holibob Adds Travel Tech Veteran Alejandro Gomez Losada to Strategic Leadership Team</h3>
+              <p>Gomez Losada will oversee the expansion and development of Holibob’s B2B partnerships.</p>
+              <span class="more">Read more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+
+      <p class="empty" data-empty hidden>No stories in that category.</p>
+    </div>
+  </section>
+
+  <!-- ===== PRESS ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="press" data-hb-r>
+      <div>
+        <p>Writing about us?</p>
+        <p class="sub">Press enquiries, logos and product screenshots — we'll come back the same day.</p>
+      </div>
+      <a class="btn-lg" href="mailto:info@holibob.tech?subject=Press%20enquiry">
+        info@holibob.tech
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="fcols">
+      <div class="fbrand">
+        <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+        <p>London · Edinburgh · New York · Sydney</p>
+      </div>
+      <div class="fcol fcol--wide">
+        <b>Platform</b>
+        <div class="flinks">
+          <a href="https://demo.holibob.tech/solutions/v3">Storefront</a><a href="https://demo.holibob.tech/solutions/agent-storefront">Agent Storefront</a>
+          <a href="https://demo.holibob.tech/solutions/javascript">JavaScript Widget</a><a href="https://demo.holibob.tech/solutions/image">Email Widget</a>
+          <a href="https://demo.holibob.tech/solutions/product-discovery">Product Discovery</a><a href="https://demo.holibob.tech/solutions/engage">Engage</a>
+          <a href="https://demo.holibob.tech/solutions/storefront-sdk">Storefront Elements</a><a href="https://demo.holibob.tech/solutions">Partner Portal</a>
+          <a href="https://demo.holibob.tech/solutions/agent">Agent Portal</a><a href="https://demo.holibob.tech/solutions">Supplier Portal</a>
+          <a href="https://demo.holibob.tech/solutions/partner-api">Partner API</a><a href="https://demo.holibob.tech/solutions/consumer-trip-ingestion">Consumer Trip Ingestion</a>
+          <a href="https://demo.holibob.tech/solutions/event-notification-service">Event Notification Service</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <b>Company</b>
+        <a href="careers.html">Careers</a><a href="news.html">News</a><a href="mailto:info@holibob.tech">info@holibob.tech</a>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>1. £200,000 modelled per 1,000,000 marketable consumers.</span>
+      <div class="links"><a href="privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/subpage.js"></script>
+<script>
+/* ------------------------------------------------------------
+   The category filters. The grid is complete and in date order in
+   the markup; this only builds the chips from the categories the
+   cards actually carry and hides the ones that don't match, so the
+   page is right before this runs and stays right if a card is
+   added or removed by hand.
+   ------------------------------------------------------------ */
+(function(){
+  'use strict';
+
+  var bar   = document.querySelector('[data-filters]');
+  var grid  = document.querySelector('[data-grid]');
+  var empty = document.querySelector('[data-empty]');
+  if(!bar || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  if(!cards.length) return;
+
+  /* Count per category, in the order the categories first appear. */
+  var order = [], counts = {};
+  cards.forEach(function(card){
+    var cat = card.getAttribute('data-cat') || 'other';
+    if(!(cat in counts)){ counts[cat] = 0; order.push(cat); }
+    counts[cat]++;
+  });
+  if(order.length < 2) return;   /* one category: nothing to filter */
+
+  function label(cat){ return cat.charAt(0).toUpperCase() + cat.slice(1); }
+
+  function chip(cat, text, count){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'filter';
+    b.setAttribute('data-cat', cat);
+    b.setAttribute('aria-pressed', cat === 'all' ? 'true' : 'false');
+    b.appendChild(document.createTextNode(text));
+    var n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = count;
+    b.appendChild(n);
+    b.addEventListener('click', function(){ apply(cat); });
+    return b;
+  }
+
+  function apply(cat){
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = cat === 'all' || card.getAttribute('data-cat') === cat;
+      card.hidden = !match;
+      if(match) shown++;
+    });
+    Array.prototype.forEach.call(bar.children, function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+    if(empty) empty.hidden = shown > 0;
+  }
+
+  bar.appendChild(chip('all', 'All stories', cards.length));
+  order.forEach(function(cat){ bar.appendChild(chip(cat, label(cat), counts[cat])); });
+  bar.classList.add('is-on');
+})();
+</script>
+</body>
+</html>

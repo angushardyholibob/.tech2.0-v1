@@ -140,11 +140,15 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="version-e.html" class="wordmark" aria-label="holibob.tech — home"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></a>
-    <div class="navlinks">
-      <a href="version-e.html">Platform</a>
-      <a href="privacy.html" aria-current="page">Privacy</a>
-      <a class="btn-sm" href="version-e.html">Get started free</a>
-    </div>
+    <!-- The same link set Careers and News carry. Privacy is a legal
+         page reached from the footer, so it does not put itself in the
+         nav — it just doesn't mark anything as current. -->
+    <nav class="navlinks">
+      <a href="version-e.html">Home</a>
+      <a href="news.html">News</a>
+      <a href="careers.html">Careers</a>
+      <a class="btn-sm" href="mailto:info@holibob.tech">info@holibob.tech</a>
+    </nav>
   </div>
 </header>
 
@@ -303,12 +307,12 @@
       </div>
       <div class="fcol">
         <b>Company</b>
-        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="mailto:info@holibob.tech">Contact</a>
+        <a href="careers.html">Careers</a><a href="news.html">News</a><a href="mailto:info@holibob.tech">info@holibob.tech</a>
       </div>
     </div>
     <div class="fbase">
       <span>Holibob Limited · Company Number SC631937 · Registered in Scotland.</span>
-      <div class="links"><a href="privacy.html">Privacy</a><span>Terms</span><span>Security</span></div>
+      <div class="links"><a href="privacy.html">Privacy</a></div>
     </div>
   </footer>
 
