@@ -419,11 +419,16 @@ html.demo-leaving .nav-load{opacity:1}
 .fbrand p{font-size:14px;line-height:23px;color:var(--muted)}
 .fcol{width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
 .fcol b{font-size:13px;font-weight:600}
-.fcol a{font-size:14px;color:var(--muted);text-decoration:none}
+.fcol a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .18s ease}
+.fcol a:hover{color:var(--ink)}
 .fcol--wide{width:420px}
 .fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
 .fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--placeholder)}
 .fbase .links{display:flex;gap:28px}
+/* The base row reads as one line of small print, so a link in it takes
+   the row's colour and only answers the cursor. */
+.fbase .links a{color:inherit;text-decoration:none;transition:color .18s ease}
+.fbase .links a:hover{color:var(--ink)}
 
 /* ---------- "connect link" modal ---------- */
 .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);z-index:60}
@@ -879,22 +884,26 @@ html.demo-leaving .nav-load{opacity:1}
       <div class="fcol fcol--wide">
         <b>Platform</b>
         <div class="flinks">
-          <a href="#" data-connect>Storefront</a><a href="#" data-connect>Agent Storefront</a>
-          <a href="#" data-connect>JavaScript Widget</a><a href="#" data-connect>Email Widget</a>
-          <a href="#" data-connect>Product Discovery</a><a href="#" data-connect>Engage</a>
-          <a href="#" data-connect>Partner Portal</a><a href="#" data-connect>Agent Portal</a>
-          <a href="#" data-connect>Supplier Portal</a><a href="#" data-connect>Partner API</a>
-          <a href="#" data-connect>Consumer Trip Ingestion</a><a href="#" data-connect>Event Notification Service</a>
+          <a href="https://demo.holibob.tech/solutions/v3" data-demo-handover>Storefront</a><a href="https://demo.holibob.tech/solutions/agent-storefront" data-demo-handover>Agent Storefront</a>
+          <a href="https://demo.holibob.tech/solutions/javascript" data-demo-handover>JavaScript Widget</a><a href="https://demo.holibob.tech/solutions/image" data-demo-handover>Email Widget</a>
+          <a href="https://demo.holibob.tech/solutions/product-discovery" data-demo-handover>Product Discovery</a><a href="https://demo.holibob.tech/solutions/engage" data-demo-handover>Engage</a>
+          <a href="https://demo.holibob.tech/solutions/storefront-sdk" data-demo-handover>Storefront Elements</a><a href="https://demo.holibob.tech/solutions" data-demo-handover>Partner Portal</a>
+          <a href="https://demo.holibob.tech/solutions/agent" data-demo-handover>Agent Portal</a><a href="https://demo.holibob.tech/solutions" data-demo-handover>Supplier Portal</a>
+          <a href="https://demo.holibob.tech/solutions/partner-api" data-demo-handover>Partner API</a><a href="https://demo.holibob.tech/solutions/consumer-trip-ingestion" data-demo-handover>Consumer Trip Ingestion</a>
+          <a href="https://demo.holibob.tech/solutions/event-notification-service" data-demo-handover>Event Notification Service</a>
         </div>
       </div>
       <div class="fcol">
+        <!-- About and Contact are gone: there was no About page behind
+             the first, and the second was a page standing in for an
+             email address, so the address itself is here instead. -->
         <b>Company</b>
-        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
+        <a href="careers.html">Careers</a><a href="news.html">News</a><a href="mailto:info@holibob.tech">info@holibob.tech</a>
       </div>
     </div>
     <div class="fbase">
       <span>1. £200,000 modelled per 1,000,000 marketable consumers.</span>
-      <div class="links"><span>Privacy</span><span>Terms</span><span>Security</span></div>
+      <div class="links"><a href="privacy.html">Privacy</a></div>
     </div>
   </footer>
 

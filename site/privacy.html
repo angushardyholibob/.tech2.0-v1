@@ -150,6 +150,9 @@
       <a class="btn-sm" href="mailto:info@holibob.tech">info@holibob.tech</a>
     </nav>
   </div>
+  <!-- Loading line for the demo-site handover; invisible until
+       assets/demo-handover.js puts .demo-leaving on <html>. -->
+  <span class="nav-load" aria-hidden="true"></span>
 </header>
 
 <div class="page">
@@ -296,13 +299,13 @@
       <div class="fcol fcol--wide">
         <b>Platform</b>
         <div class="flinks">
-          <a href="https://demo.holibob.tech/solutions/v3">Storefront</a><a href="https://demo.holibob.tech/solutions/agent-storefront">Agent Storefront</a>
-          <a href="https://demo.holibob.tech/solutions/javascript">JavaScript Widget</a><a href="https://demo.holibob.tech/solutions/image">Email Widget</a>
-          <a href="https://demo.holibob.tech/solutions/product-discovery">Product Discovery</a><a href="https://demo.holibob.tech/solutions/engage">Engage</a>
-          <a href="https://demo.holibob.tech/solutions/storefront-sdk">Storefront Elements</a><a href="https://demo.holibob.tech/solutions">Partner Portal</a>
-          <a href="https://demo.holibob.tech/solutions/agent">Agent Portal</a><a href="https://demo.holibob.tech/solutions">Supplier Portal</a>
-          <a href="https://demo.holibob.tech/solutions/partner-api">Partner API</a><a href="https://demo.holibob.tech/solutions/consumer-trip-ingestion">Consumer Trip Ingestion</a>
-          <a href="https://demo.holibob.tech/solutions/event-notification-service">Event Notification Service</a>
+          <a href="https://demo.holibob.tech/solutions/v3" data-demo-handover>Storefront</a><a href="https://demo.holibob.tech/solutions/agent-storefront" data-demo-handover>Agent Storefront</a>
+          <a href="https://demo.holibob.tech/solutions/javascript" data-demo-handover>JavaScript Widget</a><a href="https://demo.holibob.tech/solutions/image" data-demo-handover>Email Widget</a>
+          <a href="https://demo.holibob.tech/solutions/product-discovery" data-demo-handover>Product Discovery</a><a href="https://demo.holibob.tech/solutions/engage" data-demo-handover>Engage</a>
+          <a href="https://demo.holibob.tech/solutions/storefront-sdk" data-demo-handover>Storefront Elements</a><a href="https://demo.holibob.tech/solutions" data-demo-handover>Partner Portal</a>
+          <a href="https://demo.holibob.tech/solutions/agent" data-demo-handover>Agent Portal</a><a href="https://demo.holibob.tech/solutions" data-demo-handover>Supplier Portal</a>
+          <a href="https://demo.holibob.tech/solutions/partner-api" data-demo-handover>Partner API</a><a href="https://demo.holibob.tech/solutions/consumer-trip-ingestion" data-demo-handover>Consumer Trip Ingestion</a>
+          <a href="https://demo.holibob.tech/solutions/event-notification-service" data-demo-handover>Event Notification Service</a>
         </div>
       </div>
       <div class="fcol">
@@ -318,7 +321,11 @@
 
 </div>
 
+<!-- Veil for the demo-site handover; invisible until
+     assets/demo-handover.js puts .demo-leaving on <html>. -->
+<div class="demo-veil" aria-hidden="true"></div>
 <script src="assets/subpage.js"></script>
+<script src="assets/demo-handover.js"></script>
 <script>
 /* The contents rail follows the reader. One observer over the ten
    sections; the topmost one currently intersecting is the one marked,
