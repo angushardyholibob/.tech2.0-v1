@@ -1,0 +1,5 @@
+# Kept in git for whoever rebuilds the site, but never served: server.js only
+# ever reads site/, so shipping 140MB of brand book and full-resolution
+# originals in the Heroku slug would slow every deploy for nothing.
+source/
+animations/

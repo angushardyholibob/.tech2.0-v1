@@ -130,6 +130,11 @@ Heroku deploy, once the app is created and the git remote added:
 git push heroku main
 ```
 
+`.slugignore` keeps `source/` and `animations/` out of the slug. They are in
+git for whoever rebuilds the site, but `server.js` only ever reads `site/`, so
+shipping 140MB of brand book and full-resolution originals on every deploy
+would buy nothing.
+
 A static host — GitHub Pages, Netlify, Cloudflare Pages — would serve this repo
 without the server at all. On Pages, set the source to the `site/` directory.
 
