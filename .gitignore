@@ -1,2 +1,6 @@
 .DS_Store
 node_modules/
+
+# tools/import-blog.py keeps the pages it downloaded here so a re-run
+# needs no network. The article pages it writes are what we commit.
+tools/.blog-cache/

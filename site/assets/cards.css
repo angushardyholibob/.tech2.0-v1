@@ -1,0 +1,55 @@
+/* ============================================================
+   holibob.tech 2.0 — the story card
+
+   Lifted out of news.html so the article pages can carry the same
+   card without a second copy of it: the news grid and the "more from
+   the newsroom" strip under every post are now literally the same
+   component. Both pages link this after subpage.css and before their
+   own <style>, so either can still override a rule locally.
+
+   The grid is written for the 1312 content box: three to a row,
+   (1312 - 2 gaps of 24) / 3 = 421.3.
+   ============================================================ */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:20px;overflow:hidden;
+  transition:border-color .22s ease, transform .22s ease, box-shadow .22s ease}
+.card[hidden]{display:none}
+.card:hover{border-color:color-mix(in srgb, var(--teal) 55%, var(--paper));transform:translateY(-3px);
+  box-shadow:0 16px 34px -22px color-mix(in srgb, var(--ink) 62%, transparent)}
+/* The whole card is the link — one target, one tab stop, rather
+   than a headline link with a dead card around it. */
+.card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.card-link:focus-visible{outline:2px solid var(--ocean);outline-offset:-2px;border-radius:20px}
+.card-art{width:100%;aspect-ratio:4/3;background:var(--well);overflow:hidden}
+.card-art img{display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-art img{transform:scale(1.04)}
+.card-body{display:flex;flex-direction:column;gap:12px;padding:26px 28px 30px;flex:1}
+.card-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--placeholder)}
+/* The tag colour carries the category, so a reader can pick the
+   news out of the insight without reading the label. */
+.tag{--tag-tint:var(--tint-teal);--tag-ink:var(--ocean);
+  display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:13px;
+  background:var(--tag-tint);color:var(--tag-ink);
+  font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card[data-cat="insight"] .tag{--tag-tint:var(--tint-cyan);--tag-ink:var(--ocean)}
+.card[data-cat="blog"] .tag{--tag-tint:color-mix(in srgb, var(--gold) 26%, var(--paper));--tag-ink:var(--ink)}
+.card[data-cat="people"] .tag{--tag-tint:var(--color-tint-pink);--tag-ink:var(--pink-text)}
+.card h3{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:27px}
+/* Standfirsts run to very different lengths on the source posts;
+   clamping keeps the cards on a common rhythm without editing the
+   copy down by hand. */
+.card p{font-size:16px;line-height:25px;color:var(--muted);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.more{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:6px;
+  font-size:15px;font-weight:600;color:var(--ocean)}
+.more svg{transition:transform .22s ease}
+.card:hover .more svg{transform:translateX(3px)}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.card-art img,.more svg{transition:none}
+  .card:hover{transform:none}
+  .card:hover .card-art img{transform:none}
+  .card:hover .more svg{transform:none}
+}
