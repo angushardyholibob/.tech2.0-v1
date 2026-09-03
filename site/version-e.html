@@ -376,28 +376,21 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
   padding:34px 36px 36px;background:var(--well);border:1px solid var(--hairline);border-radius:20px}
 .sup-cats .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean)}
 .sup-chips{display:flex;flex-wrap:wrap;gap:10px}
-/* Each chip carries a brand colour rather than sitting white on the
-   well: a tint for the ground, the same hue deepened for the rule, and
-   a text colour dark enough to read on it. The four cycle in order down
-   the row, so the list looks like a catalogue of different things —
-   which is the point of the section — without any one category being
-   singled out. Colour is decoration here; the categories are the
-   content, so nothing depends on which colour a chip gets. */
+/* Every chip is teal: a tint for the ground, the same hue deepened for
+   the rule, and ocean text, which reads on it. One colour for the whole
+   row keeps the eye on the categories — the row is scanned as a list of
+   what the catalogue covers, and a colour cycle made the chips look
+   sorted into groups they aren't. The three custom properties stay so
+   the hover rule below has one hue to deepen. */
 .sup-chips span{--chip-tint:var(--tint-teal);--chip-line:var(--color-teal-200);--chip-ink:var(--ocean);
   display:inline-flex;align-items:center;height:40px;padding:0 18px;
   background:var(--chip-tint);border:1px solid var(--chip-line);border-radius:20px;
   font-size:15px;font-weight:500;color:var(--chip-ink);
   transition:background .22s ease, border-color .22s ease, color .22s ease,
              transform .22s ease, box-shadow .22s ease}
-.sup-chips span:nth-child(4n+2){--chip-tint:var(--tint-cyan);
-  --chip-line:color-mix(in srgb, var(--cyan) 42%, var(--paper));--chip-ink:var(--ocean)}
-.sup-chips span:nth-child(4n+3){--chip-tint:color-mix(in srgb, var(--gold) 24%, var(--paper));
-  --chip-line:color-mix(in srgb, var(--gold) 62%, var(--paper));--chip-ink:var(--ink)}
-.sup-chips span:nth-child(4n+4){--chip-tint:var(--color-tint-pink);
-  --chip-line:color-mix(in srgb, var(--pink) 46%, var(--paper));--chip-ink:var(--pink-text)}
 /* The chips answer the cursor like the cards do: the ground deepens
-   into the chip's own colour and it lifts, so the row reads as part of
-   this section rather than as tags. */
+   and the chip lifts, so the row reads as part of this section rather
+   than as tags. */
 .sup-chips span:hover{background:color-mix(in srgb, var(--chip-tint) 62%, var(--chip-line));
   border-color:var(--chip-line);transform:translateY(-2px);
   box-shadow:0 6px 16px color-mix(in srgb, var(--chip-line) 42%, transparent)}
@@ -547,7 +540,9 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
    Copy is transcribed from the spec's "Client Type" table: pill label,
    h3 headline, the pain point, then the value proposition. Pills use
    the trade acronym where the full name will not fit one rail (PMS,
-   GDS, DMOs, Agency Software); each panel's eyebrow spells it out. */
+   GDS, DMOs, Agency Software); each panel's eyebrow spells it out.
+   Hotels and PMS share one panel — same guest, same gap, same
+   integration — and Creators closes the rail. */
 .pick{position:relative;display:flex;flex-direction:column;align-items:center;width:1312px}
 .pick-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .pick-rail{position:relative;z-index:2;display:flex;gap:4px;max-width:100%;padding:6px;
@@ -569,8 +564,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .pick-in:nth-of-type(7):checked ~ .pick-rail .pick-pill:nth-child(7),
 .pick-in:nth-of-type(8):checked ~ .pick-rail .pick-pill:nth-child(8),
 .pick-in:nth-of-type(9):checked ~ .pick-rail .pick-pill:nth-child(9),
-.pick-in:nth-of-type(10):checked ~ .pick-rail .pick-pill:nth-child(10),
-.pick-in:nth-of-type(11):checked ~ .pick-rail .pick-pill:nth-child(11)
+.pick-in:nth-of-type(10):checked ~ .pick-rail .pick-pill:nth-child(10)
 {background:var(--teal);color:var(--ink)}
 /* keyboard focus — the radios are off-screen, so the ring goes on the pill */
 .pick-in:nth-of-type(1):focus-visible ~ .pick-rail .pick-pill:nth-child(1),
@@ -582,8 +576,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .pick-in:nth-of-type(7):focus-visible ~ .pick-rail .pick-pill:nth-child(7),
 .pick-in:nth-of-type(8):focus-visible ~ .pick-rail .pick-pill:nth-child(8),
 .pick-in:nth-of-type(9):focus-visible ~ .pick-rail .pick-pill:nth-child(9),
-.pick-in:nth-of-type(10):focus-visible ~ .pick-rail .pick-pill:nth-child(10),
-.pick-in:nth-of-type(11):focus-visible ~ .pick-rail .pick-pill:nth-child(11)
+.pick-in:nth-of-type(10):focus-visible ~ .pick-rail .pick-pill:nth-child(10)
 {outline:2px solid var(--ocean);outline-offset:2px}
 /* min-height holds the panel steady as the copy length changes between
    types, so switching pills does not jump the page. */
@@ -599,8 +592,7 @@ h1{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.03
 .pick-in:nth-of-type(7):checked ~ .pick-panels .pick-panel:nth-child(7),
 .pick-in:nth-of-type(8):checked ~ .pick-panels .pick-panel:nth-child(8),
 .pick-in:nth-of-type(9):checked ~ .pick-panels .pick-panel:nth-child(9),
-.pick-in:nth-of-type(10):checked ~ .pick-panels .pick-panel:nth-child(10),
-.pick-in:nth-of-type(11):checked ~ .pick-panels .pick-panel:nth-child(11)
+.pick-in:nth-of-type(10):checked ~ .pick-panels .pick-panel:nth-child(10)
 {display:flex}
 /* Photo frame — 4:3 like every other image on the page, so the eleven
    panels are interchangeable and swapping a shot needs no measuring. */
@@ -1041,6 +1033,10 @@ html.demo-leaving .navform,html.demo-leaving .navform *{pointer-events:none}
 .fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
 .fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--placeholder)}
 .fbase .links{display:flex;gap:28px}
+/* The base row reads as one line of small print, so a link in it takes
+   the row's colour and only answers the cursor. */
+.fbase .links a{color:inherit;text-decoration:none;transition:color .18s ease}
+.fbase .links a:hover{color:var(--ink)}
 
 /* ---------- "connect link" modal ---------- */
 .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);z-index:60}
@@ -1291,7 +1287,7 @@ html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 
   </section>
 
 <!-- ===== S6 · WHO WE SERVE · the spec's Client Type table =====
-       Eleven client types on a floating pill rail, OTAs first. Copy is
+       Ten client types on a floating pill rail, OTAs first. Copy is
        transcribed from the table: pill, headline, pain point, then the
        value proposition on the tick line. CSS-only — see the
        "client-type picker" block in this page's <style>. -->
@@ -1305,27 +1301,25 @@ html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 
       <input class="pick-in" type="radio" name="clienttype" id="c-otas" aria-label="Online Travel Agents" checked>
       <input class="pick-in" type="radio" name="clienttype" id="c-agencies" aria-label="Travel Agencies">
       <input class="pick-in" type="radio" name="clienttype" id="c-airlines" aria-label="Airlines">
-      <input class="pick-in" type="radio" name="clienttype" id="c-hotels" aria-label="Hotels">
-      <input class="pick-in" type="radio" name="clienttype" id="c-luxury" aria-label="Luxury">
+      <input class="pick-in" type="radio" name="clienttype" id="c-hotels" aria-label="Hotels and Property Management Systems">
       <input class="pick-in" type="radio" name="clienttype" id="c-touroperators" aria-label="Tour Operators">
-      <input class="pick-in" type="radio" name="clienttype" id="c-pms" aria-label="Property Management Systems">
       <input class="pick-in" type="radio" name="clienttype" id="c-gds" aria-label="Global Distribution Systems">
       <input class="pick-in" type="radio" name="clienttype" id="c-agencysoftware" aria-label="Agency Software Platforms">
       <input class="pick-in" type="radio" name="clienttype" id="c-cruiserail" aria-label="Cruise and Rail">
       <input class="pick-in" type="radio" name="clienttype" id="c-dmos" aria-label="Destination Management Organisations">
+      <input class="pick-in" type="radio" name="clienttype" id="c-creators" aria-label="Content Creators">
 
       <div class="pick-rail">
         <label class="pick-pill" for="c-otas">OTAs</label>
         <label class="pick-pill" for="c-agencies">Travel Agencies</label>
         <label class="pick-pill" for="c-airlines">Airlines</label>
-        <label class="pick-pill" for="c-hotels">Hotels</label>
-        <label class="pick-pill" for="c-luxury">Luxury</label>
+        <label class="pick-pill" for="c-hotels">Hotels &amp; PMS</label>
         <label class="pick-pill" for="c-touroperators">Tour Operators</label>
-        <label class="pick-pill" for="c-pms">PMS</label>
         <label class="pick-pill" for="c-gds">GDS</label>
         <label class="pick-pill" for="c-agencysoftware">Agency Software</label>
         <label class="pick-pill" for="c-cruiserail">Cruise &amp; Rail</label>
         <label class="pick-pill" for="c-dmos">DMOs</label>
+        <label class="pick-pill" for="c-creators">Creators</label>
       </div>
 
       <div class="pick-panels">
@@ -1365,27 +1359,17 @@ html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 
           </div>
         </div>
 
-        <!-- Hotels -->
+        <!-- Hotels & PMS · one panel for the property side of the table:
+             a single hotel and a platform serving thousands have the
+             same guest, the same gap and the same integration. -->
         <div class="pick-panel">
           <div class="pick-art"><img src="assets/photos/tower-bridge-dusk.jpg" width="520" height="390" alt="Tower Bridge lit against a purple dusk sky" loading="lazy" decoding="async"></div>
           <div class="pick-copy">
-            <div class="label">Hotels</div>
+            <div class="label">Hotels &amp; Property Management Systems</div>
             <h3>Make the stay the start, not the whole trip</h3>
-            <p>Guests spend most of their trip budget outside your walls, and concierge upsell doesn't scale, is incomplete and lacks data-backed personalisation.</p>
-            <p>Embed experiences at every point in the guest journey: your booking engine, guest app or in-room channel. Guests browse and book tours and activities pre-arrival and on-property, earning you commission on every booking with zero operational overhead.</p>
-            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Maximise your customers' enjoyment through an experience-rich trip.</span></p>
-          </div>
-        </div>
-
-        <!-- Luxury -->
-        <div class="pick-panel">
-          <div class="pick-art"><img src="assets/photos/skier-mid-air.jpg" width="520" height="390" alt="A skier mid-jump against a clear sky" loading="lazy" decoding="async"></div>
-          <div class="pick-copy">
-            <div class="label">Luxury</div>
-            <h3>Curate the moments that define a luxury trip</h3>
-            <p>Sourcing genuinely exclusive, quality-assured activities is manual and fragmented — and the moment a client books a tour elsewhere, you lose both the margin and the relationship at the exact point that matters most.</p>
-            <p>Give your clients access to a curated, quality-assured catalogue of experiences, surfaced at the right moment across your booking flow, concierge tools and pre-trip communications, and matched to each traveller by Holibob's personalisation engine.</p>
-            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Own the whole journey, from booking to the experiences that make it unforgettable.</span></p>
+            <p>Guests spend most of their trip budget outside your walls, and concierge upsell doesn't scale, is incomplete and lacks data-backed personalisation — and if you run the platform those properties sit on, building experiences distribution was never your core product.</p>
+            <p>Embed experiences at every point in the guest journey — your booking engine, guest app or in-room channel — or switch them on across an entire portfolio with a single PMS-level integration. Holibob powers discovery, booking and fulfilment; you and your properties earn commission on every booking with zero operational overhead.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Unlock ancillary revenue for every property, and an experience-rich trip for every guest.</span></p>
           </div>
         </div>
 
@@ -1398,18 +1382,6 @@ html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 
             <p>Packaging bespoke, high-quality activities across destinations is manual, fragmented and hard to keep current.</p>
             <p>Access a curated, quality-assured inventory to slot experiences directly into your itineraries and reservation systems. Real-time availability and 24/7 support mean seamless bookings for you and your travellers.</p>
             <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Enrich every itinerary with world-class experiences.</span></p>
-          </div>
-        </div>
-
-        <!-- Property Management Systems -->
-        <div class="pick-panel">
-          <div class="pick-art"><img src="assets/photos/desert-road.jpg" width="520" height="390" alt="A camper van on a dirt road through desert hills" loading="lazy" decoding="async"></div>
-          <div class="pick-copy">
-            <div class="label">Property Management Systems</div>
-            <h3>Give every property an experiences engine for a captivated audience</h3>
-            <p>Your operators want ancillary revenue, but building experiences distribution isn't your core product.</p>
-            <p>A single PMS-level integration switches on experiences across your entire property portfolio. Holibob powers discovery, booking and fulfilment; your operators earn commission and you deepen platform stickiness.</p>
-            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Unlock ancillary revenue for every property on your platform.</span></p>
           </div>
         </div>
 
@@ -1458,6 +1430,18 @@ html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 
             <p>Your website inspires visitors then loses them. They read a few pages, get excited about the destination, and leave to plan and book somewhere else — so the demand you created converts on an OTA instead of with your local suppliers.</p>
             <p>An experiences layer on your destination site lets visitors discover and book local operators directly. You drive measurable economic impact for the region; operators gain distribution with no upfront cost. 82% of travellers say they'd use an AI trip planner if one was available on the destination's website.</p>
             <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Inspire visitors through an LLM and turn destination promotion into bookable demand.</span></p>
+          </div>
+        </div>
+
+        <!-- Content Creators -->
+        <div class="pick-panel">
+          <div class="pick-art"><img src="assets/photos/desert-road.jpg" width="520" height="390" alt="A camper van on a dirt road through desert hills" loading="lazy" decoding="async"></div>
+          <div class="pick-copy">
+            <div class="label">Content Creators</div>
+            <h3>Turn the places you film into bookings you earn from</h3>
+            <p>Your audience asks where you went and what they should book, and the best answer available is a link to somebody else's shop — paying pennies on a click, with no view of what converted and no relationship left with the follower who booked.</p>
+            <p>Holibob turns your content into a bookable storefront. Tag the experiences in a video, post or link-in-bio and your followers book them in your own branded flow, backed by a global catalogue of quality-assured operators. We handle supply, availability, payments, fulfilment and 24/7 traveller support; you keep the audience, the data and a commission on every booking.</p>
+            <p class="pick-out"><svg width="18" height="18"><use href="#hb-tick"/></svg><span>Monetise every recommendation you already make, on your own channels.</span></p>
           </div>
         </div>
       </div>
@@ -1876,13 +1860,16 @@ html.hb-scrolled .nav{box-shadow:0 8px 24px -18px color-mix(in srgb, var(--ink) 
         </div>
       </div>
       <div class="fcol">
+        <!-- About and Contact are gone: there was no About page behind
+             the first, and the second was a page standing in for an
+             email address, so the address itself is here instead. -->
         <b>Company</b>
-        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="#">Contact</a>
+        <a href="careers.html">Careers</a><a href="news.html">News</a><a href="mailto:info@holibob.tech">info@holibob.tech</a>
       </div>
     </div>
     <div class="fbase">
       <span>1. £200,000 modelled per 1,000,000 marketable consumers.</span>
-      <div class="links"><span>Privacy</span><span>Terms</span><span>Security</span></div>
+      <div class="links"><a href="privacy.html">Privacy</a><span>Terms</span><span>Security</span></div>
     </div>
   </footer>
 
