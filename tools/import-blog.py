@@ -76,7 +76,8 @@ def read_news_cards():
     pattern = re.compile(
         r'<article class="card" data-cat="(?P<cat>[^"]+)">\s*'
         r'<a class="card-link" href="(?P<href>[^"]+)">\s*'
-        r'<div class="card-art"><img src="(?P<img>[^"]+)"[^>]*>\s*</div>\s*'
+        r'<div class="card-art"><img src="(?P<img>[^"]+)" '
+        r'width="(?P<w>\d+)" height="(?P<h>\d+)"[^>]*>\s*</div>\s*'
         r'<div class="card-body">\s*'
         r'<div class="card-meta"><span class="tag">(?P<tag>[^<]+)</span>'
         r'<time datetime="(?P<iso>[^"]+)">(?P<date>[^<]+)</time></div>\s*'
@@ -289,7 +290,7 @@ def related_cards(cards, i):
         out.append(
             f'        <article class="card" data-cat="{c["cat"]}" data-hb-r>\n'
             f'          <a class="card-link" href="{c["slug"]}.html">\n'
-            f'            <div class="card-art"><img src="../{c["img"]}" width="840" height="630" alt="" loading="lazy" decoding="async"></div>\n'
+            f'            <div class="card-art"><img src="../{c["img"]}" width="{c["w"]}" height="{c["h"]}" alt="" loading="lazy" decoding="async"></div>\n'
             f'            <div class="card-body">\n'
             f'              <div class="card-meta"><span class="tag">{c["tag"]}</span><time datetime="{c["iso"]}">{c["date"]}</time></div>\n'
             f'              <h3>{c["title"]}</h3>\n'
@@ -357,7 +358,7 @@ PAGE = """<!DOCTYPE html>
       <h1>{title}</h1>{standfirst}{byline}
     </div>
     <div class="hero-media">
-      <img src="../{img}" width="840" height="630" alt="" fetchpriority="high" decoding="async">
+      <img src="../{img}" width="{img_w}" height="{img_h}" alt="" fetchpriority="high" decoding="async">
     </div>
   </section>
 
@@ -444,6 +445,8 @@ def main():
             iso=c["iso"],
             date=c["date"],
             img=c["img"],
+            img_w=c["w"],
+            img_h=c["h"],
             body=body,
             related=related_cards(cards, i),
             footer=footer,
