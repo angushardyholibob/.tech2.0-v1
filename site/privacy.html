@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1512">
+<title>Privacy Policy — holibob.tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/subpage.css">
+<script>document.documentElement.classList.add('hb-anim');</script>
+<style>
+/* ============================================================
+   holibob.tech 2.0 — Privacy Policy
+
+   A legal page on the sub-page shell (assets/subpage.css): same nav,
+   same hero band, same footer, same 1440 column at a perceived 105%.
+   Everything below is the document itself.
+
+   The one design decision here is that a privacy policy is read in two
+   ways — skimmed for the one clause you came for, or read through — so
+   the page is a two-column document: a sticky contents rail on the left
+   that tracks where you are, and the prose on the right in a 760px
+   measure, which is where 17px body copy stops being comfortable.
+
+   House rule carried over from the pages it sits beside: no new hex.
+   Every colour is a token out of tokens.css or a color-mix of tokens.
+   ============================================================ */
+
+/* The hero is shorter than a marketing page's — the policy starts
+   almost immediately, so the band only has to establish where you are. */
+.policy-hero{padding:56px 64px 88px}
+.policy-hero .hero-copy{display:flex;flex-direction:column;gap:18px;width:820px}
+.policy-hero .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--on-dark-soft)}
+.policy-hero .sub{width:700px}
+.policy-hero .stamp{display:inline-flex;align-items:center;gap:10px;margin-top:6px;
+  padding:8px 16px;border:1px solid var(--hairline-dark);border-radius:20px;
+  font-size:14px;color:var(--on-dark-soft);width:max-content}
+
+/* ---------- the document ---------- */
+.doc{display:flex;align-items:flex-start;gap:64px;padding:72px 64px 96px}
+
+/* Contents. Sticky under the 60px nav, and 300px wide so the longest
+   entry ("Changes to this Privacy Policy") sits on one line. */
+.toc{position:sticky;top:92px;width:300px;flex-shrink:0;
+  display:flex;flex-direction:column;gap:14px}
+.toc b{font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ocean)}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:2px;
+  border-left:1px solid var(--hairline);counter-reset:toc}
+.toc a{display:block;padding:7px 0 7px 18px;margin-left:-1px;
+  border-left:2px solid transparent;
+  font-size:14px;line-height:20px;color:var(--muted);text-decoration:none;
+  transition:color .18s ease, border-color .18s ease}
+.toc a::before{counter-increment:toc;content:counter(toc) ".";
+  display:inline-block;width:22px;color:var(--placeholder)}
+.toc a:hover{color:var(--ink)}
+/* Set by the observer at the foot of the body as each section is
+   reached, so the rail says where you are rather than only where you
+   can go. */
+.toc a.is-here{color:var(--ocean);font-weight:600;border-left-color:var(--teal)}
+
+.doc-body{width:760px;display:flex;flex-direction:column;gap:44px}
+/* Scroll-margin so a jump from the contents clears the sticky nav
+   rather than parking the heading underneath it. */
+.doc-body section{scroll-margin-top:92px;display:flex;flex-direction:column;gap:16px}
+.doc-body h2{font-family:var(--display);font-size:28px;font-weight:700;
+  letter-spacing:-.03em;line-height:34px}
+.doc-body h3{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.doc-body p{font-size:17px;line-height:29px;color:var(--muted)}
+/* Links in the prose only. :not(.btn-lg) because the shell's button is
+   an <a> too, and a two-class selector here would otherwise beat
+   .btn-lg's own colour and strip it back to underlined body text. */
+.doc-body a:not(.btn-lg){color:var(--ocean);text-decoration:none;border-bottom:1px solid var(--teal)}
+.doc-body a:not(.btn-lg):hover{color:var(--ink);border-bottom-color:var(--ink)}
+.doc-body .lede{font-size:19px;line-height:31px;color:var(--ink)}
+
+/* Ticked lists, the same mark the rest of the site uses for anything
+   enumerated. */
+.doc-list{list-style:none;display:flex;flex-direction:column;gap:12px;padding-top:2px}
+.doc-list li{display:flex;align-items:flex-start;gap:11px;
+  font-size:17px;line-height:27px;color:var(--muted)}
+.doc-list li svg{flex-shrink:0;margin-top:5px;color:var(--teal)}
+.doc-list li b{color:var(--ink);font-weight:600}
+
+/* The six processing principles, as a grid of small cards — they are
+   the one part of the policy that is a set rather than a sequence. */
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.principle{display:flex;flex-direction:column;gap:6px;padding:18px 20px;
+  background:var(--well);border:1px solid var(--hairline);border-radius:14px;
+  transition:border-color .22s ease, transform .22s ease}
+.principle:hover{border-color:var(--teal);transform:translateY(-2px)}
+.principle b{font-size:15px;font-weight:600}
+.principle span{font-size:14px;line-height:22px;color:var(--muted)}
+
+/* Article 6(1) grounds: the lettered clause is the thing you look for,
+   so it gets a fixed slot rather than sitting inline in the sentence. */
+.grounds{display:flex;flex-direction:column;gap:10px}
+.ground{display:flex;align-items:baseline;gap:14px;padding:12px 16px;
+  background:var(--tint-teal);border-radius:10px}
+.ground .k{flex-shrink:0;width:28px;font-family:var(--display);
+  font-size:15px;font-weight:700;color:var(--ocean)}
+.ground span{font-size:16px;line-height:25px;color:var(--ink)}
+
+/* Data controller, and the contact block that closes the page: the two
+   places a reader needs an address rather than a paragraph. */
+.card{display:flex;flex-direction:column;gap:14px;padding:26px 28px;
+  background:var(--well);border:1px solid var(--hairline);border-radius:16px}
+.card address{font-style:normal;font-size:17px;line-height:29px;color:var(--muted)}
+.card address b{display:block;font-weight:600;color:var(--ink)}
+.card .meta{display:flex;gap:32px;padding-top:14px;border-top:1px solid var(--hairline)}
+.card .meta div{display:flex;flex-direction:column;gap:3px}
+.card .meta dt{font-size:12px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--placeholder)}
+.card .meta dd{font-size:16px;color:var(--ink)}
+
+.contact{display:flex;align-items:center;justify-content:space-between;gap:40px;
+  padding:32px 36px;background:var(--tint-cyan);
+  border:1px solid color-mix(in srgb, var(--cyan) 42%, var(--paper));border-radius:18px}
+.contact div{display:flex;flex-direction:column;gap:6px}
+.contact b{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.contact p{font-size:16px;line-height:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!-- holibob wordmark · mirrors site/assets/logos/holibob.svg · fill inherits currentColor -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="hb-wordmark" viewBox="0 0 1280 300.82">
+    <path fill="currentColor" d="M564.25,107.52a64.23,64.23,0,0,1-35.76-10.68V296.29h70.29V97.2a62.1,62.1,0,0,1-34.53,10.32M369.77,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m64.35,105.32H504.4V15.11H434.12V165.84a107.25,107.25,0,0,0-28.78-52.76c-20.34-20.34-48-31.55-77.9-31.55s-57.54,11.21-77.88,31.55a106.9,106.9,0,0,0-27.64,48.12c-11.28-47.56-49.44-79.71-96.84-79.71-21.54,0-40.91,7.6-54.79,21.45V15.11H0V296.25H70.29V190.92A42.28,42.28,0,0,1,113,148.19c23.51,0,41.92,18.77,41.92,42.74h0V296.29l.14,0h70.25V231.38a107.17,107.17,0,0,0,24.22,37.68c20.37,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76a107.94,107.94,0,0,0,28.78-52.93ZM606,42.74C606,18.77,587.55,0,564.05,0a42.28,42.28,0,0,0-42.74,42.74c0,24.19,18.77,43.14,42.74,43.14,23.5,0,41.91-18.95,41.91-43.14M1209.6,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m-217,0c0,24.19-18.42,43.15-41.92,43.15-24,0-42.74-19-42.74-43.15a42.29,42.29,0,0,1,42.74-42.74c23.5,0,41.92,18.77,41.92,42.74m-217.19,0c0,24.19-18.41,43.15-41.92,43.15-24,0-42.73-19-42.73-43.15a42.28,42.28,0,0,1,42.73-42.74c23.51,0,41.92,18.77,41.92,42.74M1280,191c0-63.41-41.17-109.44-97.91-109.44-21.53,0-40.9,7.61-54.79,21.46V15.11H1057V166a107.14,107.14,0,0,0-28.82-52.95c-20.34-20.34-48-31.55-77.89-31.55s-57.55,11.21-77.89,31.55a107.14,107.14,0,0,0-28.83,53c-9.29-50.21-46.65-84.56-95.65-84.56-21.54,0-40.91,7.61-54.79,21.46V15.11H622.87V296.29h70.28v-17c14.22,13.9,33.74,21.53,55.2,21.53,48.79,0,86-34.48,95.25-84.88a107.8,107.8,0,0,0,28.82,53.12c20.36,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76A107.86,107.86,0,0,0,1057,216v80.34h70.28v-17c14.22,13.9,33.74,21.53,55.21,21.53,56.49,0,97.49-46.2,97.49-109.85"/>
+  </symbol>
+  <symbol id="hb-tick" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M5 8.2L7.1 10.3L11.2 6.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+</svg>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="version-e.html" class="wordmark" aria-label="holibob.tech — home"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></a>
+    <div class="navlinks">
+      <a href="version-e.html">Platform</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a class="btn-sm" href="version-e.html">Get started free</a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ===== HERO ===== -->
+  <section class="sub-hero policy-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="sub">Welcome to Holibob Limited, where your personal data protection is of paramount importance to us. This Privacy Policy aims to provide transparency regarding how we process your data within our business operations and digital platforms.</p>
+      <span class="stamp"><svg width="16" height="16"><use href="#hb-tick"/></svg>UK GDPR · Holibob Limited · SC631937</span>
+    </div>
+  </section>
+
+  <!-- ===== THE DOCUMENT ===== -->
+  <div class="doc">
+
+    <nav class="toc" aria-label="Contents">
+      <b>Contents</b>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#controller">Data Controller</a></li>
+        <li><a href="#principles">Data Processing Principles</a></li>
+        <li><a href="#collected">Data Collected</a></li>
+        <li><a href="#purpose">Purpose of Processing</a></li>
+        <li><a href="#basis">Legal Basis</a></li>
+        <li><a href="#rights">Data Subject Rights</a></li>
+        <li><a href="#protection">Data Protection</a></li>
+        <li><a href="#changes">Changes to this Policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <div class="doc-body">
+
+      <section id="introduction" data-hb-r>
+        <h2>Introduction</h2>
+        <p class="lede">Welcome to Holibob Limited, where your personal data protection is of paramount importance to us. This Privacy Policy aims to provide transparency regarding how we process your data within our business operations and digital platforms.</p>
+      </section>
+
+      <section id="controller" data-hb-r>
+        <h2>Data Controller</h2>
+        <div class="card">
+          <address>
+            <b>Holibob Limited</b>
+            C/O Johnston Carmichael,<br>
+            7–11 Melville Street,<br>
+            Edinburgh, Scotland, EH3 7PE
+          </address>
+          <dl class="meta">
+            <div><dt>Company Number</dt><dd>SC631937</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:info@holibob.tech">info@holibob.tech</a></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="principles" data-hb-r>
+        <h2>Data Processing Principles</h2>
+        <div class="principles">
+          <div class="principle"><b>Legality</b><span>Ensuring data is processed lawfully, fairly, and transparently.</span></div>
+          <div class="principle"><b>Purpose Limitation</b><span>Utilising data for defined, explicit, and legitimate purposes.</span></div>
+          <div class="principle"><b>Data Minimisation</b><span>Processing only the data necessary for relevant purposes.</span></div>
+          <div class="principle"><b>Accuracy</b><span>Maintaining accurate and current data.</span></div>
+          <div class="principle"><b>Storage Limitation</b><span>Retaining data only for the necessary duration.</span></div>
+          <div class="principle"><b>Integrity and Confidentiality</b><span>Ensuring data security and confidential processing.</span></div>
+        </div>
+      </section>
+
+      <section id="collected" data-hb-r>
+        <h2>Data Collected</h2>
+        <p>During our business development activities, we may collect and store the following data:</p>
+        <ul class="doc-list">
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Email address</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Company name</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Position within the company</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Name</span></li>
+        </ul>
+      </section>
+
+      <section id="purpose" data-hb-r>
+        <h2>Purpose of Processing</h2>
+        <p>We utilise your data for:</p>
+        <ul class="doc-list">
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Conducting business development activities</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Distributing newsletters or promotional materials (with explicit consent)</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Enhancing our services and online platform</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Legal compliance</span></li>
+        </ul>
+      </section>
+
+      <section id="basis" data-hb-r>
+        <h2>Legal Basis</h2>
+        <p>Data processing is aligned with GDPR Article 6(1):</p>
+        <div class="grounds">
+          <div class="ground"><span class="k">(a)</span><span>Consent</span></div>
+          <div class="ground"><span class="k">(b)</span><span>Contract performance or pre-contractual activities</span></div>
+          <div class="ground"><span class="k">(c)</span><span>Compliance with legal obligations</span></div>
+          <div class="ground"><span class="k">(f)</span><span>Pursuit of legitimate interests</span></div>
+        </div>
+      </section>
+
+      <section id="rights" data-hb-r>
+        <h2>Data Subject Rights</h2>
+        <p>You retain the right to:</p>
+        <ul class="doc-list">
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Request access, rectification, or erasure of your personal data.</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Restrict or object to data processing and request data portability.</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Withdraw your consent at any point.</span></li>
+          <li><svg width="16" height="16"><use href="#hb-tick"/></svg><span>Lodge a complaint with a supervisory authority.</span></li>
+        </ul>
+      </section>
+
+      <section id="protection" data-hb-r>
+        <h2>Data Protection</h2>
+        <p>We utilise appropriate technical and organisational measures to protect your data from unauthorised access.</p>
+      </section>
+
+      <section id="changes" data-hb-r>
+        <h2>Changes to the Privacy Policy</h2>
+        <p>We may amend this policy to ensure alignment with legal requisites.</p>
+      </section>
+
+      <section id="contact" data-hb-r>
+        <h2>Contact</h2>
+        <div class="contact">
+          <div>
+            <b>Questions about your data?</b>
+            <p>For queries or concerns regarding your data protection, please contact us at info@holibob.tech</p>
+          </div>
+          <a class="btn-lg" href="mailto:info@holibob.tech">Email us</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ===== FOOTER · Version E's ===== -->
+  <footer class="footer">
+    <div class="fcols">
+      <div class="fbrand">
+        <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+        <p>London · Edinburgh · New York · Sydney</p>
+      </div>
+      <div class="fcol fcol--wide">
+        <b>Platform</b>
+        <div class="flinks">
+          <a href="https://demo.holibob.tech/solutions/v3">Storefront</a><a href="https://demo.holibob.tech/solutions/agent-storefront">Agent Storefront</a>
+          <a href="https://demo.holibob.tech/solutions/javascript">JavaScript Widget</a><a href="https://demo.holibob.tech/solutions/image">Email Widget</a>
+          <a href="https://demo.holibob.tech/solutions/product-discovery">Product Discovery</a><a href="https://demo.holibob.tech/solutions/engage">Engage</a>
+          <a href="https://demo.holibob.tech/solutions/storefront-sdk">Storefront Elements</a><a href="https://demo.holibob.tech/solutions">Partner Portal</a>
+          <a href="https://demo.holibob.tech/solutions/agent">Agent Portal</a><a href="https://demo.holibob.tech/solutions">Supplier Portal</a>
+          <a href="https://demo.holibob.tech/solutions/partner-api">Partner API</a><a href="https://demo.holibob.tech/solutions/consumer-trip-ingestion">Consumer Trip Ingestion</a>
+          <a href="https://demo.holibob.tech/solutions/event-notification-service">Event Notification Service</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <b>Company</b>
+        <a href="#">About</a><a href="#">Careers</a><a href="#">News</a><a href="mailto:info@holibob.tech">Contact</a>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>Holibob Limited · Company Number SC631937 · Registered in Scotland.</span>
+      <div class="links"><a href="privacy.html">Privacy</a><span>Terms</span><span>Security</span></div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="assets/subpage.js"></script>
+<script>
+/* The contents rail follows the reader. One observer over the ten
+   sections; the topmost one currently intersecting is the one marked,
+   which keeps the rail honest when a short section (Data Protection,
+   Changes) is fully on screen inside a taller neighbour's scroll. */
+(function () {
+  'use strict';
+  var links = {}, order = [], visible = new Set();
+  Array.prototype.forEach.call(document.querySelectorAll('.toc a'), function (a) {
+    var id = a.getAttribute('href').slice(1);
+    links[id] = a; order.push(id);
+  });
+
+  function mark(id) {
+    order.forEach(function (k) { links[k].classList.toggle('is-here', k === id); });
+  }
+
+  if (!('IntersectionObserver' in window)) { mark(order[0]); return; }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) visible.add(e.target.id); else visible.delete(e.target.id);
+    });
+    var top = order.filter(function (id) { return visible.has(id); })[0];
+    if (top) mark(top);
+  }, { rootMargin: '-92px 0px -55% 0px', threshold: 0 });
+
+  order.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+}());
+</script>
+</body>
+</html>

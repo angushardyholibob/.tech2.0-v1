@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1512">
+<title>Careers — holibob.tech</title>
+<meta name="description" content="We're not hiring right now, but we keep CVs on file. Send yours to info@holibob.tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/subpage.css">
+<!-- Gate for the motion layer in subpage.css: nothing is hidden unless
+     there is script running to bring it back. -->
+<script>document.documentElement.classList.add('hb-anim');</script>
+<style>
+/* ============================================================
+   Careers — page-specific block. The shell (grid, nav, section head,
+   footer, motion) is assets/subpage.css.
+
+   The page has one job and is honest about it: there are no open roles,
+   so instead of a jobs board it opens with the film, says plainly that
+   we are not hiring, and gives one route in — a CV by email, on file
+   for when we are. Everything below the hero serves that single ask.
+   ============================================================ */
+
+/* The film sits where Version E's hero photograph sits: 640 x 360 on
+   the right of the copy (604 + 64 + 640 = 1308, inside the 1312 content
+   box), cut to the same radius and lifted on the same shadow. */
+.careers-hero .hero-copy{width:604px;flex-shrink:0;display:flex;flex-direction:column;gap:26px}
+.careers-hero .sub{width:560px}
+.video{position:relative;width:640px;aspect-ratio:16/9;flex-shrink:0;
+  border-radius:22px;overflow:hidden;background:var(--ocean);
+  box-shadow:0 30px 70px -28px color-mix(in srgb, var(--ink) 55%, transparent)}
+.video iframe{display:block;width:100%;height:100%;border:0}
+
+/* ---------- the status block ----------
+   Two panels side by side on the 1312 grid: the position on the left,
+   the ask on the right. The ask takes the teal wash and a heavier rule
+   so it reads as the thing to act on, not as a second paragraph. */
+.hiring{display:flex;align-items:stretch;gap:24px;width:1312px}
+.panel{flex:1;display:flex;flex-direction:column;gap:16px;padding:36px 38px;
+  background:var(--well);border:1px solid var(--hairline);border-radius:20px}
+.panel h3{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:32px}
+.panel p{font-size:17px;line-height:27px;color:var(--muted)}
+.panel--ask{background:var(--teal-wash);border-color:color-mix(in srgb, var(--teal) 42%, var(--paper))}
+.panel--ask p{color:color-mix(in srgb, var(--ocean) 78%, var(--ink))}
+.panel--ask .btn-lg{align-self:flex-start;margin-top:6px}
+/* The address in full, spelled out under the button: some people would
+   rather copy it than have a mail client opened for them. */
+.panel--ask .addr{font-size:15px;color:var(--muted)}
+.panel--ask .addr a{color:var(--ocean);font-weight:500}
+
+/* The status pill — a live state, so it takes the teal the ticks use
+   when the answer is yes, and the gold when it is "not yet". */
+.status{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  height:34px;padding:0 16px;border-radius:17px;
+  background:color-mix(in srgb, var(--gold) 24%, var(--paper));
+  border:1px solid color-mix(in srgb, var(--gold) 62%, var(--paper));
+  font-size:14px;font-weight:600;color:var(--ink)}
+.status .dot{width:9px;height:9px;border-radius:999px;background:var(--gold)}
+
+/* ---------- what to send ---------- */
+.send{display:flex;flex-direction:column;gap:22px;width:1312px}
+.send-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.send-card{display:flex;flex-direction:column;gap:10px;padding:28px 30px;
+  background:var(--paper);border:1px solid var(--hairline);border-radius:18px;
+  transition:border-color .22s ease, transform .22s ease, box-shadow .22s ease}
+.send-card:hover{border-color:color-mix(in srgb, var(--teal) 55%, var(--paper));
+  transform:translateY(-2px);box-shadow:0 10px 26px -18px color-mix(in srgb, var(--ink) 60%, transparent)}
+.send-card .n{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--teal)}
+.send-card b{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.send-card p{font-size:16px;line-height:25px;color:var(--muted)}
+
+/* ---------- the disciplines we tend to hire into ---------- */
+.disciplines{display:flex;flex-direction:column;gap:20px;width:1312px;
+  padding:34px 36px 36px;background:var(--well);border:1px solid var(--hairline);border-radius:20px}
+.disciplines .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+/* Same four-colour cycle as the catalogue chips on the home page, for
+   the same reason: a list that is scanned rather than read. */
+.chips span{--chip-tint:var(--tint-teal);--chip-line:var(--color-teal-200);--chip-ink:var(--ocean);
+  display:inline-flex;align-items:center;height:40px;padding:0 18px;
+  background:var(--chip-tint);border:1px solid var(--chip-line);border-radius:20px;
+  font-size:15px;font-weight:500;color:var(--chip-ink)}
+.chips span:nth-child(4n+2){--chip-tint:var(--tint-cyan);
+  --chip-line:color-mix(in srgb, var(--cyan) 42%, var(--paper));--chip-ink:var(--ocean)}
+.chips span:nth-child(4n+3){--chip-tint:color-mix(in srgb, var(--gold) 24%, var(--paper));
+  --chip-line:color-mix(in srgb, var(--gold) 62%, var(--paper));--chip-ink:var(--ink)}
+.chips span:nth-child(4n+4){--chip-tint:var(--color-tint-pink);
+  --chip-line:color-mix(in srgb, var(--pink) 46%, var(--paper));--chip-ink:var(--pink-text)}
+
+/* ---------- the closing rail ---------- */
+.rail{position:relative;display:flex;align-items:center;justify-content:space-between;
+  gap:40px;padding:22px 64px}
+.rail>*{position:relative;z-index:1}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:220vw;
+  transform:translateX(-50%);z-index:0;background:var(--teal)}
+.rail p{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.03em;
+  line-height:29px;color:var(--ink)}
+</style>
+</head>
+<body>
+<!-- holibob wordmark · mirrors site/assets/logos/holibob.svg · fill inherits currentColor -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="hb-wordmark" viewBox="0 0 1280 300.82">
+    <path fill="currentColor" d="M564.25,107.52a64.23,64.23,0,0,1-35.76-10.68V296.29h70.29V97.2a62.1,62.1,0,0,1-34.53,10.32M369.77,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m64.35,105.32H504.4V15.11H434.12V165.84a107.25,107.25,0,0,0-28.78-52.76c-20.34-20.34-48-31.55-77.9-31.55s-57.54,11.21-77.88,31.55a106.9,106.9,0,0,0-27.64,48.12c-11.28-47.56-49.44-79.71-96.84-79.71-21.54,0-40.91,7.6-54.79,21.45V15.11H0V296.25H70.29V190.92A42.28,42.28,0,0,1,113,148.19c23.51,0,41.92,18.77,41.92,42.74h0V296.29l.14,0h70.25V231.38a107.17,107.17,0,0,0,24.22,37.68c20.37,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76a107.94,107.94,0,0,0,28.78-52.93ZM606,42.74C606,18.77,587.55,0,564.05,0a42.28,42.28,0,0,0-42.74,42.74c0,24.19,18.77,43.14,42.74,43.14,23.5,0,41.91-18.95,41.91-43.14M1209.6,191c0,24.19-18.41,43.15-41.91,43.15-24,0-42.74-19-42.74-43.15a42.28,42.28,0,0,1,42.74-42.74c23.5,0,41.91,18.77,41.91,42.74m-217,0c0,24.19-18.42,43.15-41.92,43.15-24,0-42.74-19-42.74-43.15a42.29,42.29,0,0,1,42.74-42.74c23.5,0,41.92,18.77,41.92,42.74m-217.19,0c0,24.19-18.41,43.15-41.92,43.15-24,0-42.73-19-42.73-43.15a42.28,42.28,0,0,1,42.73-42.74c23.51,0,41.92,18.77,41.92,42.74M1280,191c0-63.41-41.17-109.44-97.91-109.44-21.53,0-40.9,7.61-54.79,21.46V15.11H1057V166a107.14,107.14,0,0,0-28.82-52.95c-20.34-20.34-48-31.55-77.89-31.55s-57.55,11.21-77.89,31.55a107.14,107.14,0,0,0-28.83,53c-9.29-50.21-46.65-84.56-95.65-84.56-21.54,0-40.91,7.61-54.79,21.46V15.11H622.87V296.29h70.28v-17c14.22,13.9,33.74,21.53,55.2,21.53,48.79,0,86-34.48,95.25-84.88a107.8,107.8,0,0,0,28.82,53.12c20.36,20.48,48,31.76,77.89,31.76s57.53-11.28,77.9-31.76A107.86,107.86,0,0,0,1057,216v80.34h70.28v-17c14.22,13.9,33.74,21.53,55.21,21.53,56.49,0,97.49-46.2,97.49-109.85"/>
+  </symbol>
+</svg>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="version-e.html" aria-label="holibob.tech — home">
+      <svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg>
+    </a>
+    <nav class="navlinks">
+      <a href="version-e.html">Home</a>
+      <a href="news.html">News</a>
+      <a href="careers.html" aria-current="page">Careers</a>
+      <a class="btn-sm" href="mailto:info@holibob.tech">info@holibob.tech</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ===== HERO · the film first =====
+       The video is the first thing on the page because it does the job
+       no paragraph here can: it shows the company rather than
+       describing it. Copy left, film right, on the 1312 grid. -->
+  <section class="sub-hero careers-hero">
+    <div class="hero-copy">
+      <h1>Come and build the things-to-do layer.</h1>
+      <p class="sub">A small, senior team in London, Edinburgh, New York and Sydney, putting 500,000 bookable experiences behind the world's travel platforms.</p>
+    </div>
+    <div class="video">
+      <iframe title="Life at Holibob"
+              src="https://player.vimeo.com/video/886831351?h=ec7cea71ab"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- ===== WHERE WE ARE · the honest answer, and the one ask ===== -->
+  <section class="section">
+    <div class="shead" data-hb-r>
+      <div class="label">Careers</div>
+      <h2>No open roles today. Send your CV anyway.</h2>
+      <p>We hire in small numbers and rarely advertise for long. The quickest way to hear about the next role is to already be on file when it opens.</p>
+    </div>
+
+    <div class="hiring">
+      <div class="panel" data-hb-r>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Not currently hiring</span>
+        <h3>Where we are right now</h3>
+        <p>There are no vacancies open at the moment, and we would rather say so than run a jobs board with nothing on it.</p>
+        <p>That changes at short notice. When it does, the first people we talk to are the ones already on file — so a CV sent today is not a CV sent into nothing.</p>
+      </div>
+      <div class="panel panel--ask" data-hb-r>
+        <h3>Leave your CV with us</h3>
+        <p>Email it over and we will keep it on file for when we are hiring. A CV and a couple of lines about what you are looking for is plenty.</p>
+        <!-- A mailto rather than an upload: the site is static, so a form
+             here would have nowhere to put a file. The subject is
+             pre-filled so these land in one searchable thread. -->
+        <a class="btn-lg" href="mailto:info@holibob.tech?subject=CV%20on%20file&amp;body=Hello%20Holibob%2C%0A%0AI%27d%20like%20to%20leave%20my%20CV%20on%20file.%0A%0AWhat%20I%20do%3A%0AWhat%20I%27m%20looking%20for%3A%0AWhere%20I%27m%20based%3A%0A%0A(CV%20attached)%0A%0AThanks%2C">
+          Email your CV
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="addr">Or send it yourself to <a href="mailto:info@holibob.tech">info@holibob.tech</a>, with your CV attached.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT TO SEND ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="send">
+      <div class="send-grid">
+        <div class="send-card" data-hb-r>
+          <div class="n">01</div>
+          <b>Your CV</b>
+          <p>PDF or Word, attached to the email. No cover letter needed.</p>
+        </div>
+        <div class="send-card" data-hb-r>
+          <div class="n">02</div>
+          <b>What you're after</b>
+          <p>A couple of lines on the kind of role you want and when you'd be free to start.</p>
+        </div>
+        <div class="send-card" data-hb-r>
+          <div class="n">03</div>
+          <b>Where you are</b>
+          <p>Your city and whether you need sponsorship, so we know which openings would fit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCIPLINES ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="disciplines" data-hb-r>
+      <div class="k">Where we usually hire</div>
+      <div class="chips">
+        <span>Engineering</span><span>Product</span><span>Data &amp; Machine Learning</span>
+        <span>Solution Architecture</span><span>Partnerships</span><span>Supply</span>
+        <span>Customer Success</span><span>Marketing</span><span>Operations</span>
+        <span>Finance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING RAIL ===== -->
+  <aside class="rail">
+    <p>Curious what you'd be working on? The demo site is the whole stack, running.</p>
+    <a class="btn-lg" href="https://demo.holibob.tech/solutions">
+      View demo site
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+    </a>
+  </aside>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="fcols">
+      <div class="fbrand">
+        <div class="wordmark"><svg class="wordmark-mark" viewBox="0 0 1280 300.82" role="img" aria-label="holibob.tech"><use href="#hb-wordmark"/></svg></div>
+        <p>London · Edinburgh · New York · Sydney</p>
+      </div>
+      <div class="fcol fcol--wide">
+        <b>Platform</b>
+        <div class="flinks">
+          <a href="https://demo.holibob.tech/solutions/v3">Storefront</a><a href="https://demo.holibob.tech/solutions/agent-storefront">Agent Storefront</a>
+          <a href="https://demo.holibob.tech/solutions/javascript">JavaScript Widget</a><a href="https://demo.holibob.tech/solutions/image">Email Widget</a>
+          <a href="https://demo.holibob.tech/solutions/product-discovery">Product Discovery</a><a href="https://demo.holibob.tech/solutions/engage">Engage</a>
+          <a href="https://demo.holibob.tech/solutions/storefront-sdk">Storefront Elements</a><a href="https://demo.holibob.tech/solutions">Partner Portal</a>
+          <a href="https://demo.holibob.tech/solutions/agent">Agent Portal</a><a href="https://demo.holibob.tech/solutions">Supplier Portal</a>
+          <a href="https://demo.holibob.tech/solutions/partner-api">Partner API</a><a href="https://demo.holibob.tech/solutions/consumer-trip-ingestion">Consumer Trip Ingestion</a>
+          <a href="https://demo.holibob.tech/solutions/event-notification-service">Event Notification Service</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <b>Company</b>
+        <a href="careers.html">Careers</a><a href="news.html">News</a><a href="mailto:info@holibob.tech">info@holibob.tech</a>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>1. £200,000 modelled per 1,000,000 marketable consumers.</span>
+      <div class="links"><span>Privacy</span><span>Terms</span><span>Security</span></div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/subpage.js"></script>
+</body>
+</html>

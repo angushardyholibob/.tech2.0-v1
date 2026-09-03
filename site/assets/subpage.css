@@ -1,0 +1,134 @@
+/* ============================================================
+   holibob.tech 2.0 — the sub-page shell
+
+   Careers and News are short pages that hang off Version E, so rather
+   than each carrying its own copy of that page's 1,100-line stylesheet
+   they share this one: the grid, the nav, the section head, the buttons
+   and the footer — everything both pages need to look like the same
+   site — and then add their own block in a <style> of their own.
+
+   Same house rules as the pages it borrows from: the 1440 column at a
+   perceived 105%, Inter Tight for display, and no new hex — every
+   colour is a token out of tokens.css or a color-mix of tokens.
+   ============================================================ */
+:root{
+  --paper:var(--color-paper);
+  --ink:var(--color-ink);
+  --muted:var(--color-muted);
+  --hairline:var(--color-hairline);
+  --well:var(--color-well);
+  --field:var(--color-field);
+  --ocean:var(--color-ocean);
+  --teal:var(--color-teal);
+  --teal-wash:var(--color-teal-wash);
+  --pink:var(--color-pink);
+  --pink-text:var(--color-pink-text);
+  --gold:var(--color-gold);
+  --cyan:var(--color-cyan);
+  --tint-teal:var(--color-tint-teal);
+  --tint-cyan:var(--color-tint-cyan);
+  --placeholder:var(--color-placeholder);
+  --logo-teal:var(--color-logo-teal);
+  --display:"Inter Tight",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --on-dark:var(--color-paper);
+  --on-dark-soft:color-mix(in srgb, var(--color-paper) 78%, var(--color-ocean));
+  --on-dark-dim:color-mix(in srgb, var(--color-paper) 60%, var(--color-ocean));
+  --hairline-dark:color-mix(in srgb, var(--color-paper) 18%, transparent);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* The same floor-and-ceiling zoom Version E uses, so the two pages sit
+   at the same apparent size in the same window. */
+html{overflow-x:clip}
+body{background:var(--paper);font-family:var(--body);color:var(--ink);
+  -webkit-font-smoothing:antialiased;zoom:1.05;overflow-x:clip}
+@media (max-width:1511px){body{zoom:.98}}
+@media (max-width:1439px){body{zoom:.93}}
+@media (max-width:1365px){body{zoom:.88}}
+@media (max-width:1279px){body{zoom:.83}}
+@media (max-width:1151px){body{zoom:.75}}
+@media (max-width:1023px){body{zoom:.66}}
+.page{width:1440px;margin:0 auto;background:var(--paper)}
+
+/* ---------- nav ----------
+   Version E's white bar, with links where the home page carries its
+   email capture: on a sub-page the useful thing in the top right is the
+   way back to the rest of the site. */
+.nav{position:sticky;top:0;z-index:10;width:100%;min-width:1440px;
+  background:var(--paper);border-bottom:1px solid var(--hairline)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;
+  width:1440px;height:60px;margin:0 auto;padding:0 64px}
+.wordmark{display:flex;align-items:center;color:var(--logo-teal)}
+.wordmark-mark{display:block;height:28px;width:119px}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:14px}
+/* :not(.btn-sm) so the teal button in the row keeps its own ink rather
+   than being pulled to link-muted by the more specific selector. */
+.navlinks a:not(.btn-sm){color:var(--muted);text-decoration:none;transition:color .18s ease}
+.navlinks a:not(.btn-sm):hover{color:var(--ink)}
+.navlinks a[aria-current="page"]{color:var(--ocean);font-weight:600}
+.btn-sm{display:flex;align-items:center;justify-content:center;height:30px;padding:0 14px;
+  background:var(--teal);border-radius:6px;font-size:13px;font-weight:500;color:var(--ink);
+  text-decoration:none}
+
+/* ---------- page furniture ---------- */
+.section{display:flex;flex-direction:column;align-items:center;gap:56px;padding:96px 64px}
+.shead{display:flex;flex-direction:column;gap:20px;width:940px}
+.shead .label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean)}
+.shead h2{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:46px}
+.shead p{font-size:18px;line-height:28px;color:var(--muted)}
+
+/* The hero band, cut on the diagonal like Version E's. */
+.sub-hero{position:relative;display:flex;align-items:center;gap:64px;padding:72px 64px 104px;
+  --hero-top:color-mix(in srgb, color-mix(in srgb, var(--teal) 62%, var(--ocean)) 78%, var(--paper));
+  --hero-bottom:color-mix(in srgb, color-mix(in srgb, var(--teal) 40%, var(--ocean)) 88%, var(--paper))}
+.sub-hero>*{position:relative;z-index:1}
+.sub-hero::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:220vw;
+  transform:translateX(-50%);z-index:0;
+  background:url("hero-wallpaper.svg") 0 0 repeat,
+             linear-gradient(158deg,var(--hero-top),var(--hero-bottom));
+  background-size:480px 480px,auto;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
+.sub-hero h1{font-family:var(--display);font-size:56px;font-weight:700;letter-spacing:-.035em;
+  line-height:58px;color:var(--on-dark)}
+.sub-hero .sub{font-size:20px;line-height:31px;color:var(--on-dark-soft)}
+
+.btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;
+  padding:0 24px;background:var(--ocean);border-radius:12px;
+  font-size:16px;font-weight:600;color:var(--paper);text-decoration:none;
+  transition:background .22s ease, transform .22s ease}
+.btn-lg:hover{background:color-mix(in srgb, var(--ocean) 88%, #000);transform:translateY(-2px)}
+.btn-lg svg{display:block}
+
+/* ---------- footer · Version E's, verbatim ---------- */
+.footer{display:flex;flex-direction:column;gap:44px;padding:56px 64px 40px}
+.fcols{display:flex;align-items:flex-start;gap:64px}
+.fbrand{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.fbrand .wordmark{color:var(--logo-teal)}
+.fbrand p{font-size:14px;line-height:23px;color:var(--muted)}
+.fcol{width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.fcol b{font-size:13px;font-weight:600}
+.fcol a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .18s ease}
+.fcol a:hover{color:var(--ink)}
+.fcol--wide{width:420px}
+.fcol--wide .flinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.fbase{display:flex;align-items:center;justify-content:space-between;padding-top:24px;
+  border-top:1px solid var(--hairline);font-size:13px;color:var(--placeholder)}
+.fbase .links{display:flex;gap:28px}
+.fbase .links a{color:inherit;text-decoration:none;transition:color .18s ease}
+.fbase .links a:hover{color:var(--ink)}
+
+/* ---------- motion ----------
+   The same light layer as Version E: everything rises 18px into place
+   once, siblings staggered, driven by the observer each page runs at the
+   end of its body. Every resting state is the finished state, so with
+   JS off or motion turned down the page is simply the page. */
+@media (prefers-reduced-motion:no-preference){
+  html.hb-anim [data-hb-r]{opacity:0;transform:translateY(18px);
+    transition:opacity .72s cubic-bezier(.2,.7,.3,1) var(--hb-d,0ms),
+               transform .72s cubic-bezier(.2,.7,.3,1) var(--hb-d,0ms)}
+  html.hb-anim [data-hb-r].is-in{opacity:1;transform:none}
+  @keyframes hb-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  html.hb-anim .sub-hero>*{animation:hb-rise .85s cubic-bezier(.2,.7,.3,1) both}
+  html.hb-anim .sub-hero>*:nth-child(2){animation-delay:.09s}
+}
